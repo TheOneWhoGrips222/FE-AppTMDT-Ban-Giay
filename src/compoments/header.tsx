@@ -2,6 +2,8 @@ import '../styles/header.css';
 import { categoriesList } from "../data/categories";
 import { brandsList } from "../data/brands";
 import {Link} from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
 
 
 type UserItem = {
@@ -17,6 +19,10 @@ type UserItem = {
 };
 
 export default function Header(){
+
+    const cartCount = useSelector((state: RootState) =>
+        state.cart.reduce((total, item) => total + item.quantity, 0)
+    );
 
     function isLogin(){
         if(localStorage.getItem("id") !== null){
@@ -98,7 +104,7 @@ export default function Header(){
                     <div className="header__actions">
                         <a href=""><i className="fa fa-user"></i> Tài khoản</a>
                         <a href=""><i className="fa fa-heart"></i> Yêu thích</a>
-                        <a href=""><i className="fa fa-shopping-cart"></i> Giỏ hàng (0)</a>
+                        <Link to="/cart"><i className="fa fa-shopping-cart"></i> Giỏ hàng ({cartCount})</Link>
                     </div>
                 </div>
             </div>
