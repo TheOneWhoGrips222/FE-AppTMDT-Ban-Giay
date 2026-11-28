@@ -71,6 +71,27 @@
     white-space: nowrap;
 }
 
+.orders-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.orders-cancel {
+    padding: 8px 12px;
+    border: 1px solid #dc3545;
+    border-radius: 6px;
+    background: #fff;
+    color: #dc3545;
+    cursor: pointer;
+}
+
+.orders-cancel:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
 .orders-product {
     display: flex;
     align-items: center;
