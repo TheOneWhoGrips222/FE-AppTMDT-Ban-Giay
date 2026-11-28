@@ -75,6 +75,53 @@ export default function Orders() {
         }
     }, []);
 
+    const handleCancelOrder = (orderId: string) => {
+        if (!window.confirm("Bạn có chắc muốn hủy đơn hàng này?")) {
+            return;
+        }
+
+        const userId = getCurrentUserId();
+        if (!userId) return;
+
+        const storageKey = `orders_${userId}`;
+
+        try {
+            const saved: Order[] = JSON.parse(
+                localStorage.getItem(storageKey) || "[]"
+            );
+
+            if (!Array.isArray(saved)) {
+                throw new Error("Invalid orders");
+            }
+
+            const target = saved.find(order =>
+                order && order.id === orderId &&
+                String(order.userId) === userId
+            );
+
+            if (!target || target.status !== "Chờ xác nhận") {
+                alert("Đơn hàng này không thể hủy.");
+                return;
+            }
+
+            const updated = saved.map(order =>
+                order === target
+                    ? { ...order, status: "Đã hủy" }
+                    : order
+            );
+
+            localStorage.setItem(storageKey, JSON.stringify(updated));
+
+            setOrders(current => current.map(order =>
+                order.id === orderId
+                    ? { ...order, status: "Đã hủy" }
+                    : order
+            ));
+        } catch {
+            alert("Không thể hủy đơn hàng. Vui lòng thử lại.");
+        }
+    };
+
     return (
         <section className="orders-page">
             <div className="orders-container">
@@ -106,9 +153,22 @@ export default function Orders() {
                                             Ngày đặt: {new Date(order.createdAt).toLocaleString("vi-VN")}
                                         </p>
                                     </div>
-                                    <span className="orders-status">
-                                        {order.status}
-                                    </span>
+
+                                    <div className="orders-card-actions">
+                                        <span className="orders-status">
+                                            {order.status}
+                                        </span>
+                                        {order.status === "Chờ xác nhận" && (
+                                            <button
+                                                type="button"
+                                                className="orders-cancel"
+                                                onClick={() => handleCancelOrder(order.id)}
+                                            >
+                                                Hủy đơn hàng
+                                            </button>
+                                        )}
+                                    </div>
+
                                 </div>
 
                                 {order.items.map(item => (
