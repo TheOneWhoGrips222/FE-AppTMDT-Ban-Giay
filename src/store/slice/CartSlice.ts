@@ -23,11 +23,9 @@ export const getCartStorageKey = (userId: string | null): string => {
     return `cart_${userId ?? "guest"}`;
 };
 
-const loadCartFromStorage = (): CartState => {
-    const userId = getCurrentUserId();
-
+const readCartItems = (storageUserId: string | null): CartItem[] => {
     try {
-        const savedCart = localStorage.getItem(getCartStorageKey(userId));
+        const savedCart = localStorage.getItem(getCartStorageKey(storageUserId));
 
         if (!savedCart) return [];
 
@@ -36,7 +34,7 @@ const loadCartFromStorage = (): CartState => {
             items: CartItem[];
         };
 
-        if (parsedCart.userId !== userId || !Array.isArray(parsedCart.items)) {
+        if (parsedCart.userId !== storageUserId || !Array.isArray(parsedCart.items)) {
             return [];
         }
 
@@ -46,6 +44,59 @@ const loadCartFromStorage = (): CartState => {
     }
 };
 
+const mergeCartItem = (items: CartItem[], newItem: CartItem) => {
+    if (newItem.stock <= 0) {
+        return;
+    }
+
+    const existingItem = items.find(
+        item =>
+            item.productId === newItem.productId &&
+            item.variantId === newItem.variantId
+    );
+
+    if (existingItem) {
+        existingItem.quantity = Math.min(
+            existingItem.quantity + newItem.quantity,
+            existingItem.stock
+        );
+    } else {
+        items.push({
+            ...newItem,
+            quantity: Math.max(1, Math.min(newItem.quantity, newItem.stock))
+        });
+    }
+};
+
+const loadCartFromStorage = (): CartState => {
+    const userId = getCurrentUserId();
+    const userItems = readCartItems(userId);
+
+    if (!userId) {
+        return userItems;
+    }
+
+    const guestItems = readCartItems(null);
+    if (guestItems.length === 0) {
+        return userItems;
+    }
+
+    const mergedItems = userItems.map(item => ({ ...item }));
+    guestItems.forEach(item => mergeCartItem(mergedItems, item));
+
+    try {
+        localStorage.setItem(
+            getCartStorageKey(userId),
+            JSON.stringify({ userId, items: mergedItems })
+        );
+        localStorage.removeItem(getCartStorageKey(null));
+    } catch {
+        // Bỏ qua lỗi ghi storage để không chặn khởi tạo giỏ hàng
+    }
+
+    return mergedItems;
+};
+
 const initialState: CartState = loadCartFromStorage();
 
 const cartSlice = createSlice({
@@ -53,29 +104,7 @@ const cartSlice = createSlice({
     initialState,
     reducers: {
         addToCart: (state, action: PayloadAction<CartItem>) => {
-            const newItem = action.payload;
-
-            if (newItem.stock <= 0) {
-                return;
-            }
-
-            const existingItem = state.find(
-                item =>
-                    item.productId === newItem.productId &&
-                    item.variantId === newItem.variantId
-            );
-
-            if (existingItem) {
-                existingItem.quantity = Math.min(
-                    existingItem.quantity + newItem.quantity,
-                    existingItem.stock
-                );
-            } else {
-                state.push({
-                    ...newItem,
-                    quantity: Math.max(1, Math.min(newItem.quantity, newItem.stock))
-                });
-            }
+            mergeCartItem(state, action.payload);
         },
 
         removeFromCart: (
