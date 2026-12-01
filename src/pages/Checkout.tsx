@@ -1,7 +1,8 @@
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import ActionModal from "../compoments/ActionModal";
 import { getCurrentUserId, removeFromCart } from "../store/slice/CartSlice";
 import type { RootState } from "../store/store";
 import "../styles/Checkout.css";
@@ -56,28 +57,30 @@ export default function Checkout() {
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const [formError, setFormError] = useState("");
+    const [createdOrderId, setCreatedOrderId] = useState<string | null>(null);
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        setFormError("");
 
         const localId = localStorage.getItem("id");
         const sessionId = sessionStorage.getItem("id");
 
         if (localId && sessionId && localId !== sessionId) {
-            alert("Phiên đăng nhập không hợp lệ. Vui lòng đăng xuất và đăng nhập lại.");
+            setFormError("Phiên đăng nhập không hợp lệ. Vui lòng đăng xuất và đăng nhập lại.");
             return;
         }
 
         const userId = getCurrentUserId();
 
         if (!userId) {
-            alert("Vui lòng đăng nhập trước khi đặt hàng.");
-            navigate("/login");
+            setFormError("Vui lòng đăng nhập trước khi đặt hàng.");
             return;
         }
 
         if (selectedItems.length === 0) {
-            alert("Vui lòng chọn sản phẩm để thanh toán.");
+            setFormError("Vui lòng chọn sản phẩm để thanh toán.");
             return;
         }
 
@@ -88,7 +91,7 @@ export default function Checkout() {
         const note = String(formData.get("note") ?? "").trim();
 
         if (!fullName || !address || !/^0\d{9}$/.test(phone)) {
-            alert("Vui lòng nhập đầy đủ thông tin và số điện thoại hợp lệ.");
+            setFormError("Vui lòng nhập đầy đủ thông tin và số điện thoại hợp lệ (10 số, bắt đầu bằng 0).");
             return;
         }
 
@@ -98,12 +101,12 @@ export default function Checkout() {
         try {
             orders = JSON.parse(localStorage.getItem(storageKey) || "[]");
         } catch {
-            alert("Không đọc được dữ liệu đơn hàng.");
+            setFormError("Không đọc được dữ liệu đơn hàng.");
             return;
         }
 
         if (!Array.isArray(orders)) {
-            alert("Dữ liệu đơn hàng không hợp lệ.");
+            setFormError("Dữ liệu đơn hàng không hợp lệ.");
             return;
         }
 
@@ -127,7 +130,7 @@ export default function Checkout() {
                 JSON.stringify([...orders, order])
             );
         } catch {
-            alert("Không thể lưu đơn hàng. Vui lòng thử lại.");
+            setFormError("Không thể lưu đơn hàng. Vui lòng thử lại.");
             return;
         }
 
@@ -138,8 +141,7 @@ export default function Checkout() {
             }));
         });
 
-        alert(`Đặt hàng thành công! Mã đơn: ${order.id}`);
-        navigate("/orders");
+        setCreatedOrderId(order.id);
     };
 
     return (
@@ -147,7 +149,13 @@ export default function Checkout() {
             <div className="checkout-container">
                 <h1>Thanh toán đơn hàng</h1>
 
-                {!currentUserId ? (
+                {createdOrderId ? (
+                    <div className="checkout-empty">
+                        <h2>Đặt hàng thành công!</h2>
+                        <p>Mã đơn hàng của bạn là {createdOrderId}.</p>
+                        <Link to="/orders">Xem đơn hàng</Link>
+                    </div>
+                ) : !currentUserId ? (
                     <div className="checkout-empty">
                         <h2>Vui lòng đăng nhập để đặt hàng</h2>
                         <p>Bạn cần đăng nhập tài khoản trước khi tiến hành thanh toán.</p>
@@ -228,6 +236,10 @@ export default function Checkout() {
                                 <p>Thanh toán bằng tiền mặt khi nhận hàng.</p>
                             </div>
 
+                            {formError && (
+                                <p className="checkout-error" role="alert">{formError}</p>
+                            )}
+
                             <button
                                 type="submit"
                                 className="checkout-submit"
@@ -268,6 +280,15 @@ export default function Checkout() {
                     </div>
                 )}
             </div>
+
+            <ActionModal
+                isOpen={Boolean(createdOrderId)}
+                title="Đặt hàng thành công!"
+                message={`Đơn hàng ${createdOrderId ?? ""} đã được ghi nhận với phương thức thanh toán COD.`}
+                variant="primary"
+                confirmLabel="Xem đơn hàng"
+                onConfirm={() => navigate("/orders")}
+            />
         </section>
     );
 }

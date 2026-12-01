@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ActionModal from "../compoments/ActionModal";
 import { getCurrentUserId } from "../store/slice/CartSlice";
 import "../styles/Orders.css";
 
@@ -37,6 +38,8 @@ export default function Orders() {
     const [error, setError] = useState("");
     const [loggedIn, setLoggedIn] = useState(true);
     const [statusFilter, setStatusFilter] = useState("Tất cả");
+    const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
+    const [actionError, setActionError] = useState("");
     const filterTabs = ["Tất cả", "Chờ xác nhận", "Đã hủy"];
     const filteredOrders = statusFilter === "Tất cả"
         ? orders
@@ -80,10 +83,11 @@ export default function Orders() {
         }
     }, []);
 
-    const handleCancelOrder = (orderId: string) => {
-        if (!window.confirm("Bạn có chắc muốn hủy đơn hàng này?")) {
-            return;
-        }
+    const confirmCancelOrder = () => {
+        if (!pendingCancelId) return;
+
+        const orderId = pendingCancelId;
+        setPendingCancelId(null);
 
         const userId = getCurrentUserId();
         if (!userId) return;
@@ -105,7 +109,7 @@ export default function Orders() {
             );
 
             if (!target || target.status !== "Chờ xác nhận") {
-                alert("Đơn hàng này không thể hủy.");
+                setActionError("Đơn hàng này không thể hủy.");
                 return;
             }
 
@@ -123,7 +127,7 @@ export default function Orders() {
                     : order
             ));
         } catch {
-            alert("Không thể hủy đơn hàng. Vui lòng thử lại.");
+            setActionError("Không thể hủy đơn hàng. Vui lòng thử lại.");
         }
     };
 
@@ -162,6 +166,10 @@ export default function Orders() {
                             ))}
                         </div>
 
+                        {actionError && (
+                            <p className="orders-action-error" role="alert">{actionError}</p>
+                        )}
+
                         {filteredOrders.length === 0 ? (
                             <div className="orders-empty">
                                 <p>Không có đơn hàng nào ở trạng thái "{statusFilter}".</p>
@@ -186,7 +194,10 @@ export default function Orders() {
                                             <button
                                                 type="button"
                                                 className="orders-cancel"
-                                                onClick={() => handleCancelOrder(order.id)}
+                                                onClick={() => {
+                                                    setActionError("");
+                                                    setPendingCancelId(order.id);
+                                                }}
                                             >
                                                 Hủy đơn hàng
                                             </button>
@@ -235,6 +246,17 @@ export default function Orders() {
                     </>
                 )}
             </div>
+
+            <ActionModal
+                isOpen={Boolean(pendingCancelId)}
+                title="Xác nhận hủy đơn hàng"
+                message={`Bạn có chắc muốn hủy đơn hàng ${pendingCancelId ?? ""}? Thao tác này không thể hoàn tác.`}
+                variant="danger"
+                confirmLabel="Xác nhận hủy"
+                cancelLabel="Đóng"
+                onConfirm={confirmCancelOrder}
+                onCancel={() => setPendingCancelId(null)}
+            />
         </section>
     );
 }
