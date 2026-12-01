@@ -52,11 +52,14 @@
     color: #fff;
     font-size: 16px;
     text-decoration: none;
+    border: none;
     border-radius: 5px;
+    cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
 .cart-continue:hover {
+    
     background-color: #4d43df;
     color: #fff;
 }
@@ -146,6 +149,12 @@
 
 .cart-summary .cart-continue:hover {
     background-color: #0056b3;
+}
+
+.cart-summary .cart-continue:disabled,
+.cart-summary .cart-continue:disabled:hover {
+    background-color: #c5c7d0;
+    cursor: not-allowed;
 }
 
 @media (max-width: 900px) {
