@@ -71,6 +71,35 @@
     white-space: nowrap;
 }
 
+.orders-status--cancelled {
+    color: #b42318;
+    background: #fee4e2;
+}
+
+.orders-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.orders-filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.orders-filter-btn.active {
+    background: #6258f5;
+    border-color: #6258f5;
+    color: #fff;
+    font-weight: 600;
+}
+
 .orders-card-actions {
     display: flex;
     align-items: center;
