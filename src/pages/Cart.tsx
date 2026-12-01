@@ -13,6 +13,7 @@ export default function Cart() {
     const keyOf = (productId: number, variantId: number) => `${productId}-${variantId}`;
     const selectedItems = cartItems.filter(item => !unchecked.includes(keyOf(item.productId, item.variantId)));
     const allSelected = cartItems.length > 0 && selectedItems.length === cartItems.length;
+    const selectedCount = selectedItems.reduce((total, item) => total + item.quantity, 0);
     const subtotal = selectedItems.reduce((total, item) => total + item.price * item.quantity, 0);
     const removeItem = (productId: number, variantId: number) => {
         dispatch(removeFromCart({ productId, variantId }));
@@ -87,6 +88,10 @@ export default function Cart() {
                         </div>
                         <div className="cart-summary">
                             <h2>Tóm tắt đơn hàng</h2>
+                            <div className="cart-summary-row">
+                                <span>Đã chọn</span>
+                                <strong>{selectedCount} sản phẩm</strong>
+                            </div>
                             <div className="cart-summary-row">
                                 <span>Tạm tính</span>
                                 <strong>

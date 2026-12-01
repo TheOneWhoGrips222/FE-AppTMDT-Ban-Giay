@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ActionModal from "../compoments/ActionModal";
 import { getCurrentUserId } from "../store/slice/CartSlice";
 import "../styles/Orders.css";
 
@@ -36,6 +37,13 @@ export default function Orders() {
     const [orders, setOrders] = useState<Order[]>([]);
     const [error, setError] = useState("");
     const [loggedIn, setLoggedIn] = useState(true);
+    const [statusFilter, setStatusFilter] = useState("Tất cả");
+    const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
+    const [actionError, setActionError] = useState("");
+    const filterTabs = ["Tất cả", "Chờ xác nhận", "Đã hủy"];
+    const filteredOrders = statusFilter === "Tất cả"
+        ? orders
+        : orders.filter(order => order.status === statusFilter);
 
     useEffect(() => {
         const localId = localStorage.getItem("id");
@@ -75,10 +83,11 @@ export default function Orders() {
         }
     }, []);
 
-    const handleCancelOrder = (orderId: string) => {
-        if (!window.confirm("Bạn có chắc muốn hủy đơn hàng này?")) {
-            return;
-        }
+    const confirmCancelOrder = () => {
+        if (!pendingCancelId) return;
+
+        const orderId = pendingCancelId;
+        setPendingCancelId(null);
 
         const userId = getCurrentUserId();
         if (!userId) return;
@@ -100,7 +109,7 @@ export default function Orders() {
             );
 
             if (!target || target.status !== "Chờ xác nhận") {
-                alert("Đơn hàng này không thể hủy.");
+                setActionError("Đơn hàng này không thể hủy.");
                 return;
             }
 
@@ -118,7 +127,7 @@ export default function Orders() {
                     : order
             ));
         } catch {
-            alert("Không thể hủy đơn hàng. Vui lòng thử lại.");
+            setActionError("Không thể hủy đơn hàng. Vui lòng thử lại.");
         }
     };
 
@@ -143,26 +152,52 @@ export default function Orders() {
                         <Link to="/">Tiếp tục mua sắm</Link>
                     </div>
                 ) : (
-                    <div className="orders-list">
-                        {orders.map(order => (
-                            <article className="orders-card" key={order.id}>
-                                <div className="orders-card-header">
-                                    <div>
-                                        <strong>Mã đơn: {order.id}</strong>
-                                        <p>
-                                            Ngày đặt: {new Date(order.createdAt).toLocaleString("vi-VN")}
-                                        </p>
-                                    </div>
+                    <>
+                        <div className="orders-filters">
+                            {filterTabs.map(tab => (
+                                <button
+                                    key={tab}
+                                    type="button"
+                                    className={statusFilter === tab ? "orders-filter-btn active" : "orders-filter-btn"}
+                                    onClick={() => setStatusFilter(tab)}
+                                >
+                                    {tab}
+                                </button>
+                            ))}
+                        </div>
 
-                                    <div className="orders-card-actions">
-                                        <span className="orders-status">
-                                            {order.status}
-                                        </span>
+                        {actionError && (
+                            <p className="orders-action-error" role="alert">{actionError}</p>
+                        )}
+
+                        {filteredOrders.length === 0 ? (
+                            <div className="orders-empty">
+                                <p>Không có đơn hàng nào ở trạng thái "{statusFilter}".</p>
+                            </div>
+                        ) : (
+                            <div className="orders-list">
+                                {filteredOrders.map(order => (
+                                    <article className="orders-card" key={order.id}>
+                                        <div className="orders-card-header">
+                                            <div>
+                                                <strong>Mã đơn: {order.id}</strong>
+                                                <p>
+                                                    Ngày đặt: {new Date(order.createdAt).toLocaleString("vi-VN")}
+                                                </p>
+                                            </div>
+
+                                            <div className="orders-card-actions">
+                                                <span className={order.status === "Đã hủy" ? "orders-status orders-status--cancelled" : "orders-status"}>
+                                                    {order.status}
+                                                </span>
                                         {order.status === "Chờ xác nhận" && (
                                             <button
                                                 type="button"
                                                 className="orders-cancel"
-                                                onClick={() => handleCancelOrder(order.id)}
+                                                onClick={() => {
+                                                    setActionError("");
+                                                    setPendingCancelId(order.id);
+                                                }}
                                             >
                                                 Hủy đơn hàng
                                             </button>
@@ -205,10 +240,23 @@ export default function Orders() {
                                     )}
                                 </details>
                             </article>
-                        ))}
-                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
+
+            <ActionModal
+                isOpen={Boolean(pendingCancelId)}
+                title="Xác nhận hủy đơn hàng"
+                message={`Bạn có chắc muốn hủy đơn hàng ${pendingCancelId ?? ""}? Thao tác này không thể hoàn tác.`}
+                variant="danger"
+                confirmLabel="Xác nhận hủy"
+                cancelLabel="Đóng"
+                onConfirm={confirmCancelOrder}
+                onCancel={() => setPendingCancelId(null)}
+            />
         </section>
     );
 }

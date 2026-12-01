@@ -106,6 +106,15 @@
     cursor: not-allowed;
 }
 
+.checkout-error {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    background: #fee4e2;
+    color: #b42318;
+    font-size: 14px;
+}
+
 .checkout-product {
     display: flex;
     gap: 15px;
