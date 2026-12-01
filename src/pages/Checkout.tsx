@@ -6,8 +6,39 @@ import { getCurrentUserId, removeFromCart } from "../store/slice/CartSlice";
 import type { RootState } from "../store/store";
 import "../styles/Checkout.css";
 
+type StoredUser = {
+    id: number | string;
+    fullName?: string;
+    name?: string;
+    phone?: string;
+    address?: string;
+};
+
+const getSavedUserProfile = (userId: string | null) => {
+    if (!userId) {
+        return { fullName: "", phone: "", address: "" };
+    }
+
+    try {
+        const users: StoredUser[] = JSON.parse(localStorage.getItem("users") || "[]");
+        const matched = Array.isArray(users)
+            ? users.find(user => String(user.id) === userId)
+            : undefined;
+
+        return {
+            fullName: matched?.fullName ?? matched?.name ?? "",
+            phone: matched?.phone ?? "",
+            address: matched?.address ?? ""
+        };
+    } catch {
+        return { fullName: "", phone: "", address: "" };
+    }
+};
+
 export default function Checkout() {
     const cartItems = useSelector((state: RootState) => state.cart);
+    const currentUserId = getCurrentUserId();
+    const userProfile = getSavedUserProfile(currentUserId);
 
     const location = useLocation();
     const selectedKeys = (
@@ -108,7 +139,7 @@ export default function Checkout() {
         });
 
         alert(`Đặt hàng thành công! Mã đơn: ${order.id}`);
-        navigate("/");
+        navigate("/orders");
     };
 
     return (
@@ -116,7 +147,13 @@ export default function Checkout() {
             <div className="checkout-container">
                 <h1>Thanh toán đơn hàng</h1>
 
-                {selectedItems.length === 0 ? (
+                {!currentUserId ? (
+                    <div className="checkout-empty">
+                        <h2>Vui lòng đăng nhập để đặt hàng</h2>
+                        <p>Bạn cần đăng nhập tài khoản trước khi tiến hành thanh toán.</p>
+                        <Link to="/login">Đăng nhập</Link>
+                    </div>
+                ) : selectedItems.length === 0 ? (
                     <div className="checkout-empty">
                         <h2>
                             {cartItems.length === 0
@@ -143,6 +180,7 @@ export default function Checkout() {
                                 id="checkout-name"
                                 name="fullName"
                                 type="text"
+                                defaultValue={userProfile.fullName}
                                 placeholder="Nhập họ và tên"
                                 required
                             />
@@ -152,6 +190,7 @@ export default function Checkout() {
                                 id="checkout-phone"
                                 name="phone"
                                 type="tel"
+                                defaultValue={userProfile.phone}
                                 placeholder="Nhập số điện thoại"
                                 required
                             />
@@ -161,6 +200,7 @@ export default function Checkout() {
                                 id="checkout-address"
                                 name="address"
                                 type="text"
+                                defaultValue={userProfile.address}
                                 placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố"
                                 required
                             />
