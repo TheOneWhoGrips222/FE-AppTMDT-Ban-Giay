@@ -7,9 +7,11 @@ export default function useAPI(url: string) {
 
     useEffect(() => {
         fetch(url).then(res => res.json())
-            .then(json => {
-                setData(json);
-                setLoading(false);
+            .then((json) => {
+                setTimeout(() => {
+                    setData(json);
+                    setLoading(false);
+                }, 400);
             })
             .catch((err : any) => {
                 setData(null);

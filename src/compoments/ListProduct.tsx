@@ -4,10 +4,16 @@ import {useEffect} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {load} from "../store/slice/ProductSlice";
 import '../styles/product-list.css';
+import useAPI from "../hook/useAPI";
 export default function ListProduct(){
-   const products = useSelector((state : any) => state.products);
-    const dispatch = useDispatch();
+    const { data, loading, error } = useAPI("/products.json");
 
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (error) {
+        return <div>Lỗi: {error}</div>;
+    }
     return (<>
         <div className="shop-main">
             <div className="shop-header">
@@ -24,7 +30,7 @@ export default function ListProduct(){
             </div>
 
             <div className="shop-product-grid">
-                {products.map((product) => (
+                {data.map((product) => (
                 <a href="#" className="product-card" style={{ textDecoration: 'none' }}>
                     <img src={product.images[0]} alt="Giày Nike Air Force 1" />
                     <h3>{product.name}</h3>
