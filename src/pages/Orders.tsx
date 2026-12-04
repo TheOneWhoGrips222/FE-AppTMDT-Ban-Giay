@@ -24,6 +24,9 @@ type Order = {
     address: string;
     note?: string;
     paymentMethod: string;
+    paymentStatus?: string;
+    vnpayBank?: string;
+    vnpayTransactionNo?: string;
     status: string;
     items: OrderItem[];
     total: number;
@@ -113,9 +116,13 @@ export default function Orders() {
                 return;
             }
 
+            const nextPaymentStatus = target.paymentMethod === "VNPAY"
+                ? "Đã hoàn tiền"
+                : target.paymentStatus;
+
             const updated = saved.map(order =>
                 order === target
-                    ? { ...order, status: "Đã hủy" }
+                    ? { ...order, status: "Đã hủy", paymentStatus: nextPaymentStatus }
                     : order
             );
 
@@ -123,7 +130,7 @@ export default function Orders() {
 
             setOrders(current => current.map(order =>
                 order.id === orderId
-                    ? { ...order, status: "Đã hủy" }
+                    ? { ...order, status: "Đã hủy", paymentStatus: nextPaymentStatus }
                     : order
             ));
         } catch {
@@ -224,7 +231,10 @@ export default function Orders() {
                                 ))}
 
                                 <div className="orders-total">
-                                    <span>Thanh toán: {order.paymentMethod}</span>
+                                    <span>
+                                        Thanh toán: {order.paymentMethod}
+                                        {order.paymentStatus ? ` (${order.paymentStatus})` : ""}
+                                    </span>
                                     <strong>
                                         Tổng tiền: {formatPrice(order.total)}
                                     </strong>
@@ -235,6 +245,12 @@ export default function Orders() {
                                     <p>Người nhận: {order.fullName}</p>
                                     <p>Số điện thoại: {order.phone}</p>
                                     <p>Địa chỉ: {order.address}</p>
+                                    {order.vnpayTransactionNo && (
+                                        <p>
+                                            Mã giao dịch VNPAY: {order.vnpayTransactionNo}
+                                            {order.vnpayBank ? ` (${order.vnpayBank})` : ""}
+                                        </p>
+                                    )}
                                     {order.note && (
                                         <p>Ghi chú: {order.note}</p>
                                     )}
