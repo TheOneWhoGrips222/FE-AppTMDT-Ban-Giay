@@ -4,6 +4,7 @@ import {useEffect} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {load} from "../store/slice/ProductSlice";
 import {dataProduct} from "../data/products";
+import ProductCard from "./ProductCard";
 
 export default function ListProduct(){
     const products = useSelector((state : any) => state.products);
@@ -32,7 +33,16 @@ export default function ListProduct(){
         dispatch(load(dataProduct));
     }, []);
 
-    return (<>
-
-    </>);
+    return (
+        <section className="section-padding">
+        <div className="container">
+            <h2 className="section-title">Tất cả sản phẩm</h2>
+            <div className="product-grid">
+                {products.map((p: any) => (
+                    <ProductCard key={p.id} product={p} />
+                ))}
+            </div>
+        </div>
+    </section>
+    );
 }

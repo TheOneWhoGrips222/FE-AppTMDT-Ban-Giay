@@ -1,8 +1,9 @@
-import './Header.css';
+import './header.css';
+import { Link } from "react-router-dom";
 import { categoriesList } from "../data/categories";
 import { brandsList } from "../data/brands";
 
-export default function Header(){
+export default function Header() {
     return (<>
         <header className="header">
             <div className="header__top-bar">
@@ -15,23 +16,26 @@ export default function Header(){
             </div>
             <div className="header__main">
                 <div className="container">
-                    <a href="./index.html" className="header__logo">
-                        <img src="/logo.png" alt="TTB"/>
-                    </a>
+                    <Link to="/" className="header__logo">
+                        <img src="/logo.png" alt="TTB" />
+                    </Link>
                     <div className="header__search">
-                        <input type="text" placeholder="Tìm kiếm giày Adidas, Nike, Sneaker..."/>
+                        <input type="text" placeholder="Tìm kiếm giày Adidas, Nike, Sneaker..." />
                         <button><i className="fa fa-search"></i></button>
                     </div>
                     <div className="header__actions">
                         <a href=""><i className="fa fa-user"></i> Tài khoản</a>
                         <a href=""><i className="fa fa-heart"></i> Yêu thích</a>
-                        <a href=""><i className="fa fa-shopping-cart"></i> Giỏ hàng (0)</a>
+                        <Link to="/cart"><i className="fa fa-shopping-cart"></i> Giỏ hàng (0)</Link>
                     </div>
                 </div>
             </div>
             <nav className="header__nav">
                 <div className="container">
                     <ul>
+                        <li className="nav-item">
+                            <Link to="/products">Sản phẩm</Link>
+                        </li>
                         <li className="nav-item has-megamenu">
                             <a href="">Loại giày <i className="fa fa-chevron-down"></i></a>
                             <div className="mega-menu">
@@ -42,7 +46,6 @@ export default function Header(){
                                 ))}
                             </div>
                         </li>
-
                         <li className="nav-item has-megamenu">
                             <a href="">Hãng <i className="fa fa-chevron-down"></i></a>
                             <div className="mega-menu">
@@ -53,15 +56,11 @@ export default function Header(){
                                 ))}
                             </div>
                         </li>
-                        <li className="nav-item">
-                            <a href="">Khuyến mãi</a>
-                        </li>
-                        <li className="nav-item">
-                            <a href="">Tin tức</a>
-                        </li>
+                        <li className="nav-item"><a href="">Khuyến mãi</a></li>
+                        <li className="nav-item"><a href="">Tin tức</a></li>
                     </ul>
                 </div>
             </nav>
         </header>
-    </>)
+    </>);
 }
