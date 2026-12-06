@@ -1,3 +1,68 @@
-.pd { padding: 30px 0 60px; }
-.pd-breadcrumb { margin-bottom: 20px; font-size: .9rem; }
-.pd-notfound { padding: 60px 20px; text-align: center; }
+.pd {
+    padding: 30px 0 60px;
+}
+.pd-breadcrumb {
+    margin-bottom: 20px; font-size: .9rem;
+}
+.pd-notfound {
+    padding: 60px 20px; text-align: center;
+}
+.pd-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr; gap: 40px;
+}
+.pd-main-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.pd-thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+.pd-thumbs img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 6px;
+}
+.pd-thumbs img.active {
+    border-color: var(--primary-color);
+}
+.pd-info h1 {
+    color: var(--dark-color);
+    margin-bottom: 10px;
+}
+.pd-meta {
+    margin-bottom: 12px;
+}
+.pd-price {
+    margin-bottom: 12px;
+}
+.pd-price strong {
+    font-size: 1.8rem;
+    color: #d0021b;
+}
+.pd-price del {
+    margin: 0 10px;
+    color: #999;
+}
+.pd-badge {
+    background: #d0021b;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: .9rem;
+}
+.pd-instock {
+    color: green;
+    margin-bottom: 16px;
+}
+.pd-outstock {
+    color: #d0021b;
+    margin-bottom: 16px;
+}
