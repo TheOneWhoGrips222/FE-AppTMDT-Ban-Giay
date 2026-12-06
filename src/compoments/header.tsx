@@ -79,9 +79,10 @@ export default function Header(){
                     {isLogin() === true ?
                         <>
                             <div className="user_box">
-                                <img className="user_avatar" src={avatar} alt="avatar" />
-                                <span className="user_name">{user} </span>
-                                <Link to="/orders">Đơn hàng của tôi</Link>
+                                <Link to="/profile" className="user_profile_link">
+                                    <img className="user_avatar" src={avatar} alt="avatar" />
+                                    <span className="user_name">{user}</span>
+                                </Link>
                                 <Link to="/login" onClick={logout}>Đăng xuất</Link>
                             </div>
                         </>
@@ -102,7 +103,7 @@ export default function Header(){
                         <button><i className="fa fa-search"></i></button>
                     </div>
                     <div className="header__actions">
-                        <a href=""><i className="fa fa-user"></i> Tài khoản</a>
+                        <Link to="/profile"><i className="fa fa-user"></i> Tài khoản</Link>
                         <a href=""><i className="fa fa-heart"></i> Yêu thích</a>
                         <Link to="/cart"><i className="fa fa-shopping-cart"></i> Giỏ hàng ({cartCount})</Link>
                     </div>

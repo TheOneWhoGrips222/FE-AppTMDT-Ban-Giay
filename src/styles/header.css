@@ -169,6 +169,13 @@ a {
     gap: 8px;
 }
 
+.header__top-bar .user_profile_link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 0;
+}
+
 .user_avatar {
     width: 24px;
     height: 24px;
