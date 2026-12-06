@@ -28,10 +28,20 @@ type Order = {
     vnpayBank?: string;
     vnpayTransactionNo?: string;
     status: string;
+    cancelReason?: string;
+    cancelledAt?: string;
     items: OrderItem[];
     total: number;
     createdAt: string;
 };
+
+const CANCEL_REASONS = [
+    "Muốn thay đổi size hoặc màu sản phẩm",
+    "Muốn thay đổi địa chỉ hoặc số điện thoại nhận hàng",
+    "Đổi ý, không muốn mua nữa",
+    "Tìm được giá tốt hơn",
+    "Lý do khác"
+];
 
 const formatPrice = (value: number) =>
     Number(value).toLocaleString("vi-VN") + " đ";
@@ -42,6 +52,9 @@ export default function Orders() {
     const [loggedIn, setLoggedIn] = useState(true);
     const [statusFilter, setStatusFilter] = useState("Tất cả");
     const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
+    const [selectedReason, setSelectedReason] = useState(CANCEL_REASONS[0]);
+    const [otherReason, setOtherReason] = useState("");
+    const [reasonError, setReasonError] = useState("");
     const [actionError, setActionError] = useState("");
     const filterTabs = ["Tất cả", "Chờ xác nhận", "Đã hủy"];
     const filteredOrders = statusFilter === "Tất cả"
@@ -86,10 +99,33 @@ export default function Orders() {
         }
     }, []);
 
+    const openCancelModal = (orderId: string) => {
+        setActionError("");
+        setReasonError("");
+        setSelectedReason(CANCEL_REASONS[0]);
+        setOtherReason("");
+        setPendingCancelId(orderId);
+    };
+
+    const closeCancelModal = () => {
+        setReasonError("");
+        setPendingCancelId(null);
+    };
+
     const confirmCancelOrder = () => {
         if (!pendingCancelId) return;
 
+        let finalReason = selectedReason;
+        if (selectedReason === "Lý do khác") {
+            finalReason = otherReason.trim();
+            if (finalReason === "") {
+                setReasonError("Vui lòng nhập lý do hủy đơn hàng.");
+                return;
+            }
+        }
+
         const orderId = pendingCancelId;
+        const cancelledAt = new Date().toISOString();
         setPendingCancelId(null);
 
         const userId = getCurrentUserId();
@@ -116,27 +152,47 @@ export default function Orders() {
                 return;
             }
 
-            const nextPaymentStatus = target.paymentMethod === "VNPAY"
-                ? "Đã hoàn tiền"
-                : target.paymentStatus;
+            let nextPaymentStatus = target.paymentStatus;
+            if (target.paymentMethod === "VNPAY") {
+                nextPaymentStatus = "Đã hoàn tiền";
+            }
 
-            const updated = saved.map(order =>
-                order === target
-                    ? { ...order, status: "Đã hủy", paymentStatus: nextPaymentStatus }
-                    : order
-            );
+            const updated = saved.map(order => {
+                if (order === target) {
+                    return {
+                        ...order,
+                        status: "Đã hủy",
+                        paymentStatus: nextPaymentStatus,
+                        cancelReason: finalReason,
+                        cancelledAt
+                    };
+                }
+                return order;
+            });
 
             localStorage.setItem(storageKey, JSON.stringify(updated));
 
-            setOrders(current => current.map(order =>
-                order.id === orderId
-                    ? { ...order, status: "Đã hủy", paymentStatus: nextPaymentStatus }
-                    : order
-            ));
+            setOrders(current => current.map(order => {
+                if (order.id === orderId) {
+                    return {
+                        ...order,
+                        status: "Đã hủy",
+                        paymentStatus: nextPaymentStatus,
+                        cancelReason: finalReason,
+                        cancelledAt
+                    };
+                }
+                return order;
+            }));
         } catch {
             setActionError("Không thể hủy đơn hàng. Vui lòng thử lại.");
         }
     };
+
+    let cancelModalMessage = "";
+    if (pendingCancelId !== null) {
+        cancelModalMessage = `Vui lòng chọn lý do hủy đơn hàng ${pendingCancelId}:`;
+    }
 
     return (
         <section className="orders-page">
@@ -201,10 +257,7 @@ export default function Orders() {
                                             <button
                                                 type="button"
                                                 className="orders-cancel"
-                                                onClick={() => {
-                                                    setActionError("");
-                                                    setPendingCancelId(order.id);
-                                                }}
+                                                onClick={() => openCancelModal(order.id)}
                                             >
                                                 Hủy đơn hàng
                                             </button>
@@ -229,6 +282,12 @@ export default function Orders() {
                                         </strong>
                                     </div>
                                 ))}
+
+                                {order.status === "Đã hủy" && order.cancelReason && (
+                                    <div className="orders-cancel-reason">
+                                        <strong>Lý do hủy:</strong> {order.cancelReason}
+                                    </div>
+                                )}
 
                                 <div className="orders-total">
                                     <span>
@@ -266,13 +325,48 @@ export default function Orders() {
             <ActionModal
                 isOpen={Boolean(pendingCancelId)}
                 title="Xác nhận hủy đơn hàng"
-                message={`Bạn có chắc muốn hủy đơn hàng ${pendingCancelId ?? ""}? Thao tác này không thể hoàn tác.`}
+                message={cancelModalMessage}
                 variant="danger"
                 confirmLabel="Xác nhận hủy"
                 cancelLabel="Đóng"
                 onConfirm={confirmCancelOrder}
-                onCancel={() => setPendingCancelId(null)}
-            />
+                onCancel={closeCancelModal}
+            >
+                <div className="orders-reason-list">
+                    {CANCEL_REASONS.map(reason => (
+                        <label className="orders-reason-option" key={reason}>
+                            <input
+                                type="radio"
+                                name="cancelReason"
+                                value={reason}
+                                checked={selectedReason === reason}
+                                onChange={() => {
+                                    setSelectedReason(reason);
+                                    setReasonError("");
+                                }}
+                            />
+                            <span>{reason}</span>
+                        </label>
+                    ))}
+
+                    {selectedReason === "Lý do khác" && (
+                        <textarea
+                            className="orders-reason-input"
+                            rows={3}
+                            value={otherReason}
+                            onChange={event => {
+                                setOtherReason(event.target.value);
+                                setReasonError("");
+                            }}
+                            placeholder="Nhập lý do hủy đơn của bạn..."
+                        />
+                    )}
+
+                    {reasonError !== "" && (
+                        <p className="orders-reason-error" role="alert">{reasonError}</p>
+                    )}
+                </div>
+            </ActionModal>
         </section>
     );
 }

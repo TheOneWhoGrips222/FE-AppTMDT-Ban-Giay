@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import "../styles/ActionModal.css";
 
 type ActionModalProps = {
@@ -10,6 +10,7 @@ type ActionModalProps = {
     cancelLabel?: string;
     onConfirm: () => void;
     onCancel?: () => void;
+    children?: ReactNode;
 };
 
 export default function ActionModal({
@@ -20,7 +21,8 @@ export default function ActionModal({
     confirmLabel,
     cancelLabel,
     onConfirm,
-    onCancel
+    onCancel,
+    children
 }: ActionModalProps) {
     useEffect(() => {
         if (!isOpen) return;
@@ -62,6 +64,7 @@ export default function ActionModal({
 
                 <h2 id="action-modal-title">{title}</h2>
                 <p>{message}</p>
+                {children}
 
                 <div className="action-modal-actions">
                     {cancelLabel && onCancel && (
