@@ -1,0 +1,134 @@
+.profile-page {
+    background: #f4f4f5;
+    min-height: 70vh;
+    padding: 50px 20px;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profile-container > h1 {
+    text-align: center;
+    font-size: 30px;
+    margin: 0 0 35px;
+}
+
+.profile-empty {
+    background: #fff;
+    border-radius: 12px;
+    padding: 50px 24px;
+    text-align: center;
+}
+
+.profile-empty h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+.profile-empty p {
+    margin: 0 0 20px;
+    color: #666;
+}
+
+.profile-login-link {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #6258f5;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.profile-sidebar,
+.profile-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.profile-tabs {
+    display: grid;
+    gap: 10px;
+}
+
+.profile-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.profile-tab-btn:hover {
+    background: #f9f8ff;
+    border-color: #c7c3ff;
+}
+
+.profile-tab-btn.active {
+    background: #6258f5;
+    border-color: #6258f5;
+    color: #fff;
+    font-weight: 600;
+}
+
+.profile-content-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 24px;
+}
+
+.profile-content-header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.profile-content-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.profile-placeholder {
+    padding: 24px;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    background: #fafafa;
+    color: #6b7280;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .profile-page {
+        padding: 30px 15px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar,
+    .profile-content {
+        padding: 20px;
+    }
+}

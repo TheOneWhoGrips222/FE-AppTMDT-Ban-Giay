@@ -4,6 +4,7 @@ import Home from "../pages/Home";
 import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import Orders from "../pages/Orders";
+import Profile from "../pages/Profile";
 import {WishListPage} from "../pages/WishListPage";
 import {LoginPage} from "../pages/LoginPage";
 import {ProductListPage} from "../pages/ProductListPage";
@@ -40,6 +41,11 @@ export const router = createBrowserRouter([
             {
                 path: "orders",
                 element: <Orders />
+            },
+
+            {
+                path: "profile",
+                element: <Profile />
             },
 
             {
