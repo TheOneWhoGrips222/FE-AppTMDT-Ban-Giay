@@ -1,0 +1,195 @@
+.vnpay-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.vnpay-modal-card {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+}
+
+.vnpay-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 16px;
+}
+
+.vnpay-modal-header > span {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.vnpay-brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.vnpay-brand-vn {
+    color: #ed1c24;
+}
+
+.vnpay-brand-pay {
+    color: #005baa;
+}
+
+.vnpay-modal-card h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+}
+
+.vnpay-order-info {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.vnpay-order-info > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.vnpay-order-info span {
+    color: #64748b;
+}
+
+.vnpay-amount {
+    color: #005baa;
+    font-size: 17px;
+}
+
+.vnpay-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.vnpay-tab {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vnpay-tab.active {
+    background: #eff6ff;
+    border-color: #005baa;
+    color: #005baa;
+}
+
+.vnpay-qr-box {
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.vnpay-qr-svg {
+    width: 150px;
+    height: 150px;
+    display: block;
+    margin: 0 auto 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.vnpay-qr-box p {
+    margin: 0;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.vnpay-bank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.vnpay-bank-btn {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    gap: 4px;
+}
+
+.vnpay-bank-btn strong {
+    font-size: 14px;
+    color: #005baa;
+}
+
+.vnpay-bank-btn span {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.vnpay-bank-btn.active {
+    border-color: #005baa;
+    background: #eff6ff;
+}
+
+.vnpay-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.vnpay-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vnpay-btn--cancel {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.vnpay-btn--cancel:hover {
+    background: #e5e7eb;
+}
+
+.vnpay-btn--confirm {
+    background: #005baa;
+    color: #fff;
+}
+
+.vnpay-btn--confirm:hover {
+    background: #004687;
+}

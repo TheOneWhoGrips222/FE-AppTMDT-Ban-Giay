@@ -63,11 +63,22 @@
     border-color: #6258f5;
 }
 
+.checkout-payment-list {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
 .checkout-payment {
-    border: 1px solid #6258f5;
+    border: 1px solid #ddd;
     border-radius: 8px;
     padding: 18px;
-    margin-bottom: 25px;
+    background: #fff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.checkout-payment.active {
+    border-color: #6258f5;
     background: #f9f8ff;
 }
 

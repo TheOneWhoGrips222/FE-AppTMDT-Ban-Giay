@@ -3,9 +3,29 @@ import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import ActionModal from "../compoments/ActionModal";
-import { getCurrentUserId, removeFromCart } from "../store/slice/CartSlice";
+import VnpayModal from "../compoments/VnpayModal";
+import { type CartItem, getCurrentUserId, removeFromCart } from "../store/slice/CartSlice";
 import type { RootState } from "../store/store";
 import "../styles/Checkout.css";
+
+type PaymentMethod = "COD" | "VNPAY";
+
+type CheckoutOrder = {
+    id: string;
+    userId: string;
+    fullName: string;
+    phone: string;
+    address: string;
+    note: string;
+    paymentMethod: PaymentMethod;
+    paymentStatus: string;
+    status: string;
+    items: CartItem[];
+    total: number;
+    createdAt: string;
+    vnpayBank?: string;
+    vnpayTransactionNo?: string;
+};
 
 type StoredUser = {
     id: number | string;
@@ -58,7 +78,49 @@ export default function Checkout() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [formError, setFormError] = useState("");
-    const [createdOrderId, setCreatedOrderId] = useState<string | null>(null);
+    const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("COD");
+    const [pendingVnpayOrder, setPendingVnpayOrder] = useState<CheckoutOrder | null>(null);
+    const [createdOrder, setCreatedOrder] = useState<CheckoutOrder | null>(null);
+
+    const readOrdersForUser = (userId: string) => {
+        const storageKey = `orders_${userId}`;
+
+        try {
+            const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            if (!Array.isArray(parsed)) {
+                setFormError("Dữ liệu đơn hàng không hợp lệ.");
+                return null;
+            }
+            return { storageKey, orders: parsed };
+        } catch {
+            setFormError("Không đọc được dữ liệu đơn hàng.");
+            return null;
+        }
+    };
+
+    const saveCompletedOrder = (order: CheckoutOrder) => {
+        const stored = readOrdersForUser(order.userId);
+        if (!stored) return;
+
+        try {
+            localStorage.setItem(
+                stored.storageKey,
+                JSON.stringify([...stored.orders, order])
+            );
+        } catch {
+            setFormError("Không thể lưu đơn hàng. Vui lòng thử lại.");
+            return;
+        }
+
+        order.items.forEach(item => {
+            dispatch(removeFromCart({
+                productId: item.productId,
+                variantId: item.variantId
+            }));
+        });
+
+        setCreatedOrder(order);
+    };
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -95,53 +157,31 @@ export default function Checkout() {
             return;
         }
 
-        const storageKey = `orders_${userId}`;
-        let orders;
-
-        try {
-            orders = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        } catch {
-            setFormError("Không đọc được dữ liệu đơn hàng.");
+        if (!readOrdersForUser(userId)) {
             return;
         }
 
-        if (!Array.isArray(orders)) {
-            setFormError("Dữ liệu đơn hàng không hợp lệ.");
-            return;
-        }
-
-        const order = {
-            id: `COD-${Date.now()}`,
+        const order: CheckoutOrder = {
+            id: `${paymentMethod}-${Date.now()}`,
             userId,
             fullName,
             phone,
             address,
             note,
-            paymentMethod: "COD",
+            paymentMethod,
+            paymentStatus: paymentMethod === "VNPAY" ? "Đã thanh toán" : "Chưa thanh toán",
             status: "Chờ xác nhận",
             items: selectedItems.map(item => ({ ...item })),
             total: subtotal,
             createdAt: new Date().toISOString()
         };
 
-        try {
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify([...orders, order])
-            );
-        } catch {
-            setFormError("Không thể lưu đơn hàng. Vui lòng thử lại.");
+        if (paymentMethod === "VNPAY") {
+            setPendingVnpayOrder(order);
             return;
         }
 
-        selectedItems.forEach(item => {
-            dispatch(removeFromCart({
-                productId: item.productId,
-                variantId: item.variantId
-            }));
-        });
-
-        setCreatedOrderId(order.id);
+        saveCompletedOrder(order);
     };
 
     return (
@@ -149,10 +189,10 @@ export default function Checkout() {
             <div className="checkout-container">
                 <h1>Thanh toán đơn hàng</h1>
 
-                {createdOrderId ? (
+                {createdOrder ? (
                     <div className="checkout-empty">
                         <h2>Đặt hàng thành công!</h2>
-                        <p>Mã đơn hàng của bạn là {createdOrderId}.</p>
+                        <p>Mã đơn hàng của bạn là {createdOrder.id}.</p>
                         <Link to="/orders">Xem đơn hàng</Link>
                     </div>
                 ) : !currentUserId ? (
@@ -223,17 +263,34 @@ export default function Checkout() {
 
                             <h2>Phương thức thanh toán</h2>
 
-                            <div className="checkout-payment">
-                                <label>
-                                    <input
-                                        type="radio"
-                                        name="payment"
-                                        value="COD"
-                                        defaultChecked
-                                    />
-                                    Thanh toán khi nhận hàng (COD)
-                                </label>
-                                <p>Thanh toán bằng tiền mặt khi nhận hàng.</p>
+                            <div className="checkout-payment-list">
+                                <div className={paymentMethod === "COD" ? "checkout-payment active" : "checkout-payment"}>
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="payment"
+                                            value="COD"
+                                            checked={paymentMethod === "COD"}
+                                            onChange={() => setPaymentMethod("COD")}
+                                        />
+                                        Thanh toán khi nhận hàng (COD)
+                                    </label>
+                                    <p>Thanh toán bằng tiền mặt khi nhận hàng.</p>
+                                </div>
+
+                                <div className={paymentMethod === "VNPAY" ? "checkout-payment active" : "checkout-payment"}>
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="payment"
+                                            value="VNPAY"
+                                            checked={paymentMethod === "VNPAY"}
+                                            onChange={() => setPaymentMethod("VNPAY")}
+                                        />
+                                        Thanh toán trực tuyến qua VNPAY
+                                    </label>
+                                    <p>Quét mã VNPAY-QR hoặc thanh toán qua thẻ ATM / tài khoản ngân hàng.</p>
+                                </div>
                             </div>
 
                             {formError && (
@@ -244,7 +301,7 @@ export default function Checkout() {
                                 type="submit"
                                 className="checkout-submit"
                             >
-                                Đặt hàng
+                                {paymentMethod === "VNPAY" ? "Thanh toán qua VNPAY" : "Đặt hàng"}
                             </button>
                         </form>
 
@@ -281,10 +338,34 @@ export default function Checkout() {
                 )}
             </div>
 
+            <VnpayModal
+                isOpen={Boolean(pendingVnpayOrder)}
+                orderCode={pendingVnpayOrder?.id ?? ""}
+                amount={pendingVnpayOrder?.total ?? 0}
+                onSuccess={(bankCode, transactionNo) => {
+                    if (!pendingVnpayOrder) return;
+                    const paidOrder: CheckoutOrder = {
+                        ...pendingVnpayOrder,
+                        vnpayBank: bankCode,
+                        vnpayTransactionNo: transactionNo
+                    };
+                    setPendingVnpayOrder(null);
+                    saveCompletedOrder(paidOrder);
+                }}
+                onCancel={() => {
+                    setPendingVnpayOrder(null);
+                    setFormError("Giao dịch VNPAY đã bị hủy. Bạn có thể thử lại hoặc chọn phương thức khác.");
+                }}
+            />
+
             <ActionModal
-                isOpen={Boolean(createdOrderId)}
-                title="Đặt hàng thành công!"
-                message={`Đơn hàng ${createdOrderId ?? ""} đã được ghi nhận với phương thức thanh toán COD.`}
+                isOpen={Boolean(createdOrder)}
+                title={createdOrder?.paymentMethod === "VNPAY" ? "Thanh toán VNPAY thành công!" : "Đặt hàng thành công!"}
+                message={
+                    createdOrder?.paymentMethod === "VNPAY"
+                        ? `Đơn hàng ${createdOrder.id} đã thanh toán thành công qua ${createdOrder.vnpayBank ?? "VNPAY"}.`
+                        : `Đơn hàng ${createdOrder?.id ?? ""} đã được ghi nhận với phương thức thanh toán COD.`
+                }
                 variant="primary"
                 confirmLabel="Xem đơn hàng"
                 onConfirm={() => navigate("/orders")}
