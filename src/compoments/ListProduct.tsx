@@ -1,6 +1,6 @@
 
 
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {load} from "../store/slice/ProductSlice";
 import '../styles/product-list.css';
@@ -10,10 +10,13 @@ import {wishList} from "../types/wish-list";
 
 
 export default function ListProduct(){
-
+    const [wl , setwl] = useState([]);
     const navigate = useNavigate();
     const { data, loading, error } = useAPI("/products.json");
-
+    useEffect(() => {
+        const uid = getUserId();
+        setwl(loadWishList(uid));
+    }, []);
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -21,7 +24,41 @@ export default function ListProduct(){
         return <div>Lỗi: {error}</div>;
     }
 
+    function isProductInWishList(listPId: number[], pid: number): boolean {
+        for (let i = 0; i < listPId.length; i++) {
+            if (listPId[i] === pid) {
+                return true;
+            }
+        }
+        return false;
+    }
 
+    function getUserId() {
+        let uid ;
+        if (localStorage.getItem("id") == null) {
+            uid = Number(sessionStorage.getItem("id"));
+        } else {
+            uid = Number(localStorage.getItem("id"));
+        }
+        return uid;
+    }
+
+    function loadWishList(uid:number) {
+        if (uid == null) {
+            return [];
+        }
+        const raw = localStorage.getItem("wish-list");
+        if (raw == null) {
+            return [];
+        }
+        const list: wishList[] = JSON.parse(raw);
+        for (let i = 0; i < list.length; i++) {
+            if (list[i].uid === uid) {
+                return list[i].listPId;
+            }
+        }
+        return [];
+    }
 
     function checkLogin() {
         if (localStorage.getItem("id") == null && sessionStorage.getItem("id") == null) {
@@ -59,14 +96,27 @@ export default function ListProduct(){
         if(localStorage.getItem("wish-list") == null){
             newWP.listPId.push(pid);
            localStorage.setItem("wish-list",JSON.stringify([newWP]));
+            setwl([pid]);
            return
         }
         const newList = JSON.parse(localStorage.getItem("wish-list"));
 
             if(isExistWishListId(uid) == true){
                 for(let i = 0; i < newList.length; i++) {
-                    if (newList[i].uid == uid && !newList[i].listPId.includes(pid)) {
-                       newList[i].listPId.push(pid);
+                    if (newList[i].uid == uid ) {
+                        if(isProductInWishList(newList[i].listPId,pid)){
+                           const raw = [];
+                            for (let j = 0; j < newList[i].listPId.length; j++) {
+                                if (newList[i].listPId[j] !== pid) {
+                                    raw.push(newList[i].listPId[j]);
+                                }
+                                newList[i].listPId = raw;
+                            }
+                        }
+                        else {
+                            newList[i].listPId.push(pid);
+                        }
+
                    }
                 }
             }
@@ -78,7 +128,16 @@ export default function ListProduct(){
         }
 
         localStorage.setItem("wish-list",JSON.stringify(newList));
+
+        const updatedPIds: number[] = [];
+        const currentList = loadWishList(uid);
+        for (let i = 0; i < currentList.length; i++) {
+            updatedPIds.push(currentList[i]);
+        }
+        setwl(updatedPIds);
     }
+
+
     return (<>
         <div className="shop-main">
             <div className="shop-header">
@@ -97,12 +156,15 @@ export default function ListProduct(){
             <div className="shop-product-grid">
                 {data.map((product) => (
                 <a href="#" className="product-card" style={{ textDecoration: 'none' }}>
+                    <button type="button"  aria-label="Yêu thích"  className={isProductInWishList(wl, product.id) ? "btn-wishlist active" : "btn-wishlist"} onClick={(e) => { e.preventDefault(); e.stopPropagation(); addWishList(product.id); }}>
+                        <i className="fa fa-heart"></i>
+                    </button>
                     <img src={product.images[0]} alt="Giày Nike Air Force 1" />
                     <h3>{product.name}</h3>
                     <div className="price">{product.price.toLocaleString("vi-VN") + " đ"}</div>
 
                     <div style={{ padding: '0 14px 14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                        <button type="button" className="btn-buy" onClick={() =>addWishList(product.id)}>
+                        <button type="button" className="btn-buy" >
                             <i className="fa fa-shopping-cart" ></i> Thêm vào giỏ hàng
                         </button>
                         <button type="button" className="btn" style={{ margin: 0, width: '100%', background: '#ff4d4f' }}>
