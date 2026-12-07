@@ -46,7 +46,11 @@ const CANCEL_REASONS = [
 const formatPrice = (value: number) =>
     Number(value).toLocaleString("vi-VN") + " đ";
 
-export default function Orders() {
+type OrdersProps = {
+    embedded?: boolean;
+};
+
+export default function Orders({ embedded = false }: OrdersProps) {
     const [orders, setOrders] = useState<Order[]>([]);
     const [error, setError] = useState("");
     const [loggedIn, setLoggedIn] = useState(true);
@@ -194,10 +198,15 @@ export default function Orders() {
         cancelModalMessage = `Vui lòng chọn lý do hủy đơn hàng ${pendingCancelId}:`;
     }
 
+    let pageClassName = "orders-page";
+    if (embedded) {
+        pageClassName = "orders-page orders-page--embedded";
+    }
+
     return (
-        <section className="orders-page">
+        <section className={pageClassName}>
             <div className="orders-container">
-                <h1>Đơn hàng của tôi</h1>
+                {!embedded && <h1>Đơn hàng của tôi</h1>}
 
                 {!loggedIn ? (
                     <div className="orders-empty">

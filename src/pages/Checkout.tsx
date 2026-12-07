@@ -193,7 +193,7 @@ export default function Checkout() {
                     <div className="checkout-empty">
                         <h2>Đặt hàng thành công!</h2>
                         <p>Mã đơn hàng của bạn là {createdOrder.id}.</p>
-                        <Link to="/orders">Xem đơn hàng</Link>
+                        <Link to="/profile?tab=orders">Xem đơn hàng</Link>
                     </div>
                 ) : !currentUserId ? (
                     <div className="checkout-empty">
@@ -368,7 +368,7 @@ export default function Checkout() {
                 }
                 variant="primary"
                 confirmLabel="Xem đơn hàng"
-                onConfirm={() => navigate("/orders")}
+                onConfirm={() => navigate("/profile?tab=orders")}
             />
         </section>
     );
