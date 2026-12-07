@@ -4,10 +4,12 @@ import {useDispatch} from "react-redux";
 import {useNavigate} from "react-router-dom";
 import useAPI from "../hook/useAPI";
 import {Product} from "../types/product";
+import {wishList} from "../types/wish-list";
 export default function WishList() {
 
       const navigate = useNavigate();
       const [list, setList] = useState([]);
+      const[listPWishList, setListPWishList] = useState([]);
     const { data, loading, error } = useAPI("/products.json");
       const dispatch = useDispatch();
       useEffect(() => {
@@ -52,6 +54,21 @@ export default function WishList() {
 
       }
 
+    function findUserWishList(uid:number){
+        const raw = localStorage.getItem("wish-list");
+        if(raw == null){
+            return [];
+        }
+        const wl = JSON.parse(raw);
+        for(let i=0; i<wl.length; i++){
+            if(wl[i].uid == uid){
+
+                return wl[i].listPId;
+            }
+        }
+     return [];
+    }
+
     function getListProductWL(){
         const uid = getUserId();
         const raw = localStorage.getItem("wish-list");
@@ -60,17 +77,58 @@ export default function WishList() {
         }
         const wishList = JSON.parse(raw);
         let newList : Product[] = [];
-        for(let i=0; i<wishList.length; i++){
-            if(wishList[i].uid == uid){
-                for (let j = 0; j < wishList[i].listPId.length; j++){
-                    let p = getProduct(wishList[i].listPId[j]);
-                    newList.push(p);
-                }
-            }
+        let listId = findUserWishList(uid);
+
+                for (let j = 0; j < listId.length; j++){
+                    let p = getProduct(listId[j]);
+                    if (p) {
+                        newList.push(p);
+                    }
+
         }
+        setListPWishList(listId);
         setList(newList);
     }
+     function  deleteId(pid:number){
+        const re = [];
+        for(let i=0; i<listPWishList.length; i++){
+            if(listPWishList[i] != pid){
+                re.push(listPWishList[i]);
 
+            }
+        }
+
+        return re;
+     }
+    function deleteProduct(pid : number){
+            const uid = getUserId();
+        const raw = localStorage.getItem("wish-list");
+        if (raw == null || raw == "") return;
+        const wl = JSON.parse(raw);
+            let newWl  = [];
+        const updatedIds = deleteId(pid);
+            for(let i=0; i<wl.length; i++){
+                if(wl[i].uid == uid ){
+                    const p = {
+                        uid: uid,
+                        listPId: deleteId(pid),
+                    };
+
+                    newWl.push(p);
+
+                }
+                else{
+                    newWl.push(wl[i]);
+            }
+                setListPWishList(updatedIds);
+                setList(list.filter((product) => product.id != pid));
+         localStorage.setItem("wish-list",JSON.stringify(newWl));
+        }
+
+
+
+
+    }
 
 
 
@@ -84,7 +142,9 @@ export default function WishList() {
                         <div className="wishlist-grid">
                             {list.map((product) => (
                             <div className="product-card wishlist-item">
-                                <a href="#" className="wishlist-remove-btn"><i className="fa fa-times"></i></a>
+                                <button type="button" className="wishlist-remove-btn" onClick={() => deleteProduct(product.id)}>
+                                    <i className="fa fa-times"></i>
+                                </button>
                                 <img src={product.images[0]} alt={product.name}/>
                                 <h3>{product.name}</h3>
                                 <div className="price">{product.price.toLocaleString("vi-VN") + " đ"}</div>
