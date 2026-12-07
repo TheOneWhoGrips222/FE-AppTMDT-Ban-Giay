@@ -1,13 +1,32 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import ProfileInfo from "../compoments/ProfileInfo";
+import Orders from "./Orders";
 import { getCurrentUserId } from "../store/slice/CartSlice";
 import "../styles/Profile.css";
 
 type ProfileTab = "info" | "orders" | "password";
 
+function getTabFromQuery(tabParam: string | null): ProfileTab {
+    if (tabParam === "orders") {
+        return "orders";
+    }
+    if (tabParam === "password") {
+        return "password";
+    }
+    return "info";
+}
+
 export default function Profile() {
-    const [activeTab, setActiveTab] = useState<ProfileTab>("info");
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeTab = getTabFromQuery(searchParams.get("tab"));
+
+    const handleSelectTab = (tabName: ProfileTab) => {
+        if (tabName === "info") {
+            setSearchParams({});
+        } else {
+            setSearchParams({ tab: tabName });
+        }
+    };
 
     const localId = localStorage.getItem("id");
     const sessionId = sessionStorage.getItem("id");
@@ -79,7 +98,7 @@ export default function Profile() {
                             <button
                                 type="button"
                                 className={getTabClassName("info")}
-                                onClick={() => setActiveTab("info")}
+                                onClick={() => handleSelectTab("info")}
                             >
                                 <i className="fa fa-user"></i>
                                 <span>Thông tin cá nhân</span>
@@ -88,7 +107,7 @@ export default function Profile() {
                             <button
                                 type="button"
                                 className={getTabClassName("orders")}
-                                onClick={() => setActiveTab("orders")}
+                                onClick={() => handleSelectTab("orders")}
                             >
                                 <i className="fa fa-box"></i>
                                 <span>Lịch sử đơn hàng</span>
@@ -97,7 +116,7 @@ export default function Profile() {
                             <button
                                 type="button"
                                 className={getTabClassName("password")}
-                                onClick={() => setActiveTab("password")}
+                                onClick={() => handleSelectTab("password")}
                             >
                                 <i className="fa fa-lock"></i>
                                 <span>Đổi mật khẩu</span>
@@ -115,7 +134,11 @@ export default function Profile() {
                             <ProfileInfo userId={userId} />
                         )}
 
-                        {activeTab !== "info" && (
+                        {activeTab === "orders" && (
+                            <Orders embedded />
+                        )}
+
+                        {activeTab === "password" && (
                             <div className="profile-placeholder">
                                 Nội dung mục "{tabTitle}" sẽ được hiển thị tại đây.
                             </div>
