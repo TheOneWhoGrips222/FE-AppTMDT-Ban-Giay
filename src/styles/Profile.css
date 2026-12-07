@@ -118,6 +118,146 @@
     text-align: center;
 }
 
+.profile-empty--inner {
+    padding: 30px 20px;
+    background: #fafafa;
+}
+
+.profile-info-form {
+    max-width: 560px;
+}
+
+.profile-info-avatar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.profile-info-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+}
+
+.profile-info-avatar strong {
+    font-size: 18px;
+}
+
+.profile-info-avatar p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.profile-info-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-info-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.profile-info-form input:focus {
+    outline: none;
+    border-color: #6258f5;
+}
+
+.profile-avatar-toggle {
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #6258f5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-avatar-toggle:hover {
+    text-decoration: underline;
+}
+
+.profile-avatar-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f9fafb;
+}
+
+.profile-avatar-option {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.profile-avatar-option img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-avatar-option:hover {
+    border-color: #c7c3ff;
+}
+
+.profile-avatar-option.active {
+    border-color: #6258f5;
+}
+
+.profile-message {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.profile-message--error {
+    background: #fee4e2;
+    color: #b42318;
+}
+
+.profile-message--success {
+    background: #dcfae6;
+    color: #067647;
+}
+
+.profile-save-btn {
+    padding: 12px 28px;
+    background: #6258f5;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-save-btn:hover {
+    background: #4f46e5;
+}
+
 @media (max-width: 850px) {
     .profile-page {
         padding: 30px 15px;

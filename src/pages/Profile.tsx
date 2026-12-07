@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import ProfileInfo from "../compoments/ProfileInfo";
 import { getCurrentUserId } from "../store/slice/CartSlice";
 import "../styles/Profile.css";
 
@@ -110,9 +111,15 @@ export default function Profile() {
                             <p>{tabDescription}</p>
                         </div>
 
-                        <div className="profile-placeholder">
-                            Nội dung mục "{tabTitle}" sẽ được hiển thị tại đây.
-                        </div>
+                        {activeTab === "info" && (
+                            <ProfileInfo userId={userId} />
+                        )}
+
+                        {activeTab !== "info" && (
+                            <div className="profile-placeholder">
+                                Nội dung mục "{tabTitle}" sẽ được hiển thị tại đây.
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
