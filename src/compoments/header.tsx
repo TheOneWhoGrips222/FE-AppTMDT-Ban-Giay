@@ -95,16 +95,16 @@ export default function Header(){
             </div>
             <div className="header__main">
                 <div className="container">
-                    <a href="./index.html" className="header__logo">
+                    <Link to="/" className="header__logo">
                         <img src="/logo.png" alt="TTB"/>
-                    </a>
+                    </Link>
                     <div className="header__search">
                         <input type="text" placeholder="Tìm kiếm giày Adidas, Nike, Sneaker..."/>
                         <button><i className="fa fa-search"></i></button>
                     </div>
                     <div className="header__actions">
                         <Link to="/profile"><i className="fa fa-user"></i> Tài khoản</Link>
-                        <a href=""><i className="fa fa-heart"></i> Yêu thích</a>
+                        <Link to="/wish-list"><i className="fa fa-heart"></i> Yêu thích</Link>
                         <Link to="/cart"><i className="fa fa-shopping-cart"></i> Giỏ hàng ({cartCount})</Link>
                     </div>
                 </div>
@@ -113,7 +113,7 @@ export default function Header(){
                 <div className="container">
                     <ul>
                         <li className="nav-item has-megamenu">
-                            <a href="">Loại giày <i className="fa fa-chevron-down"></i></a>
+                            <Link to="/product-list">Loại giày <i className="fa fa-chevron-down"></i></Link>
                             <div className="mega-menu">
                                 {categoriesList.map((item) => (
                                     <div className="subitem" key={item.id}>
@@ -124,7 +124,7 @@ export default function Header(){
                         </li>
 
                         <li className="nav-item has-megamenu">
-                            <a href="">Hãng <i className="fa fa-chevron-down"></i></a>
+                            <Link to="/product-list">Hãng <i className="fa fa-chevron-down"></i></Link>
                             <div className="mega-menu">
                                 {brandsList.map((item) => (
                                     <div className="subitem" key={item.id}>
