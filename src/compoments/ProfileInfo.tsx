@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
-type StoredUser = {
+export type StoredUser = {
     id: number;
     email: string;
     password: string;
@@ -40,7 +40,7 @@ const AVATAR_LIST: string[] = [
     makeAvatar("#374151")
 ];
 
-function readUsers(): StoredUser[] {
+export function readUsers(): StoredUser[] {
     const raw = localStorage.getItem("users");
     if (raw === null) {
         return [];
@@ -57,7 +57,7 @@ function readUsers(): StoredUser[] {
     }
 }
 
-function findUserIndex(users: StoredUser[], userId: string): number {
+export function findUserIndex(users: StoredUser[], userId: string): number {
     for (let i = 0; i < users.length; i++) {
         if (String(users[i].id) === userId) {
             return i;
