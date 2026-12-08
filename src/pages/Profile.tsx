@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import ProfileInfo from "../compoments/ProfileInfo";
+import ProfilePassword from "../compoments/ProfilePassword";
 import Orders from "./Orders";
 import { getCurrentUserId } from "../store/slice/CartSlice";
 import "../styles/Profile.css";
@@ -139,9 +140,7 @@ export default function Profile() {
                         )}
 
                         {activeTab === "password" && (
-                            <div className="profile-placeholder">
-                                Nội dung mục "{tabTitle}" sẽ được hiển thị tại đây.
-                            </div>
+                            <ProfilePassword userId={userId} />
                         )}
                     </div>
                 </div>
