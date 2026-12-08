@@ -127,3 +127,39 @@ main .content {
     border-radius: 10px;
     object-fit: cover;
 }
+.old-price {
+    text-decoration: line-through;
+    color: #888888;
+}
+.product-detail .image {
+    width: 700px;
+    flex-shrink: 0;
+}
+
+.product-detail .image .main-img {
+    width: 100%;
+    height: 380px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-detail .image .sub-images {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.product-detail .image .sub-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.product-detail .image .sub-img.active {
+    border-color: #1976d2;
+}
