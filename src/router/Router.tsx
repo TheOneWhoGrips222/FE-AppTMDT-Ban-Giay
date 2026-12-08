@@ -12,6 +12,8 @@ import {RegisterPage} from "../pages/RegisterPage";
 import{dataProduct} from "../data/products";
 import {store} from "../store/store";
 import {load} from "../store/slice/ProductSlice";
+import {ErrorPage} from "./ErrorPage";
+import {ProductDetailPage} from "../pages/ProductDetailPage";
 
 const productLoader: () => Promise<boolean> = async () => {
     const data = dataProduct ;
@@ -22,7 +24,7 @@ export const router = createBrowserRouter([
     {
         path: '/',
         element:<Layout />,
-        errorElement: <Error />,
+        errorElement: <ErrorPage />,
         children: [
             {
                 index : true,
@@ -65,6 +67,11 @@ export const router = createBrowserRouter([
                 path: "product-list",
                 element: <ProductListPage />,
                 loader: productLoader
+            },
+            {
+                path: "product-detail/:id",
+                element: <ProductDetailPage/>,
+
             }
 
         ]

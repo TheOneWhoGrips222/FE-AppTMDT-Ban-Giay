@@ -155,7 +155,7 @@ export default function ListProduct(){
 
             <div className="shop-product-grid">
                 {data.map((product) => (
-                <a href="#" className="product-card" style={{ textDecoration: 'none' }}>
+                <Link to={"/product-detail/" + product.id} className="product-card" style={{ textDecoration: 'none' }}>
                     <button type="button"  aria-label="Yêu thích"  className={isProductInWishList(wl, product.id) ? "btn-wishlist active" : "btn-wishlist"} onClick={(e) => { e.preventDefault(); e.stopPropagation(); addWishList(product.id); }}>
                         <i className="fa fa-heart"></i>
                     </button>
@@ -171,7 +171,7 @@ export default function ListProduct(){
                             Mua ngay
                         </button>
                     </div>
-                </a>
+                </Link>
 
 
                 ))}
