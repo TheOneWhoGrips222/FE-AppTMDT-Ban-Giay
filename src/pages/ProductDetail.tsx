@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { dataProduct } from "../data/products";
 import { brandsList } from "../data/brands";
 import { categoriesList } from "../data/categories";
+import { addToCart } from "../store/slice/CartSlice";
 import { formatVND } from "../utils/format";
 import "../styles/ProductDetail.css";
 
@@ -25,13 +26,31 @@ export default function ProductDetail() {
 }
 
 function ProductView({ product }: { product: any }) {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
     const [mainImg, setMainImg] = useState(product.images[0]);
+    const colors = [...new Set(product.variants.map((v: any) => v.color))] as string[];
+    const [color, setColor] = useState<string>(colors[0]);
+    const [size, setSize] = useState<number | null>(null);
+    const [qty, setQty] = useState(1);
+    const [msg, setMsg] = useState("");
 
     const brand = brandsList.find((b) => b.id === product.brand_id);
     const category = categoriesList.find((c) => c.id === product.category_id);
     const totalStock = product.variants.reduce((s: number, v: any) => s + v.stock, 0);
     const discount = product.oldPrice > product.price
         ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+
+    const variantsOfColor = product.variants.filter((v: any) => v.color === color);
+    const variant = variantsOfColor.find((v: any) => v.size === size);
+
+    const handleAdd = (): boolean => {
+        if (!variant) { setMsg("Vui lòng chọn size"); return false; }
+        dispatch(addToCart({ product, variant, quantity: qty }));
+        setMsg("Đã thêm vào giỏ hàng ✓");
+        return true;
+    };
 
     return (
         <section className="pd">
@@ -66,6 +85,34 @@ function ProductView({ product }: { product: any }) {
                         <p className={totalStock > 0 ? "pd-instock" : "pd-outstock"}>
                             {totalStock > 0 ? `Còn hàng (${totalStock} sản phẩm)` : "Hết hàng"}
                         </p>
+
+                        <div className="pd-option">
+                            <b>Màu:</b>
+                            {colors.map((c) => (
+                                <button key={c} className={c === color ? "active" : ""}
+                                        onClick={() => { setColor(c); setSize(null); setQty(1); setMsg(""); }}>{c}</button>
+                            ))}
+                        </div>
+                        <div className="pd-option">
+                            <b>Size:</b>
+                            {variantsOfColor.map((v: any) => (
+                                <button key={v.id} disabled={v.stock === 0}
+                                        className={v.size === size ? "active" : ""}
+                                        onClick={() => { setSize(v.size); setQty(1); setMsg(""); }}>{v.size}</button>
+                            ))}
+                        </div>
+                        {variant && <p className="pd-stockline">Còn {variant.stock} sản phẩm</p>}
+
+                        <div className="pd-qty">
+                            <button onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
+                            <span>{qty}</span>
+                            <button onClick={() => setQty((q) => Math.min(variant?.stock ?? 1, q + 1))}>+</button>
+                        </div>
+                        {msg && <p className="pd-msg">{msg}</p>}
+                        <div className="pd-actions">
+                            <button className="btn btn-primary" onClick={handleAdd}>Thêm vào giỏ</button>
+                            <button className="btn btn-secondary" onClick={() => handleAdd() && navigate("/cart")}>Mua ngay</button>
+                        </div>
                     </div>
                 </div>
             </div>

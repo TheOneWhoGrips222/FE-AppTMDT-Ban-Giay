@@ -66,3 +66,61 @@
     color: #d0021b;
     margin-bottom: 16px;
 }
+.pd-option {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.pd-option b {
+    min-width: 50px; }
+
+.pd-option button {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.pd-option button.active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: #fff;
+}
+.pd-option button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.pd-stockline {
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+.pd-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+.pd-qty button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #fff;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+.pd-qty span {
+    min-width: 40px;
+    text-align: center;
+}
+.pd-msg {
+    margin-bottom: 10px;
+    color: #d0021b;
+}
+.pd-actions {
+    display: flex;
+    gap: 12px;
+}

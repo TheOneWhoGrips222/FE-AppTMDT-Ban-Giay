@@ -2,8 +2,12 @@ import './header.css';
 import { Link } from "react-router-dom";
 import { categoriesList } from "../data/categories";
 import { brandsList } from "../data/brands";
+import { useSelector } from "react-redux";
 
 export default function Header() {
+    const count = useSelector((s: any) =>
+        s.cart.reduce((t: number, i: any) => t + i.quantity, 0)
+    );
     return (<>
         <header className="header">
             <div className="header__top-bar">
@@ -26,7 +30,7 @@ export default function Header() {
                     <div className="header__actions">
                         <a href=""><i className="fa fa-user"></i> Tài khoản</a>
                         <a href=""><i className="fa fa-heart"></i> Yêu thích</a>
-                        <Link to="/cart"><i className="fa fa-shopping-cart"></i> Giỏ hàng (0)</Link>
+                        <Link to="/cart"><i className="fa fa-shopping-cart"></i> Giỏ hàng ({count})</Link>
                     </div>
                 </div>
             </div>
