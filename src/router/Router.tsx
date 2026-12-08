@@ -69,7 +69,7 @@ export const router = createBrowserRouter([
                 loader: productLoader
             },
             {
-                path: "product-detail",
+                path: "product-detail/:id",
                 element: <ProductDetailPage/>,
 
             }
