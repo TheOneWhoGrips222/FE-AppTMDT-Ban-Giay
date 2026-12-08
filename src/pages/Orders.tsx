@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import ActionModal from "../compoments/ActionModal";
-import { getCurrentUserId } from "../store/slice/CartSlice";
+import { addToCart, getCurrentUserId } from "../store/slice/CartSlice";
 import "../styles/Orders.css";
 
 type OrderItem = {
@@ -13,6 +14,7 @@ type OrderItem = {
     image: string;
     size: number;
     color: string;
+    stock?: number;
     quantity: number;
 };
 
@@ -51,6 +53,8 @@ type OrdersProps = {
 };
 
 export default function Orders({ embedded = false }: OrdersProps) {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
     const [orders, setOrders] = useState<Order[]>([]);
     const [error, setError] = useState("");
     const [loggedIn, setLoggedIn] = useState(true);
@@ -114,6 +118,54 @@ export default function Orders({ embedded = false }: OrdersProps) {
     const closeCancelModal = () => {
         setReasonError("");
         setPendingCancelId(null);
+    };
+
+    const canBuyAgain = (status: string) => {
+        if (status === "Đã hủy" || status === "Đã hoàn thành" || status === "Hoàn thành") {
+            return true;
+        }
+        return false;
+    };
+
+    const handleBuyAgain = (order: Order) => {
+        setActionError("");
+
+        if (!Array.isArray(order.items) || order.items.length === 0) {
+            setActionError("Đơn hàng không có sản phẩm để mua lại.");
+            return;
+        }
+
+        let addedCount = 0;
+        for (let i = 0; i < order.items.length; i++) {
+            const item = order.items[i];
+
+            let itemStock = item.stock;
+            if (typeof itemStock !== "number" || itemStock <= 0) {
+                itemStock = Math.max(item.quantity, 10);
+            }
+
+            let itemQuantity = item.quantity;
+            if (typeof itemQuantity !== "number" || itemQuantity < 1) {
+                itemQuantity = 1;
+            }
+
+            dispatch(addToCart({
+                productId: item.productId,
+                variantId: item.variantId,
+                name: item.name,
+                price: item.price,
+                image: item.image,
+                size: item.size,
+                color: item.color,
+                stock: itemStock,
+                quantity: itemQuantity
+            }));
+            addedCount = addedCount + 1;
+        }
+
+        if (addedCount > 0) {
+            navigate("/cart");
+        }
     };
 
     const confirmCancelOrder = () => {
@@ -269,6 +321,15 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                                 onClick={() => openCancelModal(order.id)}
                                             >
                                                 Hủy đơn hàng
+                                            </button>
+                                        )}
+                                        {canBuyAgain(order.status) && (
+                                            <button
+                                                type="button"
+                                                className="orders-reorder"
+                                                onClick={() => handleBuyAgain(order)}
+                                            >
+                                                Mua lại
                                             </button>
                                         )}
                                     </div>
