@@ -130,6 +130,21 @@
     color: #fff;
 }
 
+.orders-reorder {
+    padding: 8px 14px;
+    border: 1px solid #6258f5;
+    border-radius: 6px;
+    background: #6258f5;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.orders-reorder:hover {
+    background: #4f46e5;
+    border-color: #4f46e5;
+}
+
 .orders-product {
     display: flex;
     align-items: center;
