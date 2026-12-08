@@ -1,8 +1,9 @@
 import '../styles/product-detail.css';
 import {useParams} from "react-router-dom";
 import useAPI from "../hook/useAPI";
+import {useState} from "react";
 export default function DetailProduct(){
-
+const[activeImage, setActiveImage]=useState(0);
   const {id} = useParams();
     const { data, loading, error } = useAPI("/products.json");
 
@@ -26,13 +27,47 @@ export default function DetailProduct(){
     if (product === null) {
         return <div>Không tìm thấy sản phẩm</div>;
     }
+    let mainImage = "";
+    if (product.images.length > 0) {
+        mainImage = product.images[activeImage];
+    }
+    else {
+        mainImage = product.images[0];
+    }
+
+
+
     return (<>
         <main>
             <section className="product-info">
                 <div className="product-detail">
                     <div className="image">
-                        <img src={product.images[0]} alt={product.name}
+                        <img
+                            className="main-img"
+                            src={mainImage}
+                            alt={product.name}
                         />
+
+                        <div className="sub-images">
+                            {product.images.map((imgUrl, index) => {
+                                let subClass = "sub-img";
+                                if (index === activeImage) {
+                                    subClass = "sub-img active";
+                                }
+
+                                return (
+                                    <img
+                                        key={index}
+                                        src={imgUrl}
+                                        alt={product.name + " - " + String(index + 1)}
+                                        className={subClass}
+                                        onClick={() => {
+                                            setActiveImage(index);
+                                        }}
+                                    />
+                                );
+                            })}
+                        </div>
                     </div>
                     <div className="details">
                         <h2>{product.name}</h2>
