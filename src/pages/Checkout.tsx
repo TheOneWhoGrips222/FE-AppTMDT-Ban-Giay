@@ -4,8 +4,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import ActionModal from "../compoments/ActionModal";
 import VnpayModal from "../compoments/VnpayModal";
+import useAPI from "../hook/useAPI";
 import { type CartItem, getCurrentUserId, removeFromCart } from "../store/slice/CartSlice";
 import type { RootState } from "../store/store";
+import { syncCartItemWithProducts } from "../utils/cartHelper";
 import "../styles/Checkout.css";
 
 type PaymentMethod = "COD" | "VNPAY";
@@ -77,19 +79,14 @@ export default function Checkout() {
         selectedKeys = checkoutState.selectedKeys;
     }
 
-    let selectedItems: CartItem[] = [];
+    let rawSelectedItems: CartItem[] = [];
     if (buyNowItem !== null) {
-        selectedItems = [buyNowItem];
+        rawSelectedItems = [buyNowItem];
     } else {
-        selectedItems = cartItems.filter(item =>
+        rawSelectedItems = cartItems.filter(item =>
             selectedKeys.includes(`${item.productId}-${item.variantId}`)
         );
     }
-
-    const subtotal = selectedItems.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0
-    );
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -97,6 +94,21 @@ export default function Checkout() {
     const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("COD");
     const [pendingVnpayOrder, setPendingVnpayOrder] = useState<CheckoutOrder | null>(null);
     const [createdOrder, setCreatedOrder] = useState<CheckoutOrder | null>(null);
+    const { data, loading, error } = useAPI("/products.json");
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (error) {
+        return <div>Lỗi: {error}</div>;
+    }
+
+    const selectedItems = rawSelectedItems.map(item => syncCartItemWithProducts(item, data));
+
+    const subtotal = selectedItems.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+    );
 
     const readOrdersForUser = (userId: string) => {
         const storageKey = `orders_${userId}`;

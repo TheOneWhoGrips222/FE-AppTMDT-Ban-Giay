@@ -55,3 +55,63 @@ export function buildCartItem(product: Product, variant: productVariant): CartIt
         quantity: 1
     };
 }
+
+export function findProductById(products: Product[] | null, productId: number): Product | null {
+    if (!Array.isArray(products)) {
+        return null;
+    }
+
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].id === productId) {
+            return products[i];
+        }
+    }
+
+    return null;
+}
+
+export function findVariantById(variants: productVariant[], variantId: number): productVariant | null {
+    if (!Array.isArray(variants)) {
+        return null;
+    }
+
+    for (let i = 0; i < variants.length; i++) {
+        if (variants[i].id === variantId) {
+            return variants[i];
+        }
+    }
+
+    return null;
+}
+
+export function syncCartItemWithProducts(item: CartItem, products: Product[] | null): CartItem {
+    const product = findProductById(products, item.productId);
+    if (product === null) {
+        return item;
+    }
+
+    let image = item.image;
+    if (Array.isArray(product.images) && product.images.length > 0) {
+        image = product.images[0];
+    }
+
+    let size = item.size;
+    let color = item.color;
+    let stock = item.stock;
+    const variant = findVariantById(product.variants, item.variantId);
+    if (variant !== null) {
+        size = variant.size;
+        color = variant.color;
+        stock = variant.stock;
+    }
+
+    return {
+        ...item,
+        name: product.name,
+        price: product.price,
+        image: image,
+        size: size,
+        color: color,
+        stock: stock
+    };
+}

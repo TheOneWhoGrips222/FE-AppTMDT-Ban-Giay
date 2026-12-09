@@ -3,13 +3,25 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Cart.css";
 import { useDispatch, useSelector } from "react-redux";
+import useAPI from "../hook/useAPI";
 import { clearCart, removeFromCart, updateQuantity } from "../store/slice/CartSlice";
 import type { RootState } from "../store/store";
+import { syncCartItemWithProducts } from "../utils/cartHelper";
 
 export default function Cart() {
-    const cartItems = useSelector((state: RootState) => state.cart);
+    const rawCartItems = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch();
     const [unchecked, setUnchecked] = useState<string[]>([]);
+    const { data, loading, error } = useAPI("/products.json");
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (error) {
+        return <div>Lỗi: {error}</div>;
+    }
+
+    const cartItems = rawCartItems.map(item => syncCartItemWithProducts(item, data));
     const keyOf = (productId: number, variantId: number) => `${productId}-${variantId}`;
     const selectedItems = cartItems.filter(item => !unchecked.includes(keyOf(item.productId, item.variantId)));
     const allSelected = cartItems.length > 0 && selectedItems.length === cartItems.length;

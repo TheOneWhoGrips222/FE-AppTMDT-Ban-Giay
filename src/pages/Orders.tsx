@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import ActionModal from "../compoments/ActionModal";
+import useAPI from "../hook/useAPI";
 import { addToCart, getCurrentUserId } from "../store/slice/CartSlice";
+import { findProductById, syncCartItemWithProducts } from "../utils/cartHelper";
 import "../styles/Orders.css";
 
 type OrderItem = {
@@ -64,6 +66,7 @@ export default function Orders({ embedded = false }: OrdersProps) {
     const [otherReason, setOtherReason] = useState("");
     const [reasonError, setReasonError] = useState("");
     const [actionError, setActionError] = useState("");
+    const { data, loading, error: apiError } = useAPI("/products.json");
     const filterTabs = ["Tất cả", "Chờ xác nhận", "Đã hủy"];
     const filteredOrders = statusFilter === "Tất cả"
         ? orders
@@ -107,6 +110,13 @@ export default function Orders({ embedded = false }: OrdersProps) {
         }
     }, []);
 
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (apiError) {
+        return <div>Lỗi: {apiError}</div>;
+    }
+
     const openCancelModal = (orderId: string) => {
         setActionError("");
         setReasonError("");
@@ -149,7 +159,7 @@ export default function Orders({ embedded = false }: OrdersProps) {
                 itemQuantity = 1;
             }
 
-            dispatch(addToCart({
+            const syncedItem = syncCartItemWithProducts({
                 productId: item.productId,
                 variantId: item.variantId,
                 name: item.name,
@@ -159,7 +169,9 @@ export default function Orders({ embedded = false }: OrdersProps) {
                 color: item.color,
                 stock: itemStock,
                 quantity: itemQuantity
-            }));
+            }, data);
+
+            dispatch(addToCart(syncedItem));
             addedCount = addedCount + 1;
         }
 
@@ -336,22 +348,34 @@ export default function Orders({ embedded = false }: OrdersProps) {
 
                                 </div>
 
-                                {order.items.map(item => (
-                                    <div
-                                        className="orders-product"
-                                        key={`${item.productId}-${item.variantId}`}
-                                    >
-                                        <img src={item.image} alt={item.name} />
-                                        <div className="orders-product-info">
-                                            <h3>{item.name}</h3>
-                                            <p>Size: {item.size} | Màu: {item.color}</p>
-                                            <p>Số lượng: {item.quantity}</p>
+                                {order.items.map(item => {
+                                    const matchedProduct = findProductById(data, item.productId);
+                                    let displayName = item.name;
+                                    let displayImage = item.image;
+                                    if (matchedProduct !== null) {
+                                        displayName = matchedProduct.name;
+                                        if (Array.isArray(matchedProduct.images) && matchedProduct.images.length > 0) {
+                                            displayImage = matchedProduct.images[0];
+                                        }
+                                    }
+
+                                    return (
+                                        <div
+                                            className="orders-product"
+                                            key={`${item.productId}-${item.variantId}`}
+                                        >
+                                            <img src={displayImage} alt={displayName} />
+                                            <div className="orders-product-info">
+                                                <h3>{displayName}</h3>
+                                                <p>Size: {item.size} | Màu: {item.color}</p>
+                                                <p>Số lượng: {item.quantity}</p>
+                                            </div>
+                                            <strong>
+                                                {formatPrice(item.price * item.quantity)}
+                                            </strong>
                                         </div>
-                                        <strong>
-                                            {formatPrice(item.price * item.quantity)}
-                                        </strong>
-                                    </div>
-                                ))}
+                                    );
+                                })}
 
                                 {order.status === "Đã hủy" && order.cancelReason && (
                                     <div className="orders-cancel-reason">
