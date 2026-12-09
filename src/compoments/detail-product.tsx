@@ -1,10 +1,13 @@
 import '../styles/product-detail.css';
+import '../styles/CartToast.css';
 import {useNavigate, useParams} from "react-router-dom";
 import useAPI from "../hook/useAPI";
 import {useEffect, useState} from "react";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import { checkLogin, getUserId, isExistWishListId, isProductInWishList, loadWishList, } from "./ListProduct";
 import {wishList} from "../types/wish-list";
+import {addToCart} from "../store/slice/CartSlice";
+import {buildCartItem, findFirstAvailableVariant, findMatchingVariant} from "../utils/cartHelper";
 
 export default function DetailProduct(){
 
@@ -12,6 +15,11 @@ const[activeImage, setActiveImage]=useState(0);
   const {id} = useParams();
   const[Colors , setColor] = useState([]);
   const[Sizes, setSize]=useState([]);
+    const [selectedSize, setSelectedSize] = useState("");
+    const [selectedColor, setSelectedColor] = useState("");
+    const [cartMessage, setCartMessage] = useState("");
+    const [cartError, setCartError] = useState("");
+    const dispatch = useDispatch();
     const navigate = useNavigate();
     const [wl, setwl] = useState<number[]>([]);
 
@@ -57,7 +65,29 @@ const[activeImage, setActiveImage]=useState(0);
 
         setColor(listC);
         setSize(listS);
+
+        const firstVariant = findFirstAvailableVariant(product.variants);
+        if (firstVariant !== null) {
+            setSelectedSize(String(firstVariant.size));
+            setSelectedColor(firstVariant.color);
+        } else {
+            setSelectedSize("");
+            setSelectedColor("");
+        }
+        setCartMessage("");
+        setCartError("");
     }, [id,data]);
+
+    useEffect(() => {
+        if (cartMessage === "" && cartError === "") {
+            return;
+        }
+        const timer = setTimeout(() => {
+            setCartMessage("");
+            setCartError("");
+        }, 2500);
+        return () => clearTimeout(timer);
+    }, [cartMessage, cartError]);
 
     if (loading) {
         return <div>Loading...</div>;
@@ -153,6 +183,41 @@ const[activeImage, setActiveImage]=useState(0);
         setwl(updatedPIds);
     }
 
+    function handleSelectSize(sizeItem: string) {
+        setSelectedSize(sizeItem);
+        setCartMessage("");
+        setCartError("");
+    }
+
+    function handleSelectColor(colorItem: string) {
+        setSelectedColor(colorItem);
+        setCartMessage("");
+        setCartError("");
+    }
+
+    const currentVariant = findMatchingVariant(product.variants, selectedSize, selectedColor);
+
+    function handleCartAction(goToCheckout: boolean) {
+        setCartMessage("");
+        setCartError("");
+
+        if (currentVariant === null) {
+            setCartError("Size " + selectedSize + " - Màu " + selectedColor + " hiện đã hết hàng.");
+            return;
+        }
+
+        const cartItem = buildCartItem(product, currentVariant);
+
+        if (goToCheckout) {
+            navigate("/checkout", {
+                state: { buyNowItem: cartItem }
+            });
+        } else {
+            dispatch(addToCart(cartItem));
+            setCartMessage("Đã thêm vào giỏ hàng.");
+        }
+    }
+
 
 
 
@@ -208,29 +273,67 @@ const[activeImage, setActiveImage]=useState(0);
                         <div className="size-selector">
                             <span className="size-label">Chọn size :</span>
                             <div className="size-list">
-                                {Sizes.map((sizeItem) => (
-                                    <button key={sizeItem} type="button" className="size-btn">
-                                        {sizeItem}
-                                    </button>
-                                ))}
+                                {Sizes.map((sizeItem) => {
+                                    let sizeClass = "size-btn";
+                                    if (sizeItem === selectedSize) {
+                                        sizeClass = "size-btn active";
+                                    }
+                                    if (selectedColor !== "" && findMatchingVariant(product.variants, sizeItem, selectedColor) === null) {
+                                        sizeClass = sizeClass + " unavailable";
+                                    }
+                                    return (
+                                        <button
+                                            key={sizeItem}
+                                            type="button"
+                                            className={sizeClass}
+                                            onClick={() => handleSelectSize(sizeItem)}
+                                        >
+                                            {sizeItem}
+                                        </button>
+                                    );
+                                })}
                             </div>
                         </div>
                         <div className="color-selector">
                             <span className="color-label">Chọn màu:</span>
                             <div className="color-list">
-                                {Colors.map((colorItem) => (
-                                    <button key={colorItem} type="button" className="color-btn">
-                                        {colorItem}
-                                    </button>
-                                ))}
+                                {Colors.map((colorItem) => {
+                                    let colorClass = "color-btn";
+                                    if (colorItem === selectedColor) {
+                                        colorClass = "color-btn active";
+                                    }
+                                    if (selectedSize !== "" && findMatchingVariant(product.variants, selectedSize, colorItem) === null) {
+                                        colorClass = colorClass + " unavailable";
+                                    }
+                                    return (
+                                        <button
+                                            key={colorItem}
+                                            type="button"
+                                            className={colorClass}
+                                            onClick={() => handleSelectColor(colorItem)}
+                                        >
+                                            {colorItem}
+                                        </button>
+                                    );
+                                })}
                             </div>
+                            {currentVariant !== null && (
+                                <p className="stock-status">
+                                    Còn {currentVariant.stock} sản phẩm
+                                </p>
+                            )}
+                            {currentVariant === null && (
+                                <p className="stock-status stock-status--out">
+                                    Size {selectedSize} - Màu {selectedColor} hiện đã hết hàng
+                                </p>
+                            )}
                         </div>
 
                         <div className="buttons">
-                            <button type="button" className="btn add-cart">
+                            <button type="button" className="btn add-cart" onClick={() => handleCartAction(false)}>
                                 <i className="fa fa-shopping-cart"></i> Thêm vào giỏ
                             </button>
-                            <button type="button" className="btn buy-now">
+                            <button type="button" className="btn buy-now" onClick={() => handleCartAction(true)}>
                                 <i className="fa fa-bolt"></i> Mua ngay
                             </button>
                             <button
@@ -241,6 +344,20 @@ const[activeImage, setActiveImage]=useState(0);
                                 <i className="fa fa-heart"></i> Yêu thích
                             </button>
                         </div>
+
+                        {cartError !== "" && (
+                            <div className="cart-toast cart-toast--error" role="alert">
+                                <i className="fa fa-circle-exclamation"></i>
+                                <span>{cartError}</span>
+                            </div>
+                        )}
+
+                        {cartMessage !== "" && (
+                            <div className="cart-toast" role="status">
+                                <i className="fa fa-check-circle"></i>
+                                <span>{cartMessage}</span>
+                            </div>
+                        )}
                     </div>
                 </div>
             </section>

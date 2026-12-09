@@ -62,13 +62,29 @@ export default function Checkout() {
     const userProfile = getSavedUserProfile(currentUserId);
 
     const location = useLocation();
-    const selectedKeys = (
-        location.state as { selectedKeys?: string[] } | null
-    )?.selectedKeys ?? [];
+    const checkoutState = location.state as {
+        selectedKeys?: string[];
+        buyNowItem?: CartItem;
+    } | null;
 
-    const selectedItems = cartItems.filter(item =>
-        selectedKeys.includes(`${item.productId}-${item.variantId}`)
-    );
+    let buyNowItem: CartItem | null = null;
+    if (checkoutState !== null && checkoutState.buyNowItem) {
+        buyNowItem = checkoutState.buyNowItem;
+    }
+
+    let selectedKeys: string[] = [];
+    if (checkoutState !== null && Array.isArray(checkoutState.selectedKeys)) {
+        selectedKeys = checkoutState.selectedKeys;
+    }
+
+    let selectedItems: CartItem[] = [];
+    if (buyNowItem !== null) {
+        selectedItems = [buyNowItem];
+    } else {
+        selectedItems = cartItems.filter(item =>
+            selectedKeys.includes(`${item.productId}-${item.variantId}`)
+        );
+    }
 
     const subtotal = selectedItems.reduce(
         (total, item) => total + item.price * item.quantity,
@@ -112,12 +128,14 @@ export default function Checkout() {
             return;
         }
 
-        order.items.forEach(item => {
-            dispatch(removeFromCart({
-                productId: item.productId,
-                variantId: item.variantId
-            }));
-        });
+        if (buyNowItem === null) {
+            order.items.forEach(item => {
+                dispatch(removeFromCart({
+                    productId: item.productId,
+                    variantId: item.variantId
+                }));
+            });
+        }
 
         setCreatedOrder(order);
     };
