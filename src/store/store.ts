@@ -4,12 +4,14 @@ import BrandsSlice from "./slice/BrandsSlice";
 import bannerSlice from "./slice/BannerSlice";
 import cartReducer from "./slice/CartSlice";
 import { getCartStorageKey, getCurrentUserId } from "./slice/CartSlice";
+import categorySlice from "./slice/CategorySlice";
 export const store = configureStore({
     reducer: {
         products: productSlice,
         brands: BrandsSlice,
         banners: bannerSlice,
         cart: cartReducer,
+        categories : categorySlice
     }
 });
 

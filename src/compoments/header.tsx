@@ -1,6 +1,4 @@
 import '../styles/header.css';
-import { categoriesList } from "../data/categories";
-import { brandsList } from "../data/brands";
 import {Link} from "react-router-dom";
 import { useSelector } from "react-redux";
 import type { RootState } from "../store/store";
@@ -19,7 +17,8 @@ type UserItem = {
 };
 
 export default function Header(){
-
+    const brands = useSelector((state:any)=>state.brands )
+    const categories = useSelector((state:any)=>state.categories)
     const cartCount = useSelector((state: RootState) =>
         state.cart.reduce((total, item) => total + item.quantity, 0)
     );
@@ -115,7 +114,7 @@ export default function Header(){
                         <li className="nav-item has-megamenu">
                             <Link to="/product-list">Loại giày <i className="fa fa-chevron-down"></i></Link>
                             <div className="mega-menu">
-                                {categoriesList.map((item) => (
+                                {categories.map((item) => (
                                     <div className="subitem" key={item.id}>
                                         <a href="#!">{item.name}</a>
                                     </div>
@@ -126,7 +125,7 @@ export default function Header(){
                         <li className="nav-item has-megamenu">
                             <Link to="/product-list">Hãng <i className="fa fa-chevron-down"></i></Link>
                             <div className="mega-menu">
-                                {brandsList.map((item) => (
+                                {brands.map((item) => (
                                     <div className="subitem" key={item.id}>
                                         <a href="#!">{item.name}</a>
                                     </div>

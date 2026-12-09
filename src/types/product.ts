@@ -2,6 +2,7 @@ export type productVariant = {
     id: number;
     size: number;
     color: string;
+    colorcode: string;
     stock: number;
 };
 
