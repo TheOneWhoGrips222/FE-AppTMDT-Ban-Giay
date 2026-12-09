@@ -3,15 +3,21 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Cart.css";
 import { useDispatch, useSelector } from "react-redux";
+import ActionModal from "../compoments/ActionModal";
 import useAPI from "../hook/useAPI";
-import { clearCart, removeFromCart, updateQuantity } from "../store/slice/CartSlice";
+import { type CartItem, clearCart, removeFromCart, updateQuantity } from "../store/slice/CartSlice";
 import type { RootState } from "../store/store";
 import { syncCartItemWithProducts } from "../utils/cartHelper";
+
+type PendingRemove =
+    | { mode: "single"; productId: number; variantId: number; title: string; message: string }
+    | { mode: "selected"; title: string; message: string };
 
 export default function Cart() {
     const rawCartItems = useSelector((state: RootState) => state.cart);
     const dispatch = useDispatch();
     const [unchecked, setUnchecked] = useState<string[]>([]);
+    const [pendingRemove, setPendingRemove] = useState<PendingRemove | null>(null);
     const { data, loading, error } = useAPI("/products.json");
 
     if (loading) {
@@ -31,6 +37,73 @@ export default function Cart() {
         dispatch(removeFromCart({ productId, variantId }));
         setUnchecked(current => current.filter(key => key !== keyOf(productId, variantId)));
     };
+
+    const openRemoveSingleModal = (item: CartItem) => {
+        setPendingRemove({
+            mode: "single",
+            productId: item.productId,
+            variantId: item.variantId,
+            title: "Xóa sản phẩm",
+            message: "Bạn chắc chắn muốn bỏ sản phẩm này?"
+        });
+    };
+
+    const handleDecreaseQuantity = (item: CartItem) => {
+        if (item.quantity <= 1) {
+            openRemoveSingleModal(item);
+        } else {
+            dispatch(updateQuantity({
+                productId: item.productId,
+                variantId: item.variantId,
+                quantity: item.quantity - 1
+            }));
+        }
+    };
+
+    const handleRequestRemoveSelected = () => {
+        if (selectedItems.length === 0) {
+            return;
+        }
+        setPendingRemove({
+            mode: "selected",
+            title: "Xóa sản phẩm",
+            message: "Bạn có muốn bỏ " + String(selectedItems.length) + " sản phẩm khỏi giỏ hàng?"
+        });
+    };
+
+    const handleConfirmRemove = () => {
+        if (pendingRemove === null) {
+            return;
+        }
+        if (pendingRemove.mode === "selected") {
+            if (allSelected) {
+                dispatch(clearCart());
+                setUnchecked([]);
+            } else {
+                for (let i = 0; i < selectedItems.length; i++) {
+                    removeItem(selectedItems[i].productId, selectedItems[i].variantId);
+                }
+            }
+        } else {
+            removeItem(pendingRemove.productId, pendingRemove.variantId);
+        }
+        setPendingRemove(null);
+    };
+
+    let removeSelectedLabel = "Xóa";
+    if (allSelected) {
+        removeSelectedLabel = "Xóa tất cả";
+    } else if (selectedItems.length > 0) {
+        removeSelectedLabel = "Xóa (" + String(selectedItems.length) + ")";
+    }
+
+    let modalTitle = "";
+    let modalMessage = "";
+    if (pendingRemove !== null) {
+        modalTitle = pendingRemove.title;
+        modalMessage = pendingRemove.message;
+    }
+
     return (
         <section className="cart-page">
             <div className="container">
@@ -62,7 +135,14 @@ export default function Cart() {
                                         onChange={e => setUnchecked(e.target.checked ? [] : cartItems.map(item => keyOf(item.productId, item.variantId)))} />
                                     Chọn tất cả
                                 </label>
-                                <button type="button" className="cart-action" onClick={() => { dispatch(clearCart()); setUnchecked([]); }}>Xóa tất cả</button>
+                                <button
+                                    type="button"
+                                    className="cart-action"
+                                    disabled={selectedItems.length === 0}
+                                    onClick={handleRequestRemoveSelected}
+                                >
+                                    {removeSelectedLabel}
+                                </button>
                             </div>
                             {cartItems.map((item) => (
                                 <div className="cart-item" key={`${item.productId}-${item.variantId}`}>
@@ -81,15 +161,15 @@ export default function Cart() {
                                         <h2>{item.name}</h2>
                                         <p>Size: {item.size} | Màu: {item.color}</p>
                                         <div className="cart-controls">
-                                            <button type="button" disabled={item.quantity <= 1}
+                                            <button type="button"
                                                 aria-label={`Giảm số lượng ${item.name}`}
-                                                onClick={() => dispatch(updateQuantity({ productId: item.productId, variantId: item.variantId, quantity: item.quantity - 1 }))}>−</button>
+                                                onClick={() => handleDecreaseQuantity(item)}>−</button>
                                             <span>{item.quantity}</span>
                                             <button type="button" disabled={item.quantity >= item.stock}
                                                 aria-label={`Tăng số lượng ${item.name}`}
                                                 onClick={() => dispatch(updateQuantity({ productId: item.productId, variantId: item.variantId, quantity: item.quantity + 1 }))}>+</button>
                                             <button type="button" className="cart-action"
-                                                onClick={() => removeItem(item.productId, item.variantId)}>Xóa</button>
+                                                onClick={() => openRemoveSingleModal(item)}>Xóa</button>
                                         </div>
                                     </div>
                                     <strong className="cart-item-price">
@@ -140,6 +220,17 @@ export default function Cart() {
                 )}
 
             </div>
+
+            <ActionModal
+                isOpen={pendingRemove !== null}
+                title={modalTitle}
+                message={modalMessage}
+                variant="danger"
+                confirmLabel="Đồng ý"
+                cancelLabel="Không"
+                onConfirm={handleConfirmRemove}
+                onCancel={() => setPendingRemove(null)}
+            />
         </section>
     );
 }
