@@ -163,3 +163,56 @@ main .content {
 .product-detail .image .sub-img.active {
     border-color: #1976d2;
 }
+.product-meta {
+    font-size: 1.05rem;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.product-meta strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color:  #333333;
+}
+
+.color-selector {
+    margin-top: 15px;
+}
+
+.color-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.color-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-btn {
+    padding: 7px 14px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.color-btn:hover {
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.color-btn.active {
+    background: #1976d2;
+    color: #ffffff;
+    border-color: #1976d2;
+}
+.product-detail .btn.favorite.active {
+    background: #e53935;
+    color: #ffffff;
+    border-color: #e53935 !important;
+}

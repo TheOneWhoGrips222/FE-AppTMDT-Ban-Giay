@@ -11,9 +11,10 @@
     "category_id": 2,
     "brand_id": 2,
     "variants": [
-      { "id": 101, "size": 39, "color": "White", "stock": 5 },
-      { "id": 102, "size": 40, "color": "White", "stock": 0 },
-      { "id": 103, "size": 41, "color": "White", "stock": 12 }
+      { "id": 101, "size": 39, "color": "White",
+        "colorcode": "#", "stock": 5 },
+      { "id": 102, "size": 40, "color": "White", "colorcode": "#", "stock": 2 },
+      { "id": 103, "size": 41, "color": "White", "colorcode": "#", "stock": 12 }
     ],
     "description": "Mô tả chi tiết về chất liệu da, công nghệ đế đệm...",
     "isFeatured": true
@@ -32,9 +33,9 @@
     "category_id": 2,
     "brand_id": 2,
     "variants": [
-      { "id": 101, "size": 39, "color": "White", "stock": 5 },
-      { "id": 102, "size": 40, "color": "White", "stock": 0 },
-      { "id": 103, "size": 41, "color": "White", "stock": 12 }
+      { "id": 101, "size": 39, "color": "White", "colorcode": "#", "stock": 5 },
+      { "id": 102, "size": 40, "color": "White", "colorcode": "#", "stock": 3 },
+      { "id": 103, "size": 41, "color": "Black", "colorcode": "#", "stock": 12 }
     ],
     "description": "Mô tả chi tiết về chất liệu da, công nghệ đế đệm...",
     "isFeatured": true
