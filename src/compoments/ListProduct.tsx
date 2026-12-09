@@ -1,8 +1,13 @@
 import {useEffect, useState} from "react";
+import {useDispatch} from "react-redux";
 import '../styles/product-list.css';
+import '../styles/CartToast.css';
 import useAPI from "../hook/useAPI";
 import {Link, useNavigate} from "react-router-dom";
 import {wishList} from "../types/wish-list";
+import {addToCart} from "../store/slice/CartSlice";
+import {buildCartItem, findFirstAvailableVariant} from "../utils/cartHelper";
+import type {Product} from "../types/product";
 
 export function isProductInWishList(listPId: number[], pid: number): boolean {
     for (let i = 0; i < listPId.length; i++) {
@@ -60,12 +65,24 @@ export function isExistWishListId(uid : number){
 
 export default function ListProduct(){
     const [wl , setwl] = useState([]);
+    const [cartNotice, setCartNotice] = useState("");
+    const dispatch = useDispatch();
     const navigate = useNavigate();
     const { data, loading, error } = useAPI("/products.json");
     useEffect(() => {
         const uid = getUserId();
         setwl(loadWishList(uid));
     }, []);
+
+    useEffect(() => {
+        if (cartNotice === "") {
+            return;
+        }
+        const timer = setTimeout(() => {
+            setCartNotice("");
+        }, 2500);
+        return () => clearTimeout(timer);
+    }, [cartNotice]);
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -133,6 +150,27 @@ export default function ListProduct(){
         setwl(updatedPIds);
     }
 
+    function handleCartAction(e, product: Product, goToCheckout: boolean) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const variant = findFirstAvailableVariant(product.variants);
+        if (variant === null) {
+            setCartNotice("Sản phẩm hiện đã hết hàng.");
+            return;
+        }
+
+        const cartItem = buildCartItem(product, variant);
+
+        if (goToCheckout) {
+            navigate("/checkout", {
+                state: { buyNowItem: cartItem }
+            });
+        } else {
+            dispatch(addToCart(cartItem));
+            setCartNotice("Đã thêm vào giỏ hàng.");
+        }
+    }
 
     return (<>
         <div className="shop-main">
@@ -149,6 +187,13 @@ export default function ListProduct(){
                 </div>
             </div>
 
+            {cartNotice !== "" && (
+                <div className="cart-toast" role="status">
+                    <i className="fa fa-check-circle"></i>
+                    <span>{cartNotice}</span>
+                </div>
+            )}
+
             <div className="shop-product-grid">
                 {data.map((product) => (
                     <Link to={"/product-detail/" + product.id} className="product-card" style={{ textDecoration: 'none' }}>
@@ -160,10 +205,10 @@ export default function ListProduct(){
                         <div className="price">{product.price.toLocaleString("vi-VN") + " đ"}</div>
 
                         <div style={{ padding: '0 14px 14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                            <button type="button" className="btn-buy" >
+                            <button type="button" className="btn-buy" onClick={(e) => handleCartAction(e, product, false)}>
                                 <i className="fa fa-shopping-cart" ></i> Thêm vào giỏ hàng
                             </button>
-                            <button type="button" className="btn" style={{ margin: 0, width: '100%', background: '#ff4d4f' }}>
+                            <button type="button" className="btn" style={{ margin: 0, width: '100%', background: '#ff4d4f' }} onClick={(e) => handleCartAction(e, product, true)}>
                                 Mua ngay
                             </button>
                         </div>

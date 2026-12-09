@@ -216,3 +216,20 @@ main .content {
     color: #ffffff;
     border-color: #e53935 !important;
 }
+
+.stock-status {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.stock-status--out {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.size-btn.unavailable,
+.color-btn.unavailable {
+    opacity: 0.5;
+    border-style: dashed;
+}
