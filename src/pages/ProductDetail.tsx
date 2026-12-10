@@ -5,6 +5,7 @@ import { dataProduct } from "../data/products";
 import { brandsList } from "../data/brands";
 import { categoriesList } from "../data/categories";
 import { addToCart } from "../store/slice/CartSlice";
+import ProductCard from "../compoments/ProductCard";
 import { formatVND } from "../utils/format";
 import "../styles/ProductDetail.css";
 
@@ -22,10 +23,10 @@ export default function ProductDetail() {
             </div>
         );
     }
-    return <ProductView key={product.id} product={product} />;
+    return <ProductView key={product.id} product={product} list={list} />;
 }
 
-function ProductView({ product }: { product: any }) {
+function ProductView({ product, list }: { product: any; list: any[] }) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -35,6 +36,7 @@ function ProductView({ product }: { product: any }) {
     const [size, setSize] = useState<number | null>(null);
     const [qty, setQty] = useState(1);
     const [msg, setMsg] = useState("");
+    const [tab, setTab] = useState<"desc" | "spec">("desc");
 
     const brand = brandsList.find((b) => b.id === product.brand_id);
     const category = categoriesList.find((c) => c.id === product.category_id);
@@ -44,6 +46,11 @@ function ProductView({ product }: { product: any }) {
 
     const variantsOfColor = product.variants.filter((v: any) => v.color === color);
     const variant = variantsOfColor.find((v: any) => v.size === size);
+
+    const related = list
+        .filter((p: any) => p.id !== product.id &&
+            (p.brand_id === product.brand_id || p.category_id === product.category_id))
+        .slice(0, 4);
 
     const handleAdd = (): boolean => {
         if (!variant) { setMsg("Vui lòng chọn size"); return false; }
@@ -115,6 +122,36 @@ function ProductView({ product }: { product: any }) {
                         </div>
                     </div>
                 </div>
+
+                <div className="pd-tabs">
+                    <div className="pd-tab-head">
+                        <button className={tab === "desc" ? "active" : ""} onClick={() => setTab("desc")}>Mô tả</button>
+                        <button className={tab === "spec" ? "active" : ""} onClick={() => setTab("spec")}>Thông số</button>
+                    </div>
+                    <div className="pd-tab-body">
+                        {tab === "desc" ? (
+                            <p>{product.description}</p>
+                        ) : (
+                            <table>
+                                <tbody>
+                                <tr><td>Thương hiệu</td><td>{brand?.name}</td></tr>
+                                <tr><td>Loại giày</td><td>{category?.name}</td></tr>
+                                <tr><td>Màu sắc</td><td>{colors.join(", ")}</td></tr>
+                                <tr><td>Size có sẵn</td><td>{[...new Set(product.variants.map((v: any) => v.size))].join(", ")}</td></tr>
+                                </tbody>
+                            </table>
+                        )}
+                    </div>
+                </div>
+
+                {related.length > 0 && (
+                    <div className="pd-related">
+                        <h2 className="section-title">Sản phẩm liên quan</h2>
+                        <div className="product-grid">
+                            {related.map((p: any) => <ProductCard key={p.id} product={p} />)}
+                        </div>
+                    </div>
+                )}
             </div>
         </section>
     );

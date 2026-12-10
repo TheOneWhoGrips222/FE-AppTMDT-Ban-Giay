@@ -124,3 +124,48 @@
     display: flex;
     gap: 12px;
 }
+.pd-tabs {
+    margin-top: 50px;
+}
+.pd-tab-head {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid #eee;
+}
+.pd-tab-head button {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--text-color);
+}
+.pd-tab-head button.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+.pd-tab-body {
+    padding: 20px 0;
+}
+.pd-tab-body table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 500px;
+}
+.pd-tab-body td {
+    border: 1px solid #eee;
+    padding: 10px;
+}
+.pd-tab-body td:first-child {
+    font-weight: bold;
+    width: 40%;
+    background: var(--light-color);
+}
+.pd-related {
+    margin-top: 50px;
+}
+
+@media (max-width: 768px) {
+    .pd-main { grid-template-columns: 1fr; gap: 24px; }
+    .pd-actions { flex-direction: column; }
+}
