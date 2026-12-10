@@ -286,3 +286,72 @@ main .content {
 .comment-success{
     color: #2daf0d;
 }
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.comment-item {
+    padding: 14px 16px;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.comment-user {
+    font-weight: 600;
+    color: #222;
+    font-size: 0.92rem;
+}
+
+.comment-rating {
+    color: #f59e0b;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.comment-meta {
+    color: #888;
+    font-size: 0.82rem;
+    margin-left: auto;
+}
+
+.comment-content {
+    margin: 0;
+    color: #444;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.comment-variant-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.comment-variant-row .form-group {
+    width: 180px;
+    margin-bottom: 12px;
+}
+
+.comment-variant-row select {
+    width: 100%;
+    padding: 8px 10px;
+}
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}

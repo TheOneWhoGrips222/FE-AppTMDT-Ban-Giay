@@ -11,6 +11,7 @@ import {buildCartItem, findFirstAvailableVariant, findMatchingVariant} from "../
 import {Product} from "../types/product";
 import {Comments} from "../types/comments";
 
+
 export default function DetailProduct(){
 
 const[activeImage, setActiveImage]=useState(0);
@@ -28,6 +29,9 @@ const[activeImage, setActiveImage]=useState(0);
     const[commentContent, setCommentContent]=useState("");
     const[star, setStar]=useState(5);
     const[commentMessage, setCommentMessage]=useState("");
+    const [commentColor, setCommentColor] = useState("");
+    const [commentSize, setCommentSize] = useState("");
+
 
     const brands = useSelector((state:any)=>state.brands );
     const categories = useSelector((state:any)=>state.categories);
@@ -43,8 +47,18 @@ const[activeImage, setActiveImage]=useState(0);
         }
 
     }
+    useEffect(() => {
+            setCommentColor(Colors[0]);
+            setCommentSize(Sizes[0]);
+    }, [Colors, Sizes]);
 
-
+    useEffect(() => {
+        if (localStorage.getItem("comments") == null) {
+            localStorage.setItem("comments", JSON.stringify([]));
+        }
+        const list = JSON.parse(localStorage.getItem("comments"));
+        setCommentList(list);
+    }, []);
 
     useEffect(() => {
         const uid = getUserId();
@@ -248,6 +262,12 @@ function addComment(){
     if (localStorage.getItem("comments") == null) {
         localStorage.setItem("comments", JSON.stringify([]));
     }
+
+    if(checkLogin() == false){
+        navigate("/login");
+        return;
+    }
+
       let uid = Number(sessionStorage.getItem("id"));
       let pid = product.id;
       let content = commentContent;
@@ -258,15 +278,44 @@ function addComment(){
           product_id : pid,
           content : content,
           star: star,
-          date: new Date().toLocaleDateString("vi-VN")
+          date: new Date().toLocaleDateString("vi-VN"),
+          color: commentColor,
+          size: commentSize
       }
       list.push(newComment);
       localStorage.setItem("comments", JSON.stringify(list));
-
-      setCommentContent("")
-      setCommentMessage("Đã gửi thành công !")
+      setCommentList(list);
+      setCommentContent("");
+      setCommentMessage("Đã gửi thành công !");
 }
 
+function getUserName(a){
+        const listUser = JSON.parse(localStorage.getItem("users"));
+        for(let i = 0;i < listUser.length ; i++){
+            if(listUser[i].id == a){
+                return listUser[i].fullName;
+            }
+    }
+}
+
+function getAvatar(a){
+    const listUser = JSON.parse(localStorage.getItem("users"));
+    for(let i = 0;i < listUser.length ; i++){
+        if(listUser[i].id == a){
+            return listUser[i].avatar;
+        }
+    }
+}
+
+    function filterComment(pid) {
+        let re = [];
+        for (let i = 0; i < commentList.length; i++) {
+            if (commentList[i].product_id == pid) {
+                re.push(commentList[i]);
+            }
+        }
+        return re;
+    }
 
     return (<>
         <main>
@@ -428,7 +477,6 @@ function addComment(){
             </div>
             <form className="comment-form">
                 <h4>Viết bình luận</h4>
-
                 <div className="form-group">
                     <label htmlFor="comment-rating">Đánh giá</label>
                     <select id="comment-rating" value = {star} onChange={(e) => setStar(Number(e.target.value))} >
@@ -439,7 +487,26 @@ function addComment(){
                         <option value="1">1 sao</option>
                     </select>
                 </div>
+                <div className="comment-variant-row">
+                    <div className="form-group">
+                        <label htmlFor="comment-color">Màu sắc</label>
+                        <select id="comment-color" value={commentColor} onChange={(e) => setCommentColor(e.target.value)}
+                        >
+                            {Colors.map((colorItem) => (
+                                <option key={colorItem} value={colorItem}>{colorItem}</option>
+                            ))}
+                        </select>
+                    </div>
 
+                    <div className="form-group">
+                        <label htmlFor="comment-size">Size</label>
+                        <select id="comment-size" value={commentSize} onChange={(e) => setCommentSize(e.target.value)}>
+                            {Sizes.map((sizeItem) => (
+                                <option key={sizeItem} value={sizeItem}>{sizeItem}</option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
                 <div className="form-group">
                     <label htmlFor="comment-content">Nội dung bình luận</label>
                     <textarea id="comment-content" value = {commentContent} onChange={(e)=>{setCommentContent(e.target.value)}} rows={4} placeholder="Nhập cảm nhận về sản phẩm"></textarea>
@@ -449,6 +516,28 @@ function addComment(){
 
                 <button type="button" onClick={addComment} className="btn-submit-comment">Gửi bình luận</button>
             </form>
+            <div className="product-comments">
+                <h3>Bình luận & Đánh giá ({filterComment(product.id).length})</h3>
+                {filterComment(product.id).length == 0 ? <p className="comment-empty">Chưa có bình luận nào cho sản phẩm này.</p> : (
+                <div className="comment-list">
+                    {filterComment(product.id).map((cmt) => (
+                        <div key={cmt.id} className="comment-item">
+                            <div className="comment-header">
+                                <img src={getAvatar(cmt.user_id)} alt={getUserName(cmt.user_id)} className="comment-avatar"/>
+                                <span className="comment-user">{getUserName(cmt.user_id) }</span>
+                                <span className="comment-rating">{"★".repeat(cmt.star)}</span>
+                                <span className="comment-meta">{cmt.date}</span>
+                            </div>
+                            <div className="comment-variant">
+                                <span>Màu: {cmt.color} | </span>
+                                <span>Size: {cmt.size}</span>
+                            </div>
+                            <p className="comment-content">{cmt.content}</p>
+                        </div>
+                    ))}
+                </div>
+                ) }
+            </div>
 
         </main>
     </>)

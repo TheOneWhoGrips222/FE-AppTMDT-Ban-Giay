@@ -5,4 +5,6 @@ export type Comments ={
     content : string,
     star : number,
     date: string
+    color: string,
+    size: string
 }
