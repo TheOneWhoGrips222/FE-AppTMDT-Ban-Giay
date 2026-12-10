@@ -1,6 +1,6 @@
 import '../styles/product-detail.css';
 import '../styles/CartToast.css';
-import {useNavigate, useParams} from "react-router-dom";
+import {Link, useNavigate, useParams} from "react-router-dom";
 import useAPI from "../hook/useAPI";
 import {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
@@ -8,6 +8,7 @@ import { checkLogin, getUserId, isExistWishListId, isProductInWishList, loadWish
 import {wishList} from "../types/wish-list";
 import {addToCart} from "../store/slice/CartSlice";
 import {buildCartItem, findFirstAvailableVariant, findMatchingVariant} from "../utils/cartHelper";
+import {Product} from "../types/product";
 
 export default function DetailProduct(){
 
@@ -218,7 +219,23 @@ const[activeImage, setActiveImage]=useState(0);
         }
     }
 
+function relateProductList() {
+        let re : Product[] = [];
+        let count = 0;
+        if(data == null || product == null) {
+            return [];
+        }
+        for(let i = data.length - 1; i >= 0; i--) {
+            if(count < 6) {
+                if ((data[i].brand_id === product.brand_id) && (data[i].id !== product.id)) {
+                    re.push(data[i]);
+                    count++;
+                }
+            }
 
+        }
+        return re ;
+}
 
 
 
@@ -317,11 +334,6 @@ const[activeImage, setActiveImage]=useState(0);
                                     );
                                 })}
                             </div>
-                            {currentVariant !== null && (
-                                <p className="stock-status">
-                                    Còn {currentVariant.stock} sản phẩm
-                                </p>
-                            )}
                             {currentVariant === null && (
                                 <p className="stock-status stock-status--out">
                                     Size {selectedSize} - Màu {selectedColor} hiện đã hết hàng
@@ -372,6 +384,19 @@ const[activeImage, setActiveImage]=useState(0);
                     <li>Cam kết chính hãng 100%, hỗ trợ đổi size trong vòng 7 ngày.</li>
                 </ul>
             </section>
+
+            <div className="related-products">
+                <h3>Sản phẩm đề xuất</h3>
+                <div className="product-section">
+                    {relateProductList().map((item: any ) => (
+                        <Link key={item.id} to={"/product-detail/" + item.id} className="product-card" style={{ textDecoration: 'none' }}>
+                            <img src={item.images[0]} alt={item.name} />
+                            <h3>{item.name}</h3>
+                            <div className="price">{item.price.toLocaleString("vi-VN") + " đ"}</div>
+                        </Link>
+                    ))}
+                </div>
+            </div>
         </main>
     </>)
 }
