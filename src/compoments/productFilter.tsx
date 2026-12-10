@@ -31,16 +31,6 @@ export default function  ProductFilter(){
                         <li><label><input type="radio" name="price" /> Trên 3 triệu</label></li>
                     </ul>
                 </div>
-                <div className="filter-group">
-                    <h3>Kích thước (Size)</h3>
-                    <ul className="size-grid" style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
-                        <li><label><input type="checkbox" /> 38</label></li>
-                        <li><label><input type="checkbox" /> 39</label></li>
-                        <li><label><input type="checkbox" /> 40</label></li>
-                        <li><label><input type="checkbox" /> 41</label></li>
-                        <li><label><input type="checkbox" /> 42</label></li>
-                    </ul>
-                </div>
             </aside>
         </>
     )

@@ -17,6 +17,11 @@ function App() {
         dispatch(loadBanner(bannerList)),
         dispatch(loadCate(categoriesList))
     },[dispatch]);
+    useEffect(() => {
+        if (localStorage.getItem("comments") == null) {
+            localStorage.setItem("comments", JSON.stringify([]));
+        }
+    }, []);
 
   return <RouterProvider router={router}/>
 }

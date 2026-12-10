@@ -1,7 +1,7 @@
 import '../styles/wishList.css';
 import {useEffect, useState} from "react";
 import {useDispatch} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import useAPI from "../hook/useAPI";
 import {Product} from "../types/product";
 import {wishList} from "../types/wish-list";
@@ -141,8 +141,9 @@ export default function WishList() {
 
                         <div className="wishlist-grid">
                             {list.map((product) => (
+                                <Link to={"/product-detail/"+product.id}>
                             <div className="product-card wishlist-item">
-                                <button type="button" className="wishlist-remove-btn" onClick={() => deleteProduct(product.id)}>
+                                <button type="button" className="wishlist-remove-btn" onClick={(e) => { e.stopPropagation(); deleteProduct(product.id); }}>
                                     <i className="fa fa-times"></i>
                                 </button>
                                 <img src={product.images[0]} alt={product.name}/>
@@ -151,7 +152,7 @@ export default function WishList() {
                                 <a href="#" className="btn btn-primary">Thêm vào giỏ hàng</a>
                             </div>
 
-
+                                </Link>
                             ))}
 
 

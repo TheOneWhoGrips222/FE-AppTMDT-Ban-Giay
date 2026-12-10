@@ -233,3 +233,125 @@ main .content {
     opacity: 0.5;
     border-style: dashed;
 }
+.comment-form {
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.comment-form h4 {
+    margin: 0 0 14px;
+    color: #222;
+}
+
+.comment-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.comment-form label {
+    font-weight: 600;
+    color: #333;
+}
+
+.comment-form select,
+.comment-form textarea {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #222;
+}
+
+.comment-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn-submit-comment {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color, #222);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.comment-success{
+    color: #2daf0d;
+}
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.comment-item {
+    padding: 14px 16px;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.comment-user {
+    font-weight: 600;
+    color: #222;
+    font-size: 0.92rem;
+}
+
+.comment-rating {
+    color: #f59e0b;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.comment-meta {
+    color: #888;
+    font-size: 0.82rem;
+    margin-left: auto;
+}
+
+.comment-content {
+    margin: 0;
+    color: #444;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.comment-variant-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.comment-variant-row .form-group {
+    width: 180px;
+    margin-bottom: 12px;
+}
+
+.comment-variant-row select {
+    width: 100%;
+    padding: 8px 10px;
+}
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
