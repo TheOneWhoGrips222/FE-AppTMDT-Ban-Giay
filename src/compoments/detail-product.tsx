@@ -9,6 +9,7 @@ import {wishList} from "../types/wish-list";
 import {addToCart} from "../store/slice/CartSlice";
 import {buildCartItem, findFirstAvailableVariant, findMatchingVariant} from "../utils/cartHelper";
 import {Product} from "../types/product";
+import {Comments} from "../types/comments";
 
 export default function DetailProduct(){
 
@@ -23,6 +24,10 @@ const[activeImage, setActiveImage]=useState(0);
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [wl, setwl] = useState<number[]>([]);
+    const[commentList,setCommentList]=useState<Comments[]>([]);
+    const[commentContent, setCommentContent]=useState("");
+    const[star, setStar]=useState(5);
+    const[commentMessage, setCommentMessage]=useState("");
 
     const brands = useSelector((state:any)=>state.brands );
     const categories = useSelector((state:any)=>state.categories);
@@ -38,6 +43,8 @@ const[activeImage, setActiveImage]=useState(0);
         }
 
     }
+
+
 
     useEffect(() => {
         const uid = getUserId();
@@ -237,6 +244,28 @@ function relateProductList() {
         return re ;
 }
 
+function addComment(){
+    if (localStorage.getItem("comments") == null) {
+        localStorage.setItem("comments", JSON.stringify([]));
+    }
+      let uid = Number(sessionStorage.getItem("id"));
+      let pid = product.id;
+      let content = commentContent;
+      let list = JSON.parse(localStorage.getItem("comments"));
+      let newComment :Comments = {
+          id : list.length + 1 ,
+          user_id : uid,
+          product_id : pid,
+          content : content,
+          star: star,
+          date: new Date().toLocaleDateString("vi-VN")
+      }
+      list.push(newComment);
+      localStorage.setItem("comments", JSON.stringify(list));
+
+      setCommentContent("")
+      setCommentMessage("Đã gửi thành công !")
+}
 
 
     return (<>
@@ -397,6 +426,30 @@ function relateProductList() {
                     ))}
                 </div>
             </div>
+            <form className="comment-form">
+                <h4>Viết bình luận</h4>
+
+                <div className="form-group">
+                    <label htmlFor="comment-rating">Đánh giá</label>
+                    <select id="comment-rating" value = {star} onChange={(e) => setStar(Number(e.target.value))} >
+                        <option value="5">5 sao</option>
+                        <option value="4">4 sao</option>
+                        <option value="3">3 sao</option>
+                        <option value="2">2 sao</option>
+                        <option value="1">1 sao</option>
+                    </select>
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="comment-content">Nội dung bình luận</label>
+                    <textarea id="comment-content" value = {commentContent} onChange={(e)=>{setCommentContent(e.target.value)}} rows={4} placeholder="Nhập cảm nhận về sản phẩm"></textarea>
+                    {commentMessage === "" ? null : <span className="comment-success">{commentMessage}</span> }
+                </div>
+
+
+                <button type="button" onClick={addComment} className="btn-submit-comment">Gửi bình luận</button>
+            </form>
+
         </main>
     </>)
 }

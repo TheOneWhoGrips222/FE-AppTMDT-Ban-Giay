@@ -233,3 +233,56 @@ main .content {
     opacity: 0.5;
     border-style: dashed;
 }
+.comment-form {
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.comment-form h4 {
+    margin: 0 0 14px;
+    color: #222;
+}
+
+.comment-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.comment-form label {
+    font-weight: 600;
+    color: #333;
+}
+
+.comment-form select,
+.comment-form textarea {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #222;
+}
+
+.comment-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn-submit-comment {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color, #222);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.comment-success{
+    color: #2daf0d;
+}
