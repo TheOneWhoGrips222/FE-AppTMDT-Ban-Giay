@@ -355,3 +355,6 @@ main .content {
     border-radius: 50%;
     object-fit: cover;
 }
+.comment-private{
+    margin-left: 15px;
+}
