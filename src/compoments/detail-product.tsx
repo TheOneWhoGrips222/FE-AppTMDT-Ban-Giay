@@ -32,6 +32,8 @@ const[activeImage, setActiveImage]=useState(0);
     const [commentColor, setCommentColor] = useState("");
     const [commentSize, setCommentSize] = useState("");
     const[anonymous, setAnonymous] = useState(false);
+    const[filterCmt, setFilterCmt]=useState("new");
+    const [filterStar, setFilterStar]=useState("all");
 
     const brands = useSelector((state:any)=>state.brands );
     const categories = useSelector((state:any)=>state.categories);
@@ -310,12 +312,33 @@ function getAvatar(a){
 
     function filterComment(pid) {
         let re = [];
+
         for (let i = 0; i < commentList.length; i++) {
-            if (commentList[i].product_id == pid) {
-                re.push(commentList[i]);
+            if(filterStar == "all") {
+                if (commentList[i].product_id == pid) {
+                    re.push(commentList[i]);
+                }
+            }
+            else{
+                if (commentList[i].product_id == pid && commentList[i].star == Number(filterStar)) {
+                    re.push(commentList[i]);
+                }
             }
         }
+
+        re = filter(re);
         return re;
+    }
+
+    function filter(arr: Comments[]) {
+        let re = [];
+     if(filterCmt == "new"){
+         re = arr.reverse();
+         return re ;
+     }
+     re =arr;
+      return re;
+
     }
 
     return (<>
@@ -528,6 +551,30 @@ function getAvatar(a){
             </form>
             <div className="product-comments">
                 <h3>Bình luận & Đánh giá ({filterComment(product.id).length})</h3>
+                <div className="comment-filter-bar">
+
+                    <div className="comment-filter-bar">
+                        <div className="filter-item">
+                            <label htmlFor="comment-star-filter">Sao:</label>
+                            <select id="comment-star-filter" value={filterStar} onChange={(e) => setFilterStar(e.target.value)} >
+                                <option value="all">Tất cả</option>
+                                <option value="5">5 sao</option>
+                                <option value="4">4 sao</option>
+                                <option value="3">3 sao</option>
+                                <option value="2">2 sao</option>
+                                <option value="1">1 sao</option>
+                            </select>
+                        </div>
+
+                        <div className="filter-item">
+                            <label htmlFor="comment-sort-filter">Sắp xếp:</label>
+                            <select id="comment-sort-filter" value={filterCmt} onChange={(e) => setFilterCmt(e.target.value)} >
+                                <option value="new">Mới nhất</option>
+                                <option value="old">Cũ nhất</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
                 {filterComment(product.id).length == 0 ? <p className="comment-empty">Chưa có bình luận nào cho sản phẩm này.</p> : (
                 <div className="comment-list">
                     {filterComment(product.id).map((cmt) => (
