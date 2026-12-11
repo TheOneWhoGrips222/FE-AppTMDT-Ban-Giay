@@ -31,7 +31,9 @@ const[activeImage, setActiveImage]=useState(0);
     const[commentMessage, setCommentMessage]=useState("");
     const [commentColor, setCommentColor] = useState("");
     const [commentSize, setCommentSize] = useState("");
-
+    const[anonymous, setAnonymous] = useState(false);
+    const[filterCmt, setFilterCmt]=useState("new");
+    const [filterStar, setFilterStar]=useState("all");
 
     const brands = useSelector((state:any)=>state.brands );
     const categories = useSelector((state:any)=>state.categories);
@@ -280,7 +282,8 @@ function addComment(){
           star: star,
           date: new Date().toLocaleDateString("vi-VN"),
           color: commentColor,
-          size: commentSize
+          size: commentSize,
+          isAnonymous: anonymous
       }
       list.push(newComment);
       localStorage.setItem("comments", JSON.stringify(list));
@@ -309,12 +312,33 @@ function getAvatar(a){
 
     function filterComment(pid) {
         let re = [];
+
         for (let i = 0; i < commentList.length; i++) {
-            if (commentList[i].product_id == pid) {
-                re.push(commentList[i]);
+            if(filterStar == "all") {
+                if (commentList[i].product_id == pid) {
+                    re.push(commentList[i]);
+                }
+            }
+            else{
+                if (commentList[i].product_id == pid && commentList[i].star == Number(filterStar)) {
+                    re.push(commentList[i]);
+                }
             }
         }
+
+        re = filter(re);
         return re;
+    }
+
+    function filter(arr: Comments[]) {
+        let re = [];
+     if(filterCmt == "new"){
+         re = arr.reverse();
+         return re ;
+     }
+     re =arr;
+      return re;
+
     }
 
     return (<>
@@ -508,6 +532,15 @@ function getAvatar(a){
                     </div>
                 </div>
                 <div className="form-group">
+                    <label>Chế độ hiển thị</label>
+                    <div className="comment-privacy-row">
+                        <label>
+                            <input type="checkbox" checked={anonymous} className="comment-private" onChange={(e) => setAnonymous(e.target.checked)}/>
+                             Ẩn danh
+                        </label>
+                    </div>
+                </div>
+                <div className="form-group">
                     <label htmlFor="comment-content">Nội dung bình luận</label>
                     <textarea id="comment-content" value = {commentContent} onChange={(e)=>{setCommentContent(e.target.value)}} rows={4} placeholder="Nhập cảm nhận về sản phẩm"></textarea>
                     {commentMessage === "" ? null : <span className="comment-success">{commentMessage}</span> }
@@ -518,13 +551,48 @@ function getAvatar(a){
             </form>
             <div className="product-comments">
                 <h3>Bình luận & Đánh giá ({filterComment(product.id).length})</h3>
+                <div className="comment-filter-bar">
+
+                    <div className="comment-filter-bar">
+                        <div className="filter-item">
+                            <label htmlFor="comment-star-filter">Sao:</label>
+                            <select id="comment-star-filter" value={filterStar} onChange={(e) => setFilterStar(e.target.value)} >
+                                <option value="all">Tất cả</option>
+                                <option value="5">5 sao</option>
+                                <option value="4">4 sao</option>
+                                <option value="3">3 sao</option>
+                                <option value="2">2 sao</option>
+                                <option value="1">1 sao</option>
+                            </select>
+                        </div>
+
+                        <div className="filter-item">
+                            <label htmlFor="comment-sort-filter">Sắp xếp:</label>
+                            <select id="comment-sort-filter" value={filterCmt} onChange={(e) => setFilterCmt(e.target.value)} >
+                                <option value="new">Mới nhất</option>
+                                <option value="old">Cũ nhất</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
                 {filterComment(product.id).length == 0 ? <p className="comment-empty">Chưa có bình luận nào cho sản phẩm này.</p> : (
                 <div className="comment-list">
                     {filterComment(product.id).map((cmt) => (
                         <div key={cmt.id} className="comment-item">
                             <div className="comment-header">
+                                {cmt.isAnonymous == true ?
+                                    <>
+                                        <>
+                                            <img src="/anonymous-avatar.svg" alt="Ẩn danh" className="comment-avatar" />
+                                            <span className="comment-user">Ẩn danh</span>
+                                        </>
+                                    </>
+                                    : (
+                                    <>
                                 <img src={getAvatar(cmt.user_id)} alt={getUserName(cmt.user_id)} className="comment-avatar"/>
                                 <span className="comment-user">{getUserName(cmt.user_id) }</span>
+                                </>
+                            )}
                                 <span className="comment-rating">{"★".repeat(cmt.star)}</span>
                                 <span className="comment-meta">{cmt.date}</span>
                             </div>

@@ -355,3 +355,27 @@ main .content {
     border-radius: 50%;
     object-fit: cover;
 }
+.comment-private{
+    margin-left: 15px;
+}
+.comment-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-item select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 13px;
+}

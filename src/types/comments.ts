@@ -7,4 +7,5 @@ export type Comments ={
     date: string
     color: string,
     size: string
+    isAnonymous: boolean
 }
