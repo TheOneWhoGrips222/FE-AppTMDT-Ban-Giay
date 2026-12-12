@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import '../styles/product-list.css';
 import '../styles/CartToast.css';
 import useAPI from "../hook/useAPI";
@@ -64,10 +64,19 @@ export function isExistWishListId(uid : number){
 }
 
 export default function ListProduct(){
+    const [cateFilter, setCateFilter] = useState("all");
+    const[brandFilter, setBrandFilter] = useState("all");
+    const [priceFilter, setPriceFilter] = useState("all");
+    const [sortFtilter, setSortFilter] = useState("new");
+    const [NameFilter, setNameFilter] = useState("");
     const [wl , setwl] = useState([]);
     const [cartNotice, setCartNotice] = useState("");
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
+    const brands = useSelector((state:any)=>state.brands );
+    const categories = useSelector((state : any) => state.categories);
+
     const { data, loading, error } = useAPI("/products.json");
     useEffect(() => {
         const uid = getUserId();
@@ -89,6 +98,91 @@ export default function ListProduct(){
     if (error) {
         return <div>Lỗi: {error}</div>;
     }
+
+    function filterProduct(){
+        let re =[];
+        if(data == null){
+             return [];
+        }
+        re = filterCate(data);
+        re = filterBrand(re);
+        re = filterPrice(re);
+        re = filterSort(re);
+
+        return re;
+
+
+    }
+
+    function filterCate(arr: Product[]){
+        let re = [];
+        if(cateFilter == "all"){
+            return arr;
+        }
+        for (let i = 0; i < arr.length; i++){
+            if(arr[i].category_id == Number(cateFilter)){
+                re.push(arr[i]);
+            }
+        }
+        return re;
+    }
+
+    function filterBrand(arr: Product[]){
+        let re = [];
+        if(brandFilter == "all"){
+            return arr;
+        }
+        for (let i = 0; i < arr.length; i++){
+            if(arr[i].brand_id == Number(brandFilter)){
+                re.push(arr[i]);
+            }
+        }
+        return re;
+    }
+    function filterPrice(arr: Product[]){
+        let re = [];
+        if(priceFilter == "all"){
+            return arr;
+        }
+        for (let i = 0; i < arr.length; i++){
+           if(priceFilter =="<"){
+               if(arr[i].price < 1000000){
+                   re.push(arr[i]);
+               }
+           }
+           else if(priceFilter =="-"){
+               if(1000000 <= arr[i].price && arr[i].price <= 3000000  ){
+                   re.push(arr[i]);
+               }
+
+           }
+           else {
+if(arr[i].price >= 3000000  ){
+    re.push(arr[i]);
+}
+           }
+        }
+        return re;
+    }
+
+    function filterSort(arr: Product[]){
+        let re = [...arr];
+        if(sortFtilter =="old"){
+            return re;
+        }
+        else if(sortFtilter =="new"){
+
+            return re.reverse();
+        }
+        else if(sortFtilter =="asc"){
+            return re.sort((a, b) => a.price - b.price);
+        }
+        else{
+            return re.sort((a, b) => b.price - a.price);
+        }
+
+    }
+
 
     function addWishList(pid : number){
         if(checkLogin() == false){
@@ -172,51 +266,105 @@ export default function ListProduct(){
         }
     }
 
+
+
+
     return (<>
-        <div className="shop-main">
-            <div className="shop-header">
-                <h1>Tất cả giày</h1>
-                <div className="sort-box">
-                    <label>Sắp xếp:</label>
-                    <select>
-                        <option>Mới nhất</option>
-                        <option>Bán chạy</option>
-                        <option>Giá tăng dần</option>
-                        <option>Giá giảm dần</option>
-                    </select>
-                </div>
-            </div>
+        <main className="main-content">
+            <div className="container">
+                <div className="shop-layout" style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', marginTop: '20px' }}>
+                    <aside className="shop-sidebar">
+                        <div className="filter-group">
+                            <h3>Danh mục giày</h3>
+                            <select value={cateFilter} onChange={(e) => setCateFilter(e.target.value)}>
+                                <option value="all">Tất cả danh mục</option>
+                                {categories.map(cate => (
+                                    <option key ={cate.id} value={cate.id}>{cate.name}</option>
 
-            {cartNotice !== "" && (
-                <div className="cart-toast" role="status">
-                    <i className="fa fa-check-circle"></i>
-                    <span>{cartNotice}</span>
-                </div>
-            )}
+                                ))}
 
-            <div className="shop-product-grid">
-                {data.map((product) => (
-                    <Link to={"/product-detail/" + product.id} className="product-card" style={{ textDecoration: 'none' }}>
-                        <button type="button"  aria-label="Yêu thích"  className={isProductInWishList(wl, product.id) ? "btn-wishlist active" : "btn-wishlist"} onClick={(e) => { e.preventDefault(); e.stopPropagation(); addWishList(product.id); }}>
-                            <i className="fa fa-heart"></i>
-                        </button>
-                        <img src={product.images[0]} alt="Giày Nike Air Force 1" />
-                        <h3>{product.name}</h3>
-                        <div className="price">{product.price.toLocaleString("vi-VN") + " đ"}</div>
-
-                        <div style={{ padding: '0 14px 14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                            <button type="button" className="btn-buy" onClick={(e) => handleCartAction(e, product, false)}>
-                                <i className="fa fa-shopping-cart" ></i> Thêm vào giỏ hàng
-                            </button>
-                            <button type="button" className="btn" style={{ margin: 0, width: '100%', background: '#ff4d4f' }} onClick={(e) => handleCartAction(e, product, true)}>
-                                Mua ngay
-                            </button>
+                            </select>
                         </div>
-                    </Link>
 
+                        <div className="filter-group">
+                            <h3>Thương hiệu</h3>
+                            <select value={brandFilter} onChange={(e) => setBrandFilter(e.target.value)}>
+                                <option value="all">Tất cả thương hiệu</option>
+                                {brands.map(b => {
+                                    return (
+                                    <option key={b.id} value={b.id}>{b.name}</option>
+                                    )
+                                })}
+                            </select>
+                        </div>
 
-                ))}
+                        <div className="filter-group">
+                            <h3>Khoảng giá</h3>
+                            <select value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)}>
+                                <option value="">Tất cả mức giá</option>
+                                <option value="<">Dưới 1 triệu</option>
+                                <option value="-">1 - 3 triệu</option>
+                                <option value=">">Trên 3 triệu</option>
+                            </select>
+                        </div>
+                    </aside>
+
+                    <div className="shop-main">
+                        <div className="shop-header">
+                            <h1>Tất cả giày</h1>
+                            <div className="sort-box">
+                                <label>Sắp xếp:</label>
+                                <select value={sortFtilter} onChange={(e) => setSortFilter(e.target.value)}>
+                                    <option value="new">Mới nhất</option>
+                                    <option value="old">Cũ nhất</option>
+                                    <option value="asc">Giá tăng dần</option>
+                                    <option value="desc">Giá giảm dần</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        {cartNotice !== "" && (
+                            <div className="cart-toast" role="status">
+                                <i className="fa fa-check-circle"></i>
+                                <span>{cartNotice}</span>
+                            </div>
+                        )}
+
+                        <div className="shop-product-grid">
+                            {filterProduct().length === 0 ?
+                        (<>
+                            <div className="shop-empty">
+                                <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+
+                            </div>
+                        </>) :
+                            (
+
+                            filterProduct().map((product) => (
+
+                                <Link key={product.id} to={"/product-detail/" + product.id} className="product-card" style={{ textDecoration: 'none' }}>
+                                    <button type="button" aria-label="Yêu thích" className={isProductInWishList(wl, product.id) ? "btn-wishlist active" : "btn-wishlist"} onClick={(e) => { e.preventDefault(); e.stopPropagation(); addWishList(product.id); }}>
+                                        <i className="fa fa-heart"></i>
+                                    </button>
+                                    <img src={product.images[0]} alt={product.name} />
+                                    <h3>{product.name}</h3>
+                                    <div className="price">{product.price.toLocaleString("vi-VN") + " đ"}</div>
+
+                                    <div style={{ padding: '0 14px 14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                        <button type="button" className="btn-buy" onClick={(e) => handleCartAction(e, product, false)}>
+                                            <i className="fa fa-shopping-cart"></i> Thêm vào giỏ hàng
+                                        </button>
+                                        <button type="button" className="btn" style={{ margin: 0, width: '100%', background: '#ff4d4f' }} onClick={(e) => handleCartAction(e, product, true)}>
+                                            Mua ngay
+                                        </button>
+                                    </div>
+                                </Link>
+                            ))
+                            )}
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </main>
     </>);
 }

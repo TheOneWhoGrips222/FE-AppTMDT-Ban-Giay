@@ -331,10 +331,9 @@ function getAvatar(a){
     }
 
     function filter(arr: Comments[]) {
-        let re = [];
+        let re = [...arr];
      if(filterCmt == "new"){
-         re = arr.reverse();
-         return re ;
+         return re.reverse();
      }
      re =arr;
       return re;
