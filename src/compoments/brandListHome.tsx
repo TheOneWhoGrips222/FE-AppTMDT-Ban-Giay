@@ -39,7 +39,7 @@ export default function BrandSlider() {
     }, []);
 
 
-    const brands = useSelector((state:any)=>state.brands )
+    const brands = useSelector((state:any)=>state.brands );
 
 
     return (
