@@ -1,43 +1,659 @@
 [
   {
     "id": 1,
-    "name": "Nike Air Force 1 '07 SE Premium",
-    "price": 3519000,
-    "oldPrice": 3200000,
+    "name": "Nike Air Force 1 '07",
+    "price": 2929000,
+    "oldPrice": 3290000,
     "images": [
-      "https://images.unsplash.com/...",
-      "https://images.unsplash.com/..."
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHCFH001-2000_8280b1e4-5024-41e5-8d7d-97c29679225e.jpg?v=1700078641&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSRH001-2000_56b0b651-2bf5-4be3-93fd-220ca9d36d7a.jpg?v=1700078641&width=900"
     ],
-    "category_id": 2,
-    "brand_id": 2,
+    "category_id": 1,
+    "brand_id": 1,
     "variants": [
-      { "id": 101, "size": 39, "color": "White",
-        "colorcode": "#", "stock": 5 },
-      { "id": 102, "size": 40, "color": "White", "colorcode": "#", "stock": 2 },
-      { "id": 103, "size": 41, "color": "White", "colorcode": "#", "stock": 12 }
+      { "id": 101, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
+      { "id": 102, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 103, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15 },
+      { "id": 104, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 105, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 106, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 107, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 108, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 109, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 11 },
+      { "id": 110, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
     ],
-    "description": "Mô tả chi tiết về chất liệu da, công nghệ đế đệm...",
+    "description": "Thiết kế biểu tượng từ năm 1982 với thân giày da tổng hợp cao cấp, lỗ thoáng khí ở mũi giày và đệm Nike Air êm ái suốt cả ngày.",
     "isFeatured": true
   },
   {
     "id": 2,
-    "name": "Nike Air Force 1 '07 SE Premium",
-    "price": 3519000,
-    "oldPrice": 3200000,
+    "name": "Nike Air Zoom Pegasus 42",
+    "price": 3127000,
+    "oldPrice": 3590000,
     "images": [
-      "https://drake.vn/image/catalog/H%C3%ACnh%20content/gia%CC%80y%20Converse%20da%20bo%CC%81ng/giay-converse-da-bong-3.jpg",
-      "https://drake.vn/image/catalog/H%C3%ACnh%20content/gia%CC%80y%20Converse%20da%20bo%CC%81ng/giay-converse-da-bong-3.jpg",
-      "https://drake.vn/image/catalog/H%C3%ACnh%20content/gia%CC%80y%20Converse%20da%20bo%CC%81ng/giay-converse-da-bong-12.jpg",
-      "https://drake.vn/image/catalog/H%C3%ACnh%20content/gia%CC%80y%20Converse%20da%20bo%CC%81ng/giay-converse-da-bong-3.jpg"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-1.jpg?v=1788515789&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-2.jpg?v=1788515789&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-3.jpg?v=1788515789&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-4.jpg?v=1788515789&width=900"
+    ],
+    "category_id": 2,
+    "brand_id": 1,
+    "variants": [
+      { "id": 201, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 202, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 14 },
+      { "id": 203, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 11 },
+      { "id": 204, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 205, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 206, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
+      { "id": 207, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 8 },
+      { "id": 208, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 10 },
+      { "id": 209, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 4 },
+      { "id": 210, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 6 }
+    ],
+    "description": "Giày chạy bộ đa năng với thân lưới kỹ thuật thoáng khí kết hợp đệm Air Zoom phản hồi nhanh, hỗ trợ bước chạy ổn định và nhẹ nhàng.",
+    "isFeatured": true
+  },
+  {
+    "id": 3,
+    "name": "Nike LeBron Witness IX EP",
+    "price": 2171000,
+    "oldPrice": 2590000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-2.jpg?v=1774255914&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-3.jpg?v=1774255914&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-4.jpg?v=1774255914&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 1,
+    "variants": [
+      { "id": 301, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 302, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 303, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 12 },
+      { "id": 304, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 305, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 306, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
+      { "id": 307, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
+      { "id": 308, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 7 },
+      { "id": 309, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4 },
+      { "id": 310, "size": 44, "color": "Xám", "colorcode": "#6B7280", "stock": 3 }
+    ],
+    "description": "Giày bóng rổ phiên bản đế EP bền bỉ cho sân ngoài trời, trang bị bộ đệm giảm chấn mạnh mẽ và khung ôm cổ chân chắc chắn khi bật nhảy.",
+    "isFeatured": false
+  },
+  {
+    "id": 4,
+    "name": "Adidas Samba OG",
+    "price": 2650000,
+    "oldPrice": 2950000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-6.jpg?v=1764814345&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-3.jpg?v=1764814345&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-5.jpg?v=1764814345&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 2,
+    "variants": [
+      { "id": 401, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 402, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 11 },
+      { "id": 403, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 14 },
+      { "id": 404, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 405, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 406, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 407, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 408, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 409, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
+      { "id": 410, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 411, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 412, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 4 }
+    ],
+    "description": "Biểu tượng thời trang đường phố với thân da mịn kết hợp mũi da lộn chữ T kinh điển, đế cao su gum bám đường và phom dáng thanh lịch.",
+    "isFeatured": true
+  },
+  {
+    "id": 5,
+    "name": "Adidas Ultraboost 5",
+    "price": 3618000,
+    "oldPrice": 4200000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-1.jpg?v=1751528401&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-2_c2a8eb77-c364-4c72-bf5d-29148f9888cf.jpg?v=1770856784&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-3.jpg?v=1770856783&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-4.jpg?v=1770856783&width=900"
     ],
     "category_id": 2,
     "brand_id": 2,
     "variants": [
-      { "id": 101, "size": 39, "color": "White", "colorcode": "#", "stock": 5 },
-      { "id": 102, "size": 40, "color": "White", "colorcode": "#", "stock": 3 },
-      { "id": 103, "size": 41, "color": "Black", "colorcode": "#", "stock": 12 }
+      { "id": 501, "size": 38, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 6 },
+      { "id": 502, "size": 39, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 9 },
+      { "id": 503, "size": 40, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 12 },
+      { "id": 504, "size": 41, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 8 },
+      { "id": 505, "size": 42, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 5 },
+      { "id": 506, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 507, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 508, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 509, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 510, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
     ],
-    "description": "Mô tả chi tiết về chất liệu da, công nghệ đế đệm...",
+    "description": "Công nghệ đệm Light BOOST thế hệ mới siêu nhẹ hoàn trả năng lượng tối đa, thân vải Primeknit co giãn ôm chân và đế ngoài Continental bám chắc.",
     "isFeatured": true
+  },
+  {
+    "id": 6,
+    "name": "Adidas Anthony Edwards 3",
+    "price": 3100000,
+    "oldPrice": 3500000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-2.jpg?v=1791254354&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-3.jpg?v=1791254354&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-4.jpg?v=1791254354&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 2,
+    "variants": [
+      { "id": 601, "size": 40, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 5 },
+      { "id": 602, "size": 41, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 8 },
+      { "id": 603, "size": 42, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 10 },
+      { "id": 604, "size": 43, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 7 },
+      { "id": 605, "size": 44, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 4 },
+      { "id": 606, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6 },
+      { "id": 607, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9 },
+      { "id": 608, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8 },
+      { "id": 609, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5 },
+      { "id": 610, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 3 }
+    ],
+    "description": "Dòng giày bóng rổ thửa riêng của Anthony Edwards với khung TPU hỗ trợ chuyển hướng gắt, đế xương cá bám sân và đệm êm giúp bứt tốc vượt trội.",
+    "isFeatured": false
+  },
+  {
+    "id": 7,
+    "name": "Li-Ning Way of Wade 12 Gold Flash",
+    "price": 4590000,
+    "oldPrice": 4990000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_663a3945-b501-43d0-9f15-76cdf4e5f95f.jpg?v=1794907714&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/2_00d70c88-a715-4b65-887f-f696d1d3b278.jpg?v=1794907714&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/3_8eb4e356-ef7c-49cd-9f9c-0178e9ad31b3.jpg?v=1794907714&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/4_7969ca54-61dc-4893-bcc3-8667451a5386.jpg?v=1794907714&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 3,
+    "variants": [
+      { "id": 701, "size": 40, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 4 },
+      { "id": 702, "size": 41, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 6 },
+      { "id": 703, "size": 42, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 8 },
+      { "id": 704, "size": 43, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 5 },
+      { "id": 705, "size": 44, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 3 },
+      { "id": 706, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 707, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 708, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 709, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 4 },
+      { "id": 710, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 2 }
+    ],
+    "description": "Mẫu giày bóng rổ flagship dòng Way of Wade trang bị đệm BOOM toàn phần kết hợp tấm carbon tăng độ nảy và khả năng chống xoắn đỉnh cao.",
+    "isFeatured": true
+  },
+  {
+    "id": 8,
+    "name": "Li-Ning Infinity 6 Pro",
+    "price": 2739000,
+    "oldPrice": 3190000,
+    "images": [
+      "https://bizweb.dktcdn.net/100/340/361/products/dsc290064abe03679d943668280141.jpg?v=1792056094437",
+      "https://bizweb.dktcdn.net/100/340/361/products/dsc28990e915189e9d34f98ac3563a.jpg?v=1792056094437",
+      "https://bizweb.dktcdn.net/100/340/361/products/dsc29011b745b878f604bf18b20333.jpg?v=1792056094437",
+      "https://bizweb.dktcdn.net/100/340/361/products/dsc290227794127933c4479ba58faf.jpg?v=1792056094437"
+    ],
+    "category_id": 2,
+    "brand_id": 3,
+    "variants": [
+      { "id": 801, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 802, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11 },
+      { "id": 803, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 804, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
+      { "id": 805, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 },
+      { "id": 806, "size": 39, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 6 },
+      { "id": 807, "size": 40, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 8 },
+      { "id": 808, "size": 41, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 7 },
+      { "id": 809, "size": 42, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 5 },
+      { "id": 810, "size": 43, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 4 }
+    ],
+    "description": "Giày chạy bộ hiệu suất cao với công nghệ đệm đàn hồi đặc trưng của Li-Ning, bề mặt lưới siêu thoáng và gót giày cố định giảm chấn thương.",
+    "isFeatured": false
+  },
+  {
+    "id": 9,
+    "name": "Li-Ning Wade County White Hot",
+    "price": 2390000,
+    "oldPrice": 2690000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/2_eefd9a32-3452-4189-8360-173bdf3dd73b.jpg?v=1796718494&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/3_3c25d383-5b01-4b69-bbc0-69effe17c3f2.jpg?v=1796718494&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/4_7a2e4f9f-30fb-4c5c-84a9-9591771d4f19.jpg?v=1796718494&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 3,
+    "variants": [
+      { "id": 901, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 902, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
+      { "id": 903, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 904, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 905, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 906, "size": 38, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 7 },
+      { "id": 907, "size": 39, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 9 },
+      { "id": 908, "size": 40, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 8 },
+      { "id": 909, "size": 41, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 5 },
+      { "id": 910, "size": 42, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 4 }
+    ],
+    "description": "Sneaker lifestyle lấy cảm hứng từ văn hóa bóng rổ đường phố dòng Wade, thiết kế khỏe khoắn, đệm đế dày êm ái cho việc di chuyển cả ngày.",
+    "isFeatured": false
+  },
+  {
+    "id": 10,
+    "name": "Puma Palermo Leather",
+    "price": 1227000,
+    "oldPrice": 1890000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-2_58f92e59-1e2e-46c9-988e-c42792ac25d6.jpg?v=1772779826&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-3.jpg?v=1772779825&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-4.jpg?v=1772779825&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 4,
+    "variants": [
+      { "id": 1001, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 1002, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14 },
+      { "id": 1003, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
+      { "id": 1004, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 1005, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
+      { "id": 1006, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 },
+      { "id": 1007, "size": 37, "color": "Nâu", "colorcode": "#7C2D12", "stock": 8 },
+      { "id": 1008, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11 },
+      { "id": 1009, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 10 },
+      { "id": 1010, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 7 },
+      { "id": 1011, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 6 },
+      { "id": 1012, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 4 }
+    ],
+    "description": "Mẫu giày terrace retro huyền thoại của Puma với thân da trắng phối mũi chữ T và đế cao su nâu cổ điển, nhẹ chân và cực kỳ dễ phối đồ.",
+    "isFeatured": true
+  },
+  {
+    "id": 11,
+    "name": "Puma Speedcat OG",
+    "price": 2600000,
+    "oldPrice": 2890000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-2.jpg?v=1748400818&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-3.jpg?v=1748400818&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-4.jpg?v=1748400818&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 4,
+    "variants": [
+      { "id": 1101, "size": 37, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8 },
+      { "id": 1102, "size": 38, "color": "Đỏ", "colorcode": "#DC2626", "stock": 12 },
+      { "id": 1103, "size": 39, "color": "Đỏ", "colorcode": "#DC2626", "stock": 11 },
+      { "id": 1104, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9 },
+      { "id": 1105, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6 },
+      { "id": 1106, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 4 },
+      { "id": 1107, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 1108, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 1109, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 1110, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 1111, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 1112, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+    ],
+    "description": "Thiết kế lấy cảm hứng từ giày đua xe F1 với chất liệu da lộn cao cấp, form thuôn gọn ôm chân và đế thấp mang đậm phong cách thời trang hiện đại.",
+    "isFeatured": true
+  },
+  {
+    "id": 12,
+    "name": "Puma Darter Pro 2",
+    "price": 990000,
+    "oldPrice": 1390000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-2_fdbcaa7a-c09f-4bda-afc6-54cf80cbc570.jpg?v=1775015131&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-3.jpg?v=1775015131&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-4.jpg?v=1775015131&width=900"
+    ],
+    "category_id": 2,
+    "brand_id": 4,
+    "variants": [
+      { "id": 1201, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 14 },
+      { "id": 1202, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 16 },
+      { "id": 1203, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 12 },
+      { "id": 1204, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 1205, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 1206, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 1207, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
+      { "id": 1208, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 1209, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
+      { "id": 1210, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 }
+    ],
+    "description": "Giày chạy bộ phổ thông trọng lượng nhẹ với đế giữa PROFOAM hấp thụ lực êm ái và mặt lưới thoáng khí, phù hợp tập luyện hằng ngày.",
+    "isFeatured": false
+  },
+  {
+    "id": 13,
+    "name": "Converse Chuck 70 High Black",
+    "price": 2290000,
+    "oldPrice": 2550000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-6.jpg?v=1793735636&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-2.jpg?v=1793735636&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-5.jpg?v=1793735636&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 5,
+    "variants": [
+      { "id": 1301, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 1302, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 13 },
+      { "id": 1303, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 15 },
+      { "id": 1304, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 11 },
+      { "id": 1305, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 1306, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 1307, "size": 37, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 7 },
+      { "id": 1308, "size": 38, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 10 },
+      { "id": 1309, "size": 39, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 12 },
+      { "id": 1310, "size": 40, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 9 },
+      { "id": 1311, "size": 41, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 6 },
+      { "id": 1312, "size": 42, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 4 }
+    ],
+    "description": "Phiên bản cao cấp của dòng Chuck Taylor cổ cao với vải canvas dày dặn giữ form tốt, viền đế ngà phủ bóng sang trọng và lót đệm OrthoLite êm ái.",
+    "isFeatured": true
+  },
+  {
+    "id": 14,
+    "name": "Converse Chuck 70 Low Canvas White",
+    "price": 1990000,
+    "oldPrice": 2250000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-6.jpg?v=1783371971&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-2.jpg?v=1783371971&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-5.jpg?v=1783371970&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 5,
+    "variants": [
+      { "id": 1401, "size": 37, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 11 },
+      { "id": 1402, "size": 38, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 14 },
+      { "id": 1403, "size": 39, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 12 },
+      { "id": 1404, "size": 40, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 9 },
+      { "id": 1405, "size": 41, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 7 },
+      { "id": 1406, "size": 42, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 5 },
+      { "id": 1407, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 1408, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 1409, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 11 },
+      { "id": 1410, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 1411, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 1412, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+    ],
+    "description": "Thiết kế cổ thấp tối giản chuẩn vintage thập niên 70, dễ xỏ và cực kỳ linh hoạt cho mọi phong cách từ năng động đến thanh lịch.",
+    "isFeatured": false
+  },
+  {
+    "id": 15,
+    "name": "New Balance 530 White",
+    "price": 2859000,
+    "oldPrice": 3190000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-2.jpg?v=1791274580&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-3.jpg?v=1791274580&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-4.jpg?v=1791274580&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 7,
+    "variants": [
+      { "id": 1501, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 1502, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15 },
+      { "id": 1503, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14 },
+      { "id": 1504, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11 },
+      { "id": 1505, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 1506, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 1507, "size": 37, "color": "Be", "colorcode": "#D6C7B2", "stock": 8 },
+      { "id": 1508, "size": 38, "color": "Be", "colorcode": "#D6C7B2", "stock": 11 },
+      { "id": 1509, "size": 39, "color": "Be", "colorcode": "#D6C7B2", "stock": 10 },
+      { "id": 1510, "size": 40, "color": "Be", "colorcode": "#D6C7B2", "stock": 9 },
+      { "id": 1511, "size": 41, "color": "Be", "colorcode": "#D6C7B2", "stock": 6 },
+      { "id": 1512, "size": 42, "color": "Be", "colorcode": "#D6C7B2", "stock": 5 }
+    ],
+    "description": "Mẫu sneaker phong cách Y2K được yêu thích nhất của New Balance với thân lưới siêu thoáng, chi tiết ánh bạc nổi bật và đế giữa ABZORB êm ái.",
+    "isFeatured": true
+  },
+  {
+    "id": 16,
+    "name": "New Balance 574 Classic Grey",
+    "price": 2699000,
+    "oldPrice": 2990000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-1.jpg?v=1673511691&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-2.jpg?v=1673511692&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-3.jpg?v=1673511694&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-4.jpg?v=1673511692&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 7,
+    "variants": [
+      { "id": 1601, "size": 38, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
+      { "id": 1602, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 12 },
+      { "id": 1603, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 14 },
+      { "id": 1604, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 10 },
+      { "id": 1605, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 7 },
+      { "id": 1606, "size": 38, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 8 },
+      { "id": 1607, "size": 39, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 10 },
+      { "id": 1608, "size": 40, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 11 },
+      { "id": 1609, "size": 41, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 7 },
+      { "id": 1610, "size": 42, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 5 }
+    ],
+    "description": "Biểu tượng cổ điển phối màu xám trứ danh từ chất liệu da lộn kết hợp lưới thoáng, trang bị đế ENCAP bền bỉ hỗ trợ nâng đỡ bàn chân suốt ngày dài.",
+    "isFeatured": false
+  },
+  {
+    "id": 17,
+    "name": "New Balance Made in USA 990v6",
+    "price": 4890000,
+    "oldPrice": 5290000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-6.jpg?v=1700076682&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-3.jpg?v=1700076682&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-5.jpg?v=1681853814&width=900"
+    ],
+    "category_id": 2,
+    "brand_id": 7,
+    "variants": [
+      { "id": 1701, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 5 },
+      { "id": 1702, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 7 },
+      { "id": 1703, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
+      { "id": 1704, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
+      { "id": 1705, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4 },
+      { "id": 1706, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 4 },
+      { "id": 1707, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 1708, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 1709, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 1710, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 3 }
+    ],
+    "description": "Phiên bản cao cấp sản xuất tại Mỹ kết hợp đệm FuelCell siêu đàn hồi và công nghệ ENCAP, mang lại cảm giác chạy bộ và đi bộ êm ái hàng đầu.",
+    "isFeatured": false
+  },
+  {
+    "id": 18,
+    "name": "Asics Gel-Kayano 33",
+    "price": 3679000,
+    "oldPrice": 4190000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-2.jpg?v=1778552866&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-3.jpg?v=1778552866&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-4.jpg?v=1778552866&width=900"
+    ],
+    "category_id": 2,
+    "brand_id": 9,
+    "variants": [
+      { "id": 1801, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 1802, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 1803, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11 },
+      { "id": 1804, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 1805, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 },
+      { "id": 1806, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 5 },
+      { "id": 1807, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 8 },
+      { "id": 1808, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
+      { "id": 1809, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
+      { "id": 1810, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4 }
+    ],
+    "description": "Dòng giày chạy bộ ổn định hàng đầu của Asics với công nghệ PureGEL mềm mại cùng hệ thống dẫn hướng 4D giúp bảo vệ bàn chân trên mọi cự ly.",
+    "isFeatured": true
+  },
+  {
+    "id": 19,
+    "name": "Asics Gel-1130 Black",
+    "price": 2799000,
+    "oldPrice": 3090000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-2.jpg?v=1795157625&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-3.jpg?v=1795157625&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-4.jpg?v=1795157625&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 9,
+    "variants": [
+      { "id": 1901, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 1902, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 12 },
+      { "id": 1903, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 1904, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 1905, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 1906, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
+      { "id": 1907, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
+      { "id": 1908, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 1909, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 1910, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 }
+    ],
+    "description": "Sneaker retro runner mang hơi hướng cuối thập niên 2000 với lớp lưới thoáng mát, thanh ổn định TRUSSTIC và đệm GEL gót chân cực kỳ êm nhẹ.",
+    "isFeatured": false
+  },
+  {
+    "id": 20,
+    "name": "Asics Lyte Classic",
+    "price": 989000,
+    "oldPrice": 1519000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-2.jpg?v=1781256691&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-3.jpg?v=1781256691&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-4.jpg?v=1781256691&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 9,
+    "variants": [
+      { "id": 2001, "size": 38, "color": "Xám", "colorcode": "#9CA3AF", "stock": 11 },
+      { "id": 2002, "size": 39, "color": "Xám", "colorcode": "#9CA3AF", "stock": 14 },
+      { "id": 2003, "size": 40, "color": "Xám", "colorcode": "#9CA3AF", "stock": 12 },
+      { "id": 2004, "size": 41, "color": "Xám", "colorcode": "#9CA3AF", "stock": 8 },
+      { "id": 2005, "size": 42, "color": "Xám", "colorcode": "#9CA3AF", "stock": 6 },
+      { "id": 2006, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 9 },
+      { "id": 2007, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11 },
+      { "id": 2008, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 10 },
+      { "id": 2009, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 7 },
+      { "id": 2010, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 5 }
+    ],
+    "description": "Lấy cảm hứng từ dòng GEL-LYTE III kinh điển với chất liệu da lộn phối lưới tinh tế và đế EVA nhẹ, phù hợp mang đi làm hoặc dạo phố mỗi ngày.",
+    "isFeatured": false
+  },
+  {
+    "id": 21,
+    "name": "Air Jordan 1 Low Summit White Black",
+    "price": 3390000,
+    "oldPrice": 3790000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHCFH001-2000.jpg?v=1794433899&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSRH001-2000.jpg?v=1794433899&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHCTH001-2000.jpg?v=1794433899&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 10,
+    "variants": [
+      { "id": 2101, "size": 38, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 7 },
+      { "id": 2102, "size": 39, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 10 },
+      { "id": 2103, "size": 40, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 12 },
+      { "id": 2104, "size": 41, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 9 },
+      { "id": 2105, "size": 42, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 6 },
+      { "id": 2106, "size": 43, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 4 },
+      { "id": 2107, "size": 38, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 6 },
+      { "id": 2108, "size": 39, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 8 },
+      { "id": 2109, "size": 40, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 10 },
+      { "id": 2110, "size": 41, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 7 },
+      { "id": 2111, "size": 42, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 5 },
+      { "id": 2112, "size": 43, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 3 }
+    ],
+    "description": "Đôi sneaker cổ thấp huyền thoại nhà Jordan với phối màu trắng đen tối giản, thân da thật bền đẹp cùng bộ đệm Air-Sole êm ái và logo Wings thêu gót.",
+    "isFeatured": true
+  },
+  {
+    "id": 22,
+    "name": "Jordan Luka 77.3 PF",
+    "price": 3289000,
+    "oldPrice": 3690000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-2.jpg?v=1787823741&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-3.jpg?v=1787823741&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-4.jpg?v=1787823741&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 10,
+    "variants": [
+      { "id": 2201, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6 },
+      { "id": 2202, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9 },
+      { "id": 2203, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 11 },
+      { "id": 2204, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 7 },
+      { "id": 2205, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5 },
+      { "id": 2206, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 2207, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 2208, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 9 },
+      { "id": 2209, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 6 },
+      { "id": 2210, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+    ],
+    "description": "Giày bóng rổ chữ ký của Luka Doncic phiên bản đế PF siêu bền cho sân ngoài trời, tối ưu độ bám cho các pha step-back và đổi hướng tốc độ cao.",
+    "isFeatured": false
+  },
+  {
+    "id": 23,
+    "name": "Jordan Tatum 4 PF",
+    "price": 2821000,
+    "oldPrice": 3290000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-1.jpg?v=1765510498&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-2.jpg?v=1775015914&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-3.jpg?v=1775015914&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-4.jpg?v=1775015914&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 10,
+    "variants": [
+      { "id": 2301, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 7 },
+      { "id": 2302, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10 },
+      { "id": 2303, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 12 },
+      { "id": 2304, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8 },
+      { "id": 2305, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 5 },
+      { "id": 2306, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 2307, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
+      { "id": 2308, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
+      { "id": 2309, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
+      { "id": 2310, "size": 44, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 4 }
+    ],
+    "description": "Mẫu giày bóng rổ siêu nhẹ dòng Jayson Tatum với cấu trúc ôm gọn linh hoạt, bộ đệm phản hồi nhanh và đế cao su chống mài mòn cao.",
+    "isFeatured": false
   }
 ]
