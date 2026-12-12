@@ -34,10 +34,47 @@ type Order = {
     status: string;
     cancelReason?: string;
     cancelledAt?: string;
+    deliveredAt?: string;
     items: OrderItem[];
     total: number;
     createdAt: string;
 };
+
+const ORDER_STATUS_STEPS = [
+    "Chờ xác nhận",
+    "Đang giao",
+    "Giao thành công"
+];
+
+function isDeliveredStatus(status: string) {
+    if (status === "Giao thành công" || status === "Đã hoàn thành" || status === "Hoàn thành") {
+        return true;
+    }
+    return false;
+}
+
+function getStatusClassName(status: string) {
+    if (status === "Đã hủy") {
+        return "orders-status orders-status--cancelled";
+    }
+    if (status === "Đang giao") {
+        return "orders-status orders-status--shipping";
+    }
+    if (isDeliveredStatus(status)) {
+        return "orders-status orders-status--delivered";
+    }
+    return "orders-status";
+}
+
+function getStatusStepIndex(status: string) {
+    if (isDeliveredStatus(status)) {
+        return 2;
+    }
+    if (status === "Đang giao") {
+        return 1;
+    }
+    return 0;
+}
 
 const CANCEL_REASONS = [
     "Muốn thay đổi size hoặc màu sản phẩm",
@@ -62,15 +99,44 @@ export default function Orders({ embedded = false }: OrdersProps) {
     const [loggedIn, setLoggedIn] = useState(true);
     const [statusFilter, setStatusFilter] = useState("Tất cả");
     const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
+    const [pendingReceiveId, setPendingReceiveId] = useState<string | null>(null);
     const [selectedReason, setSelectedReason] = useState(CANCEL_REASONS[0]);
     const [otherReason, setOtherReason] = useState("");
     const [reasonError, setReasonError] = useState("");
     const [actionError, setActionError] = useState("");
     const { data, loading, error: apiError } = useAPI("/products.json");
-    const filterTabs = ["Tất cả", "Chờ xác nhận", "Đã hủy"];
-    const filteredOrders = statusFilter === "Tất cả"
-        ? orders
-        : orders.filter(order => order.status === statusFilter);
+    const filterTabs = ["Tất cả", "Chờ xác nhận", "Đang giao", "Giao thành công", "Đã hủy"];
+
+    const filteredOrders: Order[] = [];
+    for (let i = 0; i < orders.length; i++) {
+        const item = orders[i];
+        if (statusFilter === "Tất cả") {
+            filteredOrders.push(item);
+        } else if (statusFilter === "Giao thành công") {
+            if (isDeliveredStatus(item.status)) {
+                filteredOrders.push(item);
+            }
+        } else if (item.status === statusFilter) {
+            filteredOrders.push(item);
+        }
+    }
+
+    const countOrdersByTab = (tab: string) => {
+        if (tab === "Tất cả") {
+            return orders.length;
+        }
+        let count = 0;
+        for (let i = 0; i < orders.length; i++) {
+            if (tab === "Giao thành công") {
+                if (isDeliveredStatus(orders[i].status)) {
+                    count = count + 1;
+                }
+            } else if (orders[i].status === tab) {
+                count = count + 1;
+            }
+        }
+        return count;
+    };
 
     useEffect(() => {
         const localId = localStorage.getItem("id");
@@ -131,10 +197,102 @@ export default function Orders({ embedded = false }: OrdersProps) {
     };
 
     const canBuyAgain = (status: string) => {
-        if (status === "Đã hủy" || status === "Đã hoàn thành" || status === "Hoàn thành") {
+        if (status === "Đã hủy" || isDeliveredStatus(status)) {
             return true;
         }
         return false;
+    };
+
+    const openReceiveModal = (orderId: string) => {
+        setActionError("");
+        setPendingReceiveId(orderId);
+    };
+
+    const closeReceiveModal = () => {
+        setPendingReceiveId(null);
+    };
+
+    const confirmReceiveOrder = () => {
+        if (pendingReceiveId === null) {
+            return;
+        }
+
+        const orderId = pendingReceiveId;
+        const deliveredAt = new Date().toISOString();
+        setPendingReceiveId(null);
+
+        const userId = getCurrentUserId();
+        if (!userId) {
+            return;
+        }
+
+        const storageKey = `orders_${userId}`;
+
+        try {
+            const rawOrders = localStorage.getItem(storageKey);
+            let saved: Order[] = [];
+            if (rawOrders !== null) {
+                saved = JSON.parse(rawOrders);
+            }
+
+            if (!Array.isArray(saved)) {
+                throw new Error("Invalid orders");
+            }
+
+            let target: Order | null = null;
+            for (let i = 0; i < saved.length; i++) {
+                const current = saved[i];
+                if (current && current.id === orderId && String(current.userId) === userId) {
+                    target = current;
+                    break;
+                }
+            }
+
+            if (target === null || target.status !== "Đang giao") {
+                setActionError("Đơn hàng này không thể xác nhận đã nhận.");
+                return;
+            }
+
+            let nextPaymentStatus = target.paymentStatus;
+            if (target.paymentMethod === "COD") {
+                nextPaymentStatus = "Đã thanh toán";
+            }
+
+            const updated: Order[] = [];
+            for (let i = 0; i < saved.length; i++) {
+                if (saved[i] === target) {
+                    updated.push({
+                        ...saved[i],
+                        status: "Giao thành công",
+                        paymentStatus: nextPaymentStatus,
+                        deliveredAt
+                    });
+                } else {
+                    updated.push(saved[i]);
+                }
+            }
+
+            localStorage.setItem(storageKey, JSON.stringify(updated));
+
+            setOrders(current => {
+                const nextList: Order[] = [];
+                for (let i = 0; i < current.length; i++) {
+                    if (current[i].id === orderId) {
+                        nextList.push({
+                            ...current[i],
+                            status: "Giao thành công",
+                            paymentStatus: nextPaymentStatus,
+                            deliveredAt
+                        });
+                    } else {
+                        nextList.push(current[i]);
+                    }
+                }
+                return nextList;
+            });
+        } catch {
+            setActionError("Không thể cập nhật trạng thái đơn hàng. Vui lòng thử lại.");
+        }
     };
 
     const handleBuyAgain = (order: Order) => {
@@ -262,6 +420,11 @@ export default function Orders({ embedded = false }: OrdersProps) {
         cancelModalMessage = `Vui lòng chọn lý do hủy đơn hàng ${pendingCancelId}:`;
     }
 
+    let receiveModalMessage = "";
+    if (pendingReceiveId !== null) {
+        receiveModalMessage = `Bạn xác nhận đã nhận đủ sản phẩm của đơn hàng ${pendingReceiveId}?`;
+    }
+
     let pageClassName = "orders-page";
     if (embedded) {
         pageClassName = "orders-page orders-page--embedded";
@@ -290,16 +453,27 @@ export default function Orders({ embedded = false }: OrdersProps) {
                 ) : (
                     <>
                         <div className="orders-filters">
-                            {filterTabs.map(tab => (
-                                <button
-                                    key={tab}
-                                    type="button"
-                                    className={statusFilter === tab ? "orders-filter-btn active" : "orders-filter-btn"}
-                                    onClick={() => setStatusFilter(tab)}
-                                >
-                                    {tab}
-                                </button>
-                            ))}
+                            {filterTabs.map(tab => {
+                                let tabClass = "orders-filter-btn";
+                                if (statusFilter === tab) {
+                                    tabClass = "orders-filter-btn active";
+                                }
+                                const tabCount = countOrdersByTab(tab);
+
+                                return (
+                                    <button
+                                        key={tab}
+                                        type="button"
+                                        className={tabClass}
+                                        onClick={() => setStatusFilter(tab)}
+                                    >
+                                        <span>{tab}</span>
+                                        {tabCount > 0 && (
+                                            <span className="orders-filter-count">{tabCount}</span>
+                                        )}
+                                    </button>
+                                );
+                            })}
                         </div>
 
                         {actionError && (
@@ -312,7 +486,15 @@ export default function Orders({ embedded = false }: OrdersProps) {
                             </div>
                         ) : (
                             <div className="orders-list">
-                                {filteredOrders.map(order => (
+                                {filteredOrders.map(order => {
+                                    const statusClassName = getStatusClassName(order.status);
+                                    const currentStep = getStatusStepIndex(order.status);
+                                    let reviewLink = "";
+                                    if (Array.isArray(order.items) && order.items.length > 0) {
+                                        reviewLink = "/product-detail/" + order.items[0].productId;
+                                    }
+
+                                    return (
                                     <article className="orders-card" key={order.id}>
                                         <div className="orders-card-header">
                                             <div>
@@ -323,7 +505,7 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                             </div>
 
                                             <div className="orders-card-actions">
-                                                <span className={order.status === "Đã hủy" ? "orders-status orders-status--cancelled" : "orders-status"}>
+                                                <span className={statusClassName}>
                                                     {order.status}
                                                 </span>
                                         {order.status === "Chờ xác nhận" && (
@@ -334,6 +516,20 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                             >
                                                 Hủy đơn hàng
                                             </button>
+                                        )}
+                                        {order.status === "Đang giao" && (
+                                            <button
+                                                type="button"
+                                                className="orders-receive"
+                                                onClick={() => openReceiveModal(order.id)}
+                                            >
+                                                Đã nhận được hàng
+                                            </button>
+                                        )}
+                                        {isDeliveredStatus(order.status) && reviewLink !== "" && (
+                                            <Link to={reviewLink} className="orders-review">
+                                                Đánh giá
+                                            </Link>
                                         )}
                                         {canBuyAgain(order.status) && (
                                             <button
@@ -347,6 +543,33 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                     </div>
 
                                 </div>
+
+                                {order.status !== "Đã hủy" && (
+                                    <div className="orders-progress" aria-label="Tiến trình đơn hàng">
+                                        {ORDER_STATUS_STEPS.map((stepLabel, stepIndex) => {
+                                            let stepClass = "orders-step";
+                                            let stepMark = String(stepIndex + 1);
+                                            if (stepIndex < currentStep) {
+                                                stepClass = "orders-step orders-step--done";
+                                                stepMark = "✓";
+                                            } else if (stepIndex === currentStep) {
+                                                if (currentStep === 2) {
+                                                    stepClass = "orders-step orders-step--completed";
+                                                    stepMark = "✓";
+                                                } else {
+                                                    stepClass = "orders-step orders-step--active";
+                                                }
+                                            }
+
+                                            return (
+                                                <div className={stepClass} key={stepLabel}>
+                                                    <span className="orders-step-dot">{stepMark}</span>
+                                                    <span className="orders-step-label">{stepLabel}</span>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                )}
 
                                 {order.items.map(item => {
                                     const matchedProduct = findProductById(data, item.productId);
@@ -404,12 +627,16 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                             {order.vnpayBank ? ` (${order.vnpayBank})` : ""}
                                         </p>
                                     )}
+                                    {order.deliveredAt && (
+                                        <p>Ngày nhận hàng: {new Date(order.deliveredAt).toLocaleString("vi-VN")}</p>
+                                    )}
                                     {order.note && (
                                         <p>Ghi chú: {order.note}</p>
                                     )}
                                 </details>
                             </article>
-                                ))}
+                                    );
+                                })}
                             </div>
                         )}
                     </>
@@ -461,6 +688,17 @@ export default function Orders({ embedded = false }: OrdersProps) {
                     )}
                 </div>
             </ActionModal>
+
+            <ActionModal
+                isOpen={pendingReceiveId !== null}
+                title="Xác nhận đã nhận hàng"
+                message={receiveModalMessage}
+                variant="primary"
+                confirmLabel="Đã nhận hàng"
+                cancelLabel="Chưa nhận"
+                onConfirm={confirmReceiveOrder}
+                onCancel={closeReceiveModal}
+            />
         </section>
     );
 }
