@@ -2,8 +2,6 @@ import "../index.css";
 import HeroBanner from "../compoments/heroBanner";
 import FeaturedProducts from "../compoments/featureProductHome";
 import BrandSlider from "../compoments/brandListHome";
-import TestimonialSlider from "../compoments/testiHome";
-
 export default function Home() {
     return (
         <>
@@ -32,7 +30,6 @@ export default function Home() {
 
             <FeaturedProducts />
             <BrandSlider />
-            <TestimonialSlider />
         </>
     );
 }

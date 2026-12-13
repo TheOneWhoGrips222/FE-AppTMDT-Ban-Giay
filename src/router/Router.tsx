@@ -9,17 +9,10 @@ import {WishListPage} from "../pages/WishListPage";
 import {LoginPage} from "../pages/LoginPage";
 import {ProductListPage} from "../pages/ProductListPage";
 import {RegisterPage} from "../pages/RegisterPage";
-import{dataProduct} from "../data/products";
-import {store} from "../store/store";
-import {load} from "../store/slice/ProductSlice";
 import {ErrorPage} from "./ErrorPage";
 import {ProductDetailPage} from "../pages/ProductDetailPage";
 
-const productLoader: () => Promise<boolean> = async () => {
-    const data = dataProduct ;
-    store.dispatch(load(data));
-    return true;
-};
+
 export const router = createBrowserRouter([
     {
         path: '/',
@@ -66,7 +59,6 @@ export const router = createBrowserRouter([
             {
                 path: "product-list",
                 element: <ProductListPage />,
-                loader: productLoader
             },
             {
                 path: "product-detail/:id",
