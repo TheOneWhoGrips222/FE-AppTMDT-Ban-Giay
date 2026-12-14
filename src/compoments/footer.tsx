@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import '../styles/footer.css';
 export default function Footer() {
     return (
@@ -28,7 +29,7 @@ export default function Footer() {
                     <div className="footer-col">
                         <h4>LIÊN KẾT NHANH</h4>
                         <ul>
-                            <li><a href="#">Về chúng tôi</a></li>
+                            <li><Link to="/about">Về chúng tôi</Link></li>
                             <li><a href="#">Hệ thống cửa hàng giày</a></li>
                             <li><a href="#">Tuyển dụng</a></li>
                             <li><a href="#">Dành cho Đối tác B2B</a></li>
