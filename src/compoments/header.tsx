@@ -133,10 +133,7 @@ export default function Header(){
                             </div>
                         </li>
                         <li className="nav-item">
-                            <a href="">Khuyến mãi</a>
-                        </li>
-                        <li className="nav-item">
-                            <a href="">Tin tức</a>
+                            <Link to="/about">Về chúng tôi</Link>
                         </li>
                     </ul>
                 </div>
