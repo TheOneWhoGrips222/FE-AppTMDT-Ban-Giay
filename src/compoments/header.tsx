@@ -1,7 +1,8 @@
 import '../styles/header.css';
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import { useSelector } from "react-redux";
 import type { RootState } from "../store/store";
+import {useState} from "react";
 
 
 type UserItem = {
@@ -17,12 +18,13 @@ type UserItem = {
 };
 
 export default function Header(){
+    const [NameFilter, setNameFilter] = useState("");
     const brands = useSelector((state:any)=>state.brands )
     const categories = useSelector((state:any)=>state.categories)
     const cartCount = useSelector((state: RootState) =>
         state.cart.reduce((total, item) => total + item.quantity, 0)
     );
-
+const navigate = useNavigate();
     function isLogin(){
         if(localStorage.getItem("id") !== null){
 
@@ -69,6 +71,8 @@ export default function Header(){
     let avatar = "";
     let user = findNameById(uid);
 
+
+
     return (<>
         <header className="header">
             <div className="header__top-bar">
@@ -98,8 +102,8 @@ export default function Header(){
                         <img src="/logo.png" alt="TTB"/>
                     </Link>
                     <div className="header__search">
-                        <input type="text" placeholder="Tìm kiếm giày Adidas, Nike, Sneaker..."/>
-                        <button><i className="fa fa-search"></i></button>
+                        <input type="text" value ={NameFilter} onChange={(e) => setNameFilter(e.target.value)} placeholder="Tìm kiếm giày Adidas, Nike, Sneaker..."/>
+                        <button onClick={() => navigate("/product-list", { state: { search: NameFilter } })}><i className="fa fa-search"></i></button>
                     </div>
                     <div className="header__actions">
                         <Link to="/profile"><i className="fa fa-user"></i> Tài khoản</Link>
@@ -116,7 +120,7 @@ export default function Header(){
                             <div className="mega-menu">
                                 {categories.map((item) => (
                                     <div className="subitem" key={item.id}>
-                                        <a href="#!">{item.name}</a>
+                                        <Link to="/product-list" state={{ category: item.id }}> {item.name} </Link>
                                     </div>
                                 ))}
                             </div>
@@ -127,7 +131,7 @@ export default function Header(){
                             <div className="mega-menu">
                                 {brands.map((item) => (
                                     <div className="subitem" key={item.id}>
-                                        <a href="#!">{item.name}</a>
+                                        <Link to="/product-list" state={{ brand: item.id }}> {item.name} </Link>
                                     </div>
                                 ))}
                             </div>

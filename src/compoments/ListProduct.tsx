@@ -3,7 +3,7 @@ import {useDispatch, useSelector} from "react-redux";
 import '../styles/product-list.css';
 import '../styles/CartToast.css';
 import useAPI from "../hook/useAPI";
-import {Link, useNavigate} from "react-router-dom";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import {wishList} from "../types/wish-list";
 import {addToCart} from "../store/slice/CartSlice";
 import {buildCartItem, findFirstAvailableVariant} from "../utils/cartHelper";
@@ -78,6 +78,33 @@ export default function ListProduct(){
     const categories = useSelector((state : any) => state.categories);
 
     const { data, loading, error } = useAPI("/products.json");
+    const location = useLocation();
+
+    useEffect(() => {
+        const s = location.state as {category : number};
+        const s1 = location.state as {brand : number};
+        let c ;
+        let b;
+        if(s != undefined && s != null ){
+            if (s.category != undefined && s.category != null) {
+                c = s.category;
+                setCateFilter(String(c));
+            } else {
+                setCateFilter("all");
+            }
+        }
+
+
+        if(s1 != undefined && s1 != null ){
+            if (s1.brand != undefined && s1.brand != null) {
+                b = s1.brand;
+                setBrandFilter(String(b));
+            } else {
+                setBrandFilter("all");
+            }
+        }
+
+    }, [location.state]);
     useEffect(() => {
         const uid = getUserId();
         setwl(loadWishList(uid));
@@ -108,6 +135,8 @@ export default function ListProduct(){
         re = filterBrand(re);
         re = filterPrice(re);
         re = filterSort(re);
+        re = search(re);
+
 
         return re;
 
@@ -126,7 +155,6 @@ export default function ListProduct(){
         }
         return re;
     }
-
     function filterBrand(arr: Product[]){
         let re = [];
         if(brandFilter == "all"){
@@ -182,7 +210,28 @@ if(arr[i].price >= 3000000  ){
         }
 
     }
-
+    function search(arr : Product[]){
+        let re = [];
+        const s = location.state as {search: string};
+        let c ;
+        if(s != undefined && s != null ){
+            if(s.search != "" && s.search != null){
+                c = s.search;
+                for (let i = 0 ; i < arr.length ; i++){
+                    if(arr[i].name.toLowerCase().includes(c.toLowerCase())){
+                        re.push(arr[i]);
+                    }
+                }
+                return re;
+            }
+            else{
+                return arr;
+            }
+        }
+        else{
+            return arr;
+        }
+    }
 
     function addWishList(pid : number){
         if(checkLogin() == false){
