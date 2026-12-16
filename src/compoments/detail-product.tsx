@@ -329,7 +329,7 @@ function getListReviews(){
         }
         const list = JSON.parse(raw);
         for (let i = 0; i < list.length; i++) {
-            if(list[i].product_id == id){
+            if(list[i].product_id == id && list[i].isReviewed == true){
                 re.push(list[i]);
             }
         }
