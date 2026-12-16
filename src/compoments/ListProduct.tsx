@@ -7,6 +7,7 @@ import {Link, useLocation, useNavigate} from "react-router-dom";
 import {wishList} from "../types/wish-list";
 import {addToCart} from "../store/slice/CartSlice";
 import {buildCartItem, findFirstAvailableVariant} from "../utils/cartHelper";
+import Pagination, {getPaginationData} from "./Pagination";
 import type {Product} from "../types/product";
 
 export function isProductInWishList(listPId: number[], pid: number): boolean {
@@ -63,12 +64,15 @@ export function isExistWishListId(uid : number){
     return false;
 }
 
+const ITEMS_PER_PAGE = 9;
+
 export default function ListProduct(){
     const [cateFilter, setCateFilter] = useState("all");
     const[brandFilter, setBrandFilter] = useState("all");
     const [priceFilter, setPriceFilter] = useState("all");
     const [sortFtilter, setSortFilter] = useState("new");
     const [NameFilter, setNameFilter] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
     const [wl , setwl] = useState([]);
     const [cartNotice, setCartNotice] = useState("");
     const dispatch = useDispatch();
@@ -109,6 +113,10 @@ export default function ListProduct(){
         const uid = getUserId();
         setwl(loadWishList(uid));
     }, []);
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [cateFilter, brandFilter, priceFilter, sortFtilter, location.state]);
 
     useEffect(() => {
         if (cartNotice === "") {
@@ -318,6 +326,18 @@ if(arr[i].price >= 3000000  ){
 
 
 
+    const filteredProducts = filterProduct();
+    const {
+        pageItems: pagedProducts,
+        safePage,
+        totalPages
+    } = getPaginationData(filteredProducts, currentPage, ITEMS_PER_PAGE);
+
+    function handleChangePage(nextPage: number) {
+        setCurrentPage(nextPage);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     return (<>
         <main className="main-content">
             <div className="container">
@@ -380,7 +400,7 @@ if(arr[i].price >= 3000000  ){
                         )}
 
                         <div className="shop-product-grid">
-                            {filterProduct().length === 0 ?
+                            {filteredProducts.length === 0 ?
                         (<>
                             <div className="shop-empty">
                                 <p>Không tìm thấy sản phẩm nào phù hợp.</p>
@@ -389,7 +409,7 @@ if(arr[i].price >= 3000000  ){
                         </>) :
                             (
 
-                            filterProduct().map((product) => (
+                            pagedProducts.map((product) => (
 
                                 <Link key={product.id} to={"/product-detail/" + product.id} className="product-card" style={{ textDecoration: 'none' }}>
                                     <button type="button" aria-label="Yêu thích" className={isProductInWishList(wl, product.id) ? "btn-wishlist active" : "btn-wishlist"} onClick={(e) => { e.preventDefault(); e.stopPropagation(); addWishList(product.id); }}>
@@ -411,6 +431,14 @@ if(arr[i].price >= 3000000  ){
                             ))
                             )}
                         </div>
+
+                        <Pagination
+                            currentPage={safePage}
+                            totalPages={totalPages}
+                            totalItems={filteredProducts.length}
+                            itemLabel="sản phẩm"
+                            onPageChange={handleChangePage}
+                        />
                     </div>
                 </div>
             </div>

@@ -3,13 +3,18 @@ import {useEffect, useState} from "react";
 import {useDispatch} from "react-redux";
 import {Link, useNavigate} from "react-router-dom";
 import useAPI from "../hook/useAPI";
+import Pagination, { getPaginationData } from "./Pagination";
 import {Product} from "../types/product";
 import {wishList} from "../types/wish-list";
+
+const WISHLIST_PER_PAGE = 8;
+
 export default function WishList() {
 
       const navigate = useNavigate();
       const [list, setList] = useState([]);
       const[listPWishList, setListPWishList] = useState([]);
+      const [currentPage, setCurrentPage] = useState(1);
     const { data, loading, error } = useAPI("/products.json");
       const dispatch = useDispatch();
       useEffect(() => {
@@ -132,6 +137,17 @@ export default function WishList() {
 
 
 
+    const {
+        pageItems: pagedWishlist,
+        safePage: safeWishPage,
+        totalPages: totalWishPages
+    } = getPaginationData(list, currentPage, WISHLIST_PER_PAGE);
+
+    function handleWishPageChange(nextPage: number) {
+        setCurrentPage(nextPage);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     return (
         <>
             <main className="main-content">
@@ -140,10 +156,10 @@ export default function WishList() {
                         <h1 className="section-title">Sản phẩm Yêu thích</h1>
 
                         <div className="wishlist-grid">
-                            {list.map((product) => (
-                                <Link to={"/product-detail/"+product.id}>
+                            {pagedWishlist.map((product) => (
+                                <Link key={product.id} to={"/product-detail/"+product.id}>
                             <div className="product-card wishlist-item">
-                                <button type="button" className="wishlist-remove-btn" onClick={(e) => { e.stopPropagation(); deleteProduct(product.id); }}>
+                                <button type="button" className="wishlist-remove-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); deleteProduct(product.id); }}>
                                     <i className="fa fa-times"></i>
                                 </button>
                                 <img src={product.images[0]} alt={product.name}/>
@@ -157,6 +173,14 @@ export default function WishList() {
 
 
                         </div>
+
+                        <Pagination
+                            currentPage={safeWishPage}
+                            totalPages={totalWishPages}
+                            totalItems={list.length}
+                            itemLabel="sản phẩm yêu thích"
+                            onPageChange={handleWishPageChange}
+                        />
                     </div>
                 </section>
             </main>

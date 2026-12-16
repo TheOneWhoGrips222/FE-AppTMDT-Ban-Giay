@@ -88,6 +88,8 @@ const CANCEL_REASONS = [
 const formatPrice = (value: number) =>
     Number(value).toLocaleString("vi-VN") + " đ";
 
+const ORDERS_STEP = 4;
+
 type OrdersProps = {
     embedded?: boolean;
 };
@@ -99,6 +101,7 @@ export default function Orders({ embedded = false }: OrdersProps) {
     const [error, setError] = useState("");
     const [loggedIn, setLoggedIn] = useState(true);
     const [statusFilter, setStatusFilter] = useState("Tất cả");
+    const [visibleCount, setVisibleCount] = useState(ORDERS_STEP);
     const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
     const [pendingReceiveId, setPendingReceiveId] = useState<string | null>(null);
     const [selectedReason, setSelectedReason] = useState(CANCEL_REASONS[0]);
@@ -121,6 +124,29 @@ export default function Orders({ embedded = false }: OrdersProps) {
             filteredOrders.push(item);
         }
     }
+
+    let visibleOrders = filteredOrders;
+    if (filteredOrders.length > visibleCount) {
+        visibleOrders = filteredOrders.slice(0, visibleCount);
+    }
+
+    let remainingOrders = filteredOrders.length - visibleOrders.length;
+    if (remainingOrders < 0) {
+        remainingOrders = 0;
+    }
+
+    const handleSelectStatusFilter = (tab: string) => {
+        setStatusFilter(tab);
+        setVisibleCount(ORDERS_STEP);
+    };
+
+    const handleLoadMoreOrders = () => {
+        setVisibleCount(visibleCount + ORDERS_STEP);
+    };
+
+    const handleCollapseOrders = () => {
+        setVisibleCount(ORDERS_STEP);
+    };
 
     const countOrdersByTab = (tab: string) => {
         if (tab === "Tất cả") {
@@ -490,7 +516,7 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                         key={tab}
                                         type="button"
                                         className={tabClass}
-                                        onClick={() => setStatusFilter(tab)}
+                                        onClick={() => handleSelectStatusFilter(tab)}
                                     >
                                         <span>{tab}</span>
                                         {tabCount > 0 && (
@@ -510,8 +536,9 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                 <p>Không có đơn hàng nào ở trạng thái "{statusFilter}".</p>
                             </div>
                         ) : (
+                            <>
                             <div className="orders-list">
-                                {filteredOrders.map(order => {
+                                {visibleOrders.map(order => {
                                     const statusClassName = getStatusClassName(order.status);
                                     const currentStep = getStatusStepIndex(order.status);
                                     let reviewLink = "";
@@ -663,6 +690,31 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                     );
                                 })}
                             </div>
+                            {remainingOrders > 0 && (
+                                <div className="orders-load-more">
+                                    <button
+                                        type="button"
+                                        className="orders-load-more-btn"
+                                        onClick={handleLoadMoreOrders}
+                                    >
+                                        <span>Xem thêm đơn hàng (còn {remainingOrders})</span>
+                                        <i className="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            )}
+                            {remainingOrders === 0 && filteredOrders.length > ORDERS_STEP && (
+                                <div className="orders-load-more">
+                                    <button
+                                        type="button"
+                                        className="orders-load-more-btn"
+                                        onClick={handleCollapseOrders}
+                                    >
+                                        <span>Thu gọn</span>
+                                        <i className="fa-solid fa-chevron-up"></i>
+                                    </button>
+                                </div>
+                            )}
+                            </>
                         )}
                     </>
                 )}
