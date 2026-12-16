@@ -10,6 +10,7 @@ import {addToCart} from "../store/slice/CartSlice";
 import {buildCartItem, findFirstAvailableVariant, findMatchingVariant} from "../utils/cartHelper";
 import {Product} from "../types/product";
 import {Comments} from "../types/comments";
+import {ReviewOrder} from "../types/Review";
 
 
 export default function DetailProduct(){
@@ -30,7 +31,8 @@ export default function DetailProduct(){
     const[commentMessage, setCommentMessage]=useState("");
     const[anonymous, setAnonymous] = useState(false);
     const[filterCmt, setFilterCmt]=useState("new");
-
+    const[filterReview, setFilterReview]=useState("new");
+    const [filterStar, setFilterStar]=useState(5);
     const brands = useSelector((state:any)=>state.brands );
     const categories = useSelector((state:any)=>state.categories);
     const { data, loading, error } = useAPI("/products.json");
@@ -333,7 +335,27 @@ function getListReviews(){
                 re.push(list[i]);
             }
         }
+        re = starFilter(re);
+        re = reviewFilter(re);
         return re;
+}
+function starFilter(arr:ReviewOrder[]){
+        let re = [];
+        for(let i = 0; i < arr.length ; i++){
+            if (arr[i].star == filterStar){
+                re.push(arr[i]);
+            }
+        }
+        return re;
+}
+function reviewFilter(arr:ReviewOrder[]){
+    let re = [...arr];
+    if(filterReview == "new"){
+        return re.reverse();
+    }
+    re =arr;
+    return re;
+
 }
     return (<>
         <main>
@@ -496,6 +518,34 @@ function getListReviews(){
             <section className="product-reviews">
                 <h3>Đánh giá sản phẩm ({getListReviews().length})</h3>
 
+                <div className="comment-filter-bar">
+                    <div className="filter-item">
+                        <label htmlFor="review-star-filter">Số sao:</label>
+                        <select
+                            id="review-star-filter"
+                            value={filterStar}
+                            onChange={(e) => setFilterStar(Number(e.target.value))}
+                        >
+                            <option value={5}>5 ★</option>
+                            <option value={4}>4 ★</option>
+                            <option value={3}>3 ★</option>
+                            <option value={2}>2 ★</option>
+                            <option value={1}>1 ★</option>
+                        </select>
+                    </div>
+
+                    <div className="filter-item">
+                        <label htmlFor="review-sort-filter">Sắp xếp:</label>
+                        <select
+                            id="review-sort-filter"
+                            value={filterReview}
+                            onChange={(e) => setFilterReview(e.target.value)}
+                        >
+                            <option value="new">Mới nhất</option>
+                            <option value="old">Cũ nhất</option>
+                        </select>
+                    </div>
+                </div>
 
                 {getListReviews().length === 0 ? (
                     <p className="comment-empty">Chưa có đánh giá nào cho sản phẩm này.</p>
