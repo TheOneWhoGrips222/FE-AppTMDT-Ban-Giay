@@ -3,9 +3,7 @@ export type Comments ={
     user_id : number,
     product_id: number,
     content : string,
-    star : number,
-    date: string
-    color: string,
-    size: string
+    date: string,
+
     isAnonymous: boolean
 }
