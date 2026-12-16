@@ -36,6 +36,7 @@ export default function ReviewSingle() {
                     star: star,
                     content: content,
                     quanlity:list[i].quanlity,
+                    date: list[i].date,
                     isReviewed:true
                 }
                 re.push(newrR);

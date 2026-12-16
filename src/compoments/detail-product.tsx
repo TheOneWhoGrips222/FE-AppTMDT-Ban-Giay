@@ -321,7 +321,20 @@ export default function DetailProduct(){
         return re;
 
     }
-
+function getListReviews(){
+        let re = [];
+        const raw = localStorage.getItem("reviews");
+        if(raw == null || raw.length == 0){
+            return [];
+        }
+        const list = JSON.parse(raw);
+        for (let i = 0; i < list.length; i++) {
+            if(list[i].product_id == id){
+                re.push(list[i]);
+            }
+        }
+        return re;
+}
     return (<>
         <main>
             <section className="product-info">
@@ -480,6 +493,35 @@ export default function DetailProduct(){
                     ))}
                 </div>
             </div>
+            <section className="product-reviews">
+                <h3>Đánh giá sản phẩm ({getListReviews().length})</h3>
+
+
+                {getListReviews().length === 0 ? (
+                    <p className="comment-empty">Chưa có đánh giá nào cho sản phẩm này.</p>
+                ) : (
+                    <div className="review-list-static">
+                        {getListReviews().map((rv) => (
+                            <article className="review-item-static" key={rv.id}>
+                                <div className="review-item-header">
+                                    <img
+                                        src={getAvatar(rv.user_id)}
+                                        alt={getUserName(rv.user_id)}
+                                        className="comment-avatar"
+                                    />
+                                    <span className="review-user">{getUserName(rv.user_id)}</span>
+                                    <span className="review-stars">{rv.star} ★</span>
+                                    <span className="review-date">{rv.date}</span>
+                                </div>
+                                <p className="review-variant">
+                                    Phân loại: Size {rv.size} | Màu {rv.color} | SL: {rv.quanlity}
+                                </p>
+                                <p className="review-content">{rv.content}</p>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
             <form className="comment-form">
                 <h4>Viết bình luận</h4>
                 <div className="form-group">
@@ -487,7 +529,7 @@ export default function DetailProduct(){
                     <div className="comment-privacy-row">
                         <label>
                             <input type="checkbox" checked={anonymous} className="comment-private" onChange={(e) => setAnonymous(e.target.checked)}/>
-                            Ẩn danh
+                            - Ẩn danh
                         </label>
                     </div>
                 </div>

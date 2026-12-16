@@ -10,5 +10,6 @@ export type ReviewOrder = {
     star: number,
     content: string,
     quanlity:number,
+    date: string,
     isReviewed:boolean
 }

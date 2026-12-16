@@ -289,10 +289,10 @@ export default function Orders({ embedded = false }: OrdersProps) {
                     size: prod.size,
                     color: prod.color,
                     image_url: prod.image,
-
                     star:0,
                     content:"",
                     quanlity: prod.quantity,
+                    date:String(Date.now()),
                     isReviewed: false
                 });
             }
