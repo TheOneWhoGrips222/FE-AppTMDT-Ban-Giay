@@ -12,6 +12,8 @@ import {ProductListPage} from "../pages/ProductListPage";
 import {RegisterPage} from "../pages/RegisterPage";
 import {ErrorPage} from "./ErrorPage";
 import {ProductDetailPage} from "../pages/ProductDetailPage";
+import {Review} from "../pages/Review";
+import ReviewSingle from "../pages/ReviewSingle";
 
 
 export const router = createBrowserRouter([
@@ -69,6 +71,14 @@ export const router = createBrowserRouter([
                 path: "product-detail/:id",
                 element: <ProductDetailPage/>,
 
+            },
+            {
+                path:"review/:orderId",
+                element:<Review/>
+            },
+            {
+                path:"review-single/:orderId/:productId",
+                element: <ReviewSingle/>
             }
 
         ]

@@ -21,6 +21,9 @@ function App() {
         if (localStorage.getItem("comments") == null) {
             localStorage.setItem("comments", JSON.stringify([]));
         }
+        if(localStorage.getItem("reviews") == null){
+            localStorage.setItem("reviews", JSON.stringify([]));
+        }
     }, []);
 
   return <RouterProvider router={router}/>
