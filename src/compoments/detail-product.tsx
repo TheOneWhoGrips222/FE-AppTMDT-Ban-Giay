@@ -12,6 +12,9 @@ import {Product} from "../types/product";
 import {Comments} from "../types/comments";
 import {ReviewOrder} from "../types/Review";
 
+const REVIEWS_STEP = 3;
+const COMMENTS_STEP = 3;
+
 
 export default function DetailProduct(){
 
@@ -33,6 +36,8 @@ export default function DetailProduct(){
     const[filterCmt, setFilterCmt]=useState("new");
     const[filterReview, setFilterReview]=useState("new");
     const [filterStar, setFilterStar]=useState(5);
+    const [visibleReviewCount, setVisibleReviewCount] = useState(REVIEWS_STEP);
+    const [visibleCommentCount, setVisibleCommentCount] = useState(COMMENTS_STEP);
     const brands = useSelector((state:any)=>state.brands );
     const categories = useSelector((state:any)=>state.categories);
     const { data, loading, error } = useAPI("/products.json");
@@ -47,6 +52,14 @@ export default function DetailProduct(){
         }
 
     }
+
+    useEffect(() => {
+        setVisibleReviewCount(REVIEWS_STEP);
+    }, [id, filterStar, filterReview]);
+
+    useEffect(() => {
+        setVisibleCommentCount(COMMENTS_STEP);
+    }, [id, filterCmt]);
 
     useEffect(() => {
         if (localStorage.getItem("comments") == null) {
@@ -357,6 +370,29 @@ function reviewFilter(arr:ReviewOrder[]){
     return re;
 
 }
+
+    const filteredReviews = getListReviews();
+    let visibleReviews = filteredReviews;
+    if (filteredReviews.length > visibleReviewCount) {
+        visibleReviews = filteredReviews.slice(0, visibleReviewCount);
+    }
+
+    let remainingReviews = filteredReviews.length - visibleReviews.length;
+    if (remainingReviews < 0) {
+        remainingReviews = 0;
+    }
+
+    const filteredComments = filterComment(product.id);
+    let visibleComments = filteredComments;
+    if (filteredComments.length > visibleCommentCount) {
+        visibleComments = filteredComments.slice(0, visibleCommentCount);
+    }
+
+    let remainingComments = filteredComments.length - visibleComments.length;
+    if (remainingComments < 0) {
+        remainingComments = 0;
+    }
+
     return (<>
         <main>
             <section className="product-info">
@@ -516,7 +552,7 @@ function reviewFilter(arr:ReviewOrder[]){
                 </div>
             </div>
             <section className="product-reviews">
-                <h3>Đánh giá sản phẩm ({getListReviews().length})</h3>
+                <h3>Đánh giá sản phẩm ({filteredReviews.length})</h3>
 
                 <div className="comment-filter-bar">
                     <div className="filter-item">
@@ -547,11 +583,12 @@ function reviewFilter(arr:ReviewOrder[]){
                     </div>
                 </div>
 
-                {getListReviews().length === 0 ? (
+                {filteredReviews.length === 0 ? (
                     <p className="comment-empty">Chưa có đánh giá nào cho sản phẩm này.</p>
                 ) : (
+                    <>
                     <div className="review-list-static">
-                        {getListReviews().map((rv) => (
+                        {visibleReviews.map((rv) => (
                             <article className="review-item-static" key={rv.id}>
                                 <div className="review-item-header">
                                     <img
@@ -570,6 +607,31 @@ function reviewFilter(arr:ReviewOrder[]){
                             </article>
                         ))}
                     </div>
+                    {remainingReviews > 0 && (
+                        <div className="detail-list-toggle">
+                            <button
+                                type="button"
+                                className="detail-toggle-btn"
+                                onClick={() => setVisibleReviewCount(visibleReviewCount + REVIEWS_STEP)}
+                            >
+                                <span>Xem thêm đánh giá (còn {remainingReviews})</span>
+                                <i className="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    )}
+                    {remainingReviews === 0 && filteredReviews.length > REVIEWS_STEP && (
+                        <div className="detail-list-toggle">
+                            <button
+                                type="button"
+                                className="detail-toggle-btn"
+                                onClick={() => setVisibleReviewCount(REVIEWS_STEP)}
+                            >
+                                <span>Thu gọn đánh giá</span>
+                                <i className="fa-solid fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    )}
+                    </>
                 )}
             </section>
             <form className="comment-form">
@@ -593,7 +655,7 @@ function reviewFilter(arr:ReviewOrder[]){
                 <button type="button" onClick={addComment} className="btn-submit-comment">Gửi bình luận</button>
             </form>
             <div className="product-comments">
-                <h3>Bình luận ({filterComment(product.id).length})</h3>
+                <h3>Bình luận ({filteredComments.length})</h3>
                 <div className="comment-filter-bar">
 
                     <div className="comment-filter-bar">
@@ -606,9 +668,10 @@ function reviewFilter(arr:ReviewOrder[]){
                         </div>
                     </div>
                 </div>
-                {filterComment(product.id).length == 0 ? <p className="comment-empty">Chưa có bình luận nào cho sản phẩm này.</p> : (
+                {filteredComments.length == 0 ? <p className="comment-empty">Chưa có bình luận nào cho sản phẩm này.</p> : (
+                    <>
                     <div className="comment-list">
-                        {filterComment(product.id).map((cmt) => (
+                        {visibleComments.map((cmt) => (
                             <div key={cmt.id} className="comment-item">
                                 <div className="comment-header">
                                     {cmt.isAnonymous == true ?
@@ -630,6 +693,31 @@ function reviewFilter(arr:ReviewOrder[]){
                             </div>
                         ))}
                     </div>
+                    {remainingComments > 0 && (
+                        <div className="detail-list-toggle">
+                            <button
+                                type="button"
+                                className="detail-toggle-btn"
+                                onClick={() => setVisibleCommentCount(visibleCommentCount + COMMENTS_STEP)}
+                            >
+                                <span>Xem thêm bình luận (còn {remainingComments})</span>
+                                <i className="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    )}
+                    {remainingComments === 0 && filteredComments.length > COMMENTS_STEP && (
+                        <div className="detail-list-toggle">
+                            <button
+                                type="button"
+                                className="detail-toggle-btn"
+                                onClick={() => setVisibleCommentCount(COMMENTS_STEP)}
+                            >
+                                <span>Thu gọn bình luận</span>
+                                <i className="fa-solid fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    )}
+                    </>
                 ) }
             </div>
 
