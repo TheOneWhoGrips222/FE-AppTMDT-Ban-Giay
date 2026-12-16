@@ -7,6 +7,7 @@ import useAPI from "../hook/useAPI";
 import { addToCart, getCurrentUserId } from "../store/slice/CartSlice";
 import { findProductById, syncCartItemWithProducts } from "../utils/cartHelper";
 import "../styles/Orders.css";
+import {ReviewOrder} from "../types/Review";
 
 type OrderItem = {
     productId: number;
@@ -273,6 +274,30 @@ export default function Orders({ embedded = false }: OrdersProps) {
             }
 
             localStorage.setItem(storageKey, JSON.stringify(updated));
+            const uid = JSON.parse(localStorage.getItem("id"));
+            const listReviews: ReviewOrder[] = JSON.parse(localStorage.getItem("reviews"));
+            const baseId = listReviews.length;
+
+            for (let i = 0; i < target.items.length; i++) {
+                const prod = target.items[i];
+                listReviews.push({
+                    id: baseId + i,
+                    user_id:uid,
+                    order_id: target.id,
+                    product_id: prod.productId,
+                    product_name: prod.name,
+                    size: prod.size,
+                    color: prod.color,
+                    image_url: prod.image,
+
+                    star:0,
+                    content:"",
+                    quanlity: prod.quantity,
+                    isReviewed: false
+                });
+            }
+
+            localStorage.setItem("reviews", JSON.stringify(listReviews));
 
             setOrders(current => {
                 const nextList: Order[] = [];
@@ -527,7 +552,7 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                             </button>
                                         )}
                                         {isDeliveredStatus(order.status) && reviewLink !== "" && (
-                                            <Link to={reviewLink} className="orders-review">
+                                            <Link to={"/review/" + order.id } className="orders-review">
                                                 Đánh giá
                                             </Link>
                                         )}

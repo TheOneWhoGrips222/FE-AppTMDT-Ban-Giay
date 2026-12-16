@@ -29,7 +29,7 @@ export default function FeaturedProducts() {
                 <h2 className="section-title">Sản Phẩm Mới</h2>
                 <div className="category-grid">
                     {newProduct().map((item, i) => (
-                    <div className="product-card">
+                    <div key={item.id} className="product-card">
                         <img src={item.images[0]} alt={item.name} />
                         <h3>{item.name}</h3>
                         <div className="price">{item.price.toLocaleString("vi-VN") + " đ"}</div>

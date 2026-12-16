@@ -139,6 +139,15 @@
     font-weight: 600;
     cursor: pointer;
 }
+.review-btn-submit-Reviewed {
+    padding: 10px 22px;
+    background: #2daf0d;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
 
 .review-btn-submit:hover {
     background: #374151;

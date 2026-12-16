@@ -1,10 +1,12 @@
-import { Link, useParams } from "react-router-dom";
+import {Link, useNavigate, useParams} from "react-router-dom";
 import "../styles/ReviewOrder.css";
 import useAPI from "../hook/useAPI";
-
+import {ReviewOrder} from "../types/Review";
 export default function ReviewOrder() {
+    const navigate = useNavigate();
     const { data, loading, error } = useAPI("/products.json");
     const { orderId } = useParams();
+    const uid = JSON.parse(localStorage.getItem("id"));
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -15,7 +17,7 @@ export default function ReviewOrder() {
         let re = [];
         const list : ReviewOrder[] = JSON.parse(localStorage.getItem("reviews"));
         for (let i = 0; i < list.length; i++) {
-            if(list[i].order_id == Number(orderId)){
+            if(list[i].order_id == orderId  ){
                 re.push(list[i]);
             }
         }
@@ -26,7 +28,7 @@ export default function ReviewOrder() {
         <section className="review-page">
             <div className="review-header">
                 <h1>Đánh giá đơn hàng #{orderId}</h1>
-                <Link to="/orders" className="review-back-link">
+                <Link to="/profile?tab=orders" className="review-back-link">
                     ← Quay lại đơn hàng
                 </Link>
             </div>
@@ -47,37 +49,24 @@ export default function ReviewOrder() {
                             </div>
                         </div>
 
-                        <div className="review-stars-row">
-                            <label
-                                htmlFor={`star-${item.product_id}`}
-                                className="review-stars-label"
-                            >
-                                Chất lượng sản phẩm:
-                            </label>
-                            <select
-                                id={`star-${item.product_id}`}
-                                className="review-select"
-                                defaultValue={5}
-                            >
-                                <option value={5}>5 ★</option>
-                                <option value={4}>4 ★</option>
-                                <option value={3}>3 ★</option>
-                                <option value={2}>2 ★</option>
-                                <option value={1}>1 ★</option>
-                            </select>
-                        </div>
-
-                        <textarea
-                            className="review-textarea"
-                            rows={3}
-                            placeholder={`Chia sẻ cảm nhận của bạn về ${item.product_name}...`}
-                        />
 
                         <div className="review-actions">
-                            <button type="button" className="review-btn-submit">
-                                Gửi đánh giá
+                            {item.isReviewed == true? (
+                                <>
+                                <button type="button"  className="review-btn-submit-Reviewed">
+                                    Đã đánh giá
+                                </button>
+
+                                </>
+                            ):(
+                            <button type="button" onClick={() => navigate(`/review-single/${orderId}/${item.product_id}`)} className="review-btn-submit">
+                                Đánh giá
                             </button>
+                                )};
                         </div>
+                        {item.isReviewed == true && (
+                            <span className="review-star-bottom-left">{item.star} ★</span>
+                        )}
                     </article>
                 ))}
             </div>
