@@ -2,7 +2,7 @@ import '../styles/product-detail.css';
 import '../styles/CartToast.css';
 import {Link, useNavigate, useParams} from "react-router-dom";
 import useAPI from "../hook/useAPI";
-import {useEffect, useState} from "react";
+import {useEffect, useState, type MouseEvent} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import { checkLogin, getUserId, isExistWishListId, isProductInWishList, loadWishList, } from "./ListProduct";
 import {wishList} from "../types/wish-list";
@@ -19,6 +19,8 @@ const COMMENTS_STEP = 3;
 export default function DetailProduct(){
 
     const[activeImage, setActiveImage]=useState(0);
+    const [zoomLevel, setZoomLevel] = useState(1);
+    const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
     const {id} = useParams();
     const[Colors , setColor] = useState([]);
     const[Sizes, setSize]=useState([]);
@@ -52,6 +54,11 @@ export default function DetailProduct(){
         }
 
     }
+
+    useEffect(() => {
+        setZoomLevel(1);
+        setZoomOrigin({ x: 50, y: 50 });
+    }, [id, activeImage]);
 
     useEffect(() => {
         setVisibleReviewCount(REVIEWS_STEP);
@@ -105,6 +112,7 @@ export default function DetailProduct(){
             setSelectedSize("");
             setSelectedColor("");
         }
+        setActiveImage(0);
         setCartMessage("");
         setCartError("");
     }, [id,data]);
@@ -132,10 +140,11 @@ export default function DetailProduct(){
     }
     let mainImage = "";
     if (product.images.length > 0) {
-        mainImage = product.images[activeImage];
-    }
-    else {
-        mainImage = product.images[0];
+        if (activeImage < product.images.length) {
+            mainImage = product.images[activeImage];
+        } else {
+            mainImage = product.images[0];
+        }
     }
 
 
@@ -224,6 +233,24 @@ export default function DetailProduct(){
         setSelectedColor(colorItem);
         setCartMessage("");
         setCartError("");
+
+        if (product !== null && Array.isArray(product.variants) && Array.isArray(product.images)) {
+            let colorImage = "";
+            for (let i = 0; i < product.variants.length; i++) {
+                if (product.variants[i].color === colorItem && product.variants[i].image) {
+                    colorImage = product.variants[i].image;
+                    break;
+                }
+            }
+            if (colorImage !== "") {
+                for (let j = 0; j < product.images.length; j++) {
+                    if (product.images[j] === colorImage) {
+                        setActiveImage(j);
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     const currentVariant = findMatchingVariant(product.variants, selectedSize, selectedColor);
@@ -393,16 +420,115 @@ function reviewFilter(arr:ReviewOrder[]){
         remainingComments = 0;
     }
 
+    function handleZoomIn() {
+        let nextZoom = zoomLevel + 0.5;
+        if (nextZoom > 2.5) {
+            nextZoom = 2.5;
+        }
+        setZoomLevel(nextZoom);
+    }
+
+    function handleZoomOut() {
+        let nextZoom = zoomLevel - 0.5;
+        if (nextZoom < 1) {
+            nextZoom = 1;
+        }
+        setZoomLevel(nextZoom);
+        if (nextZoom === 1) {
+            setZoomOrigin({ x: 50, y: 50 });
+        }
+    }
+
+    function handleResetZoom() {
+        setZoomLevel(1);
+        setZoomOrigin({ x: 50, y: 50 });
+    }
+
+    function handleToggleImageZoom(event: MouseEvent<HTMLImageElement>) {
+        if (zoomLevel > 1) {
+            handleResetZoom();
+            return;
+        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        const xPercent = ((event.clientX - rect.left) / rect.width) * 100;
+        const yPercent = ((event.clientY - rect.top) / rect.height) * 100;
+        setZoomOrigin({ x: xPercent, y: yPercent });
+        setZoomLevel(2);
+    }
+
+    function handleImageMouseMove(event: MouseEvent<HTMLDivElement>) {
+        if (zoomLevel <= 1) {
+            return;
+        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        let xPercent = ((event.clientX - rect.left) / rect.width) * 100;
+        let yPercent = ((event.clientY - rect.top) / rect.height) * 100;
+        if (xPercent < 0) {
+            xPercent = 0;
+        } else if (xPercent > 100) {
+            xPercent = 100;
+        }
+        if (yPercent < 0) {
+            yPercent = 0;
+        } else if (yPercent > 100) {
+            yPercent = 100;
+        }
+        setZoomOrigin({ x: xPercent, y: yPercent });
+    }
+
+    let mainImgClass = "main-img";
+    if (zoomLevel > 1) {
+        mainImgClass = "main-img is-zoomed";
+    }
+    const zoomPercentText = String(Math.round(zoomLevel * 100)) + "%";
+
     return (<>
         <main>
             <section className="product-info">
                 <div className="product-detail">
                     <div className="image">
-                        <img
-                            className="main-img"
-                            src={mainImage}
-                            alt={product.name}
-                        />
+                        <div className="main-img-box" onMouseMove={handleImageMouseMove}>
+                            <img
+                                className={mainImgClass}
+                                src={mainImage}
+                                alt={product.name}
+                                style={{
+                                    transform: `scale(${zoomLevel})`,
+                                    transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`
+                                }}
+                                onClick={handleToggleImageZoom}
+                            />
+                            <div className="zoom-controls" aria-label="Điều khiển phóng to thu nhỏ ảnh">
+                                <button
+                                    type="button"
+                                    className="zoom-btn"
+                                    disabled={zoomLevel <= 1}
+                                    onClick={handleZoomOut}
+                                    aria-label="Thu nhỏ ảnh"
+                                    title="Thu nhỏ"
+                                >
+                                    <i className="fa-solid fa-magnifying-glass-minus"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    className="zoom-level-btn"
+                                    onClick={handleResetZoom}
+                                    title="Đặt lại kích thước gốc"
+                                >
+                                    {zoomPercentText}
+                                </button>
+                                <button
+                                    type="button"
+                                    className="zoom-btn"
+                                    disabled={zoomLevel >= 2.5}
+                                    onClick={handleZoomIn}
+                                    aria-label="Phóng to ảnh"
+                                    title="Phóng to"
+                                >
+                                    <i className="fa-solid fa-magnifying-glass-plus"></i>
+                                </button>
+                            </div>
+                        </div>
 
                         <div className="sub-images">
                             {product.images.map((imgUrl, index) => {

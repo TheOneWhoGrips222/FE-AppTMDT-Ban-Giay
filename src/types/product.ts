@@ -4,6 +4,7 @@ export type productVariant = {
     color: string;
     colorcode: string;
     stock: number;
+    image?: string;
 };
 
 export type Product = {
