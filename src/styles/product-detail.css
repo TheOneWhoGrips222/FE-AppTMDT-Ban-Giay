@@ -125,23 +125,96 @@ main .content {
     width: 100%;
     height: 180px;
     border-radius: 10px;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f8f9fa;
+    padding: 8px;
 }
 .old-price {
     text-decoration: line-through;
     color: #888888;
 }
 .product-detail .image {
-    width: 700px;
+    width: 600px;
+    max-width: 100%;
     flex-shrink: 0;
+}
+
+.product-detail .image .main-img-box {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8f9fa;
 }
 
 .product-detail .image .main-img {
     width: 100%;
-    height: 380px;
+    height: 100%;
     border-radius: 10px;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f8f9fa;
+    padding: 12px;
     display: block;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.product-detail .image .main-img.is-zoomed {
+    cursor: zoom-out;
+}
+
+.zoom-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 2;
+}
+
+.zoom-btn,
+.zoom-level-btn {
+    border: none;
+    background: transparent;
+    color: #374151;
+    cursor: pointer;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.zoom-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+}
+
+.zoom-level-btn {
+    min-width: 46px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.zoom-btn:hover:not(:disabled),
+.zoom-level-btn:hover {
+    background: #eff6ff;
+    color: #1976d2;
+}
+
+.zoom-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .product-detail .image .sub-images {
@@ -155,9 +228,11 @@ main .content {
     width: 80px;
     height: 80px;
     border-radius: 8px;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f8f9fa;
+    padding: 4px;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: 2px solid #eee;
 }
 
 .product-detail .image .sub-img.active {
