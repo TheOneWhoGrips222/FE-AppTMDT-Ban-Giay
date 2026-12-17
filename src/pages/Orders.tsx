@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 import ActionModal from "../compoments/ActionModal";
 import useAPI from "../hook/useAPI";
 import { addToCart, getCurrentUserId } from "../store/slice/CartSlice";
-import { findProductById, syncCartItemWithProducts } from "../utils/cartHelper";
+import { findProductById, findVariantById, syncCartItemWithProducts } from "../utils/cartHelper";
 import "../styles/Orders.css";
 import {ReviewOrder} from "../types/Review";
 
@@ -631,6 +631,10 @@ export default function Orders({ embedded = false }: OrdersProps) {
                                         displayName = matchedProduct.name;
                                         if (Array.isArray(matchedProduct.images) && matchedProduct.images.length > 0) {
                                             displayImage = matchedProduct.images[0];
+                                        }
+                                        const matchedVariant = findVariantById(matchedProduct.variants, item.variantId);
+                                        if (matchedVariant !== null && matchedVariant.image) {
+                                            displayImage = matchedVariant.image;
                                         }
                                     }
 

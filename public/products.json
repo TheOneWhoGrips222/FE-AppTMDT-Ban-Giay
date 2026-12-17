@@ -7,21 +7,22 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900",
       "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHCFH001-2000_8280b1e4-5024-41e5-8d7d-97c29679225e.jpg?v=1700078641&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSRH001-2000_56b0b651-2bf5-4be3-93fd-220ca9d36d7a.jpg?v=1700078641&width=900"
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHSLH000-2000.jpg?v=1791914730&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHCFH001-2000.jpg?v=1791914730&width=900"
     ],
     "category_id": 1,
     "brand_id": 1,
     "variants": [
-      { "id": 101, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
-      { "id": 102, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 103, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15 },
-      { "id": 104, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 105, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 106, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 107, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 108, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 109, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 11 },
-      { "id": 110, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+      { "id": 101, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900" },
+      { "id": 102, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900" },
+      { "id": 103, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900" },
+      { "id": 104, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900" },
+      { "id": 105, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/DD8959-100-PHSLH000-2000_f9cf8537-9577-4df4-b022-e861465101b0.jpg?v=1671738270&width=900" },
+      { "id": 106, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHSLH000-2000.jpg?v=1791914730&width=900" },
+      { "id": 107, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHSLH000-2000.jpg?v=1791914730&width=900" },
+      { "id": 108, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHSLH000-2000.jpg?v=1791914730&width=900" },
+      { "id": 109, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHSLH000-2000.jpg?v=1791914730&width=900" },
+      { "id": 110, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ1207-010_PHSLH000-2000.jpg?v=1791914730&width=900" }
     ],
     "description": "Thiết kế biểu tượng từ năm 1982 với thân giày da tổng hợp cao cấp, lỗ thoáng khí ở mũi giày và đệm Nike Air êm ái suốt cả ngày.",
     "isFeatured": true
@@ -40,16 +41,11 @@
     "category_id": 2,
     "brand_id": 1,
     "variants": [
-      { "id": 201, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 202, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 14 },
-      { "id": 203, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 11 },
-      { "id": 204, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 205, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 206, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
-      { "id": 207, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 8 },
-      { "id": 208, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 10 },
-      { "id": 209, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 4 },
-      { "id": 210, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 6 }
+      { "id": 201, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-1.jpg?v=1788515789&width=900" },
+      { "id": 202, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-1.jpg?v=1788515789&width=900" },
+      { "id": 203, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-1.jpg?v=1788515789&width=900" },
+      { "id": 204, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-1.jpg?v=1788515789&width=900" },
+      { "id": 205, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IB1873-007-1.jpg?v=1788515789&width=900" }
     ],
     "description": "Giày chạy bộ đa năng với thân lưới kỹ thuật thoáng khí kết hợp đệm Air Zoom phản hồi nhanh, hỗ trợ bước chạy ổn định và nhẹ nhàng.",
     "isFeatured": true
@@ -62,22 +58,22 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-2.jpg?v=1774255914&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-3.jpg?v=1774255914&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-4.jpg?v=1774255914&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-1.jpg?v=1779349425&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-2.jpg?v=1779349425&width=900"
     ],
     "category_id": 3,
     "brand_id": 1,
     "variants": [
-      { "id": 301, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 302, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 303, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 12 },
-      { "id": 304, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 305, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 306, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
-      { "id": 307, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
-      { "id": 308, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 7 },
-      { "id": 309, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4 },
-      { "id": 310, "size": 44, "color": "Xám", "colorcode": "#6B7280", "stock": 3 }
+      { "id": 301, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900" },
+      { "id": 302, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900" },
+      { "id": 303, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900" },
+      { "id": 304, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900" },
+      { "id": 305, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-003-1.jpg?v=1774255914&width=900" },
+      { "id": 306, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-1.jpg?v=1779349425&width=900" },
+      { "id": 307, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-1.jpg?v=1779349425&width=900" },
+      { "id": 308, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-1.jpg?v=1779349425&width=900" },
+      { "id": 309, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-1.jpg?v=1779349425&width=900" },
+      { "id": 310, "size": 44, "color": "Xám", "colorcode": "#6B7280", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ8035-005-1.jpg?v=1779349425&width=900" }
     ],
     "description": "Giày bóng rổ phiên bản đế EP bền bỉ cho sân ngoài trời, trang bị bộ đệm giảm chấn mạnh mẽ và khung ôm cổ chân chắc chắn khi bật nhảy.",
     "isFeatured": false
@@ -90,24 +86,24 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900",
       "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-6.jpg?v=1764814345&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-3.jpg?v=1764814345&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-5.jpg?v=1764814345&width=900"
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-5.jpg?v=1791318195&width=900"
     ],
     "category_id": 4,
     "brand_id": 2,
     "variants": [
-      { "id": 401, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 402, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 11 },
-      { "id": 403, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 14 },
-      { "id": 404, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 405, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 406, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 407, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 408, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 409, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
-      { "id": 410, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 411, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 412, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 4 }
+      { "id": 401, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900" },
+      { "id": 402, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900" },
+      { "id": 403, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900" },
+      { "id": 404, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900" },
+      { "id": 405, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900" },
+      { "id": 406, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WSambaOGBlck-IG9031-WB-1.jpg?v=1764814345&width=900" },
+      { "id": 407, "size": 37, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900" },
+      { "id": 408, "size": 38, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900" },
+      { "id": 409, "size": 39, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900" },
+      { "id": 410, "size": 40, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900" },
+      { "id": 411, "size": 41, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900" },
+      { "id": 412, "size": 42, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Adidas-WmnsSambaChalkBlue-KJ7448-WB-1.jpg?v=1791318195&width=900" }
     ],
     "description": "Biểu tượng thời trang đường phố với thân da mịn kết hợp mũi da lộn chữ T kinh điển, đế cao su gum bám đường và phom dáng thanh lịch.",
     "isFeatured": true
@@ -126,16 +122,11 @@
     "category_id": 2,
     "brand_id": 2,
     "variants": [
-      { "id": 501, "size": 38, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 6 },
-      { "id": 502, "size": 39, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 9 },
-      { "id": 503, "size": 40, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 12 },
-      { "id": 504, "size": 41, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 8 },
-      { "id": 505, "size": 42, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 5 },
-      { "id": 506, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 507, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 508, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 509, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 510, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+      { "id": 501, "size": 38, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-1.jpg?v=1751528401&width=900" },
+      { "id": 502, "size": 39, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-1.jpg?v=1751528401&width=900" },
+      { "id": 503, "size": 40, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-1.jpg?v=1751528401&width=900" },
+      { "id": 504, "size": 41, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-1.jpg?v=1751528401&width=900" },
+      { "id": 505, "size": 42, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JQ2911-1.jpg?v=1751528401&width=900" }
     ],
     "description": "Công nghệ đệm Light BOOST thế hệ mới siêu nhẹ hoàn trả năng lượng tối đa, thân vải Primeknit co giãn ôm chân và đế ngoài Continental bám chắc.",
     "isFeatured": true
@@ -148,22 +139,27 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-2.jpg?v=1791254354&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-3.jpg?v=1791254354&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-4.jpg?v=1791254354&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KJ3021-1.jpg?v=1791452568&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8545-1.jpg?v=1792665316&width=900"
     ],
     "category_id": 3,
     "brand_id": 2,
     "variants": [
-      { "id": 601, "size": 40, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 5 },
-      { "id": 602, "size": 41, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 8 },
-      { "id": 603, "size": 42, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 10 },
-      { "id": 604, "size": 43, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 7 },
-      { "id": 605, "size": 44, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 4 },
-      { "id": 606, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6 },
-      { "id": 607, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9 },
-      { "id": 608, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8 },
-      { "id": 609, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5 },
-      { "id": 610, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 3 }
+      { "id": 601, "size": 40, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900" },
+      { "id": 602, "size": 41, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900" },
+      { "id": 603, "size": 42, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900" },
+      { "id": 604, "size": 43, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900" },
+      { "id": 605, "size": 44, "color": "Xanh Dương", "colorcode": "#1D4ED8", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8537-1.jpg?v=1791254353&width=900" },
+      { "id": 606, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KJ3021-1.jpg?v=1791452568&width=900" },
+      { "id": 607, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KJ3021-1.jpg?v=1791452568&width=900" },
+      { "id": 608, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KJ3021-1.jpg?v=1791452568&width=900" },
+      { "id": 609, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KJ3021-1.jpg?v=1791452568&width=900" },
+      { "id": 610, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KJ3021-1.jpg?v=1791452568&width=900" },
+      { "id": 611, "size": 40, "color": "Hồng", "colorcode": "#EC4899", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8545-1.jpg?v=1792665316&width=900" },
+      { "id": 612, "size": 41, "color": "Hồng", "colorcode": "#EC4899", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8545-1.jpg?v=1792665316&width=900" },
+      { "id": 613, "size": 42, "color": "Hồng", "colorcode": "#EC4899", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8545-1.jpg?v=1792665316&width=900" },
+      { "id": 614, "size": 43, "color": "Hồng", "colorcode": "#EC4899", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8545-1.jpg?v=1792665316&width=900" },
+      { "id": 615, "size": 44, "color": "Hồng", "colorcode": "#EC4899", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/KH8545-1.jpg?v=1792665316&width=900" }
     ],
     "description": "Dòng giày bóng rổ thửa riêng của Anthony Edwards với khung TPU hỗ trợ chuyển hướng gắt, đế xương cá bám sân và đệm êm giúp bứt tốc vượt trội.",
     "isFeatured": false
@@ -182,16 +178,11 @@
     "category_id": 3,
     "brand_id": 3,
     "variants": [
-      { "id": 701, "size": 40, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 4 },
-      { "id": 702, "size": 41, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 6 },
-      { "id": 703, "size": 42, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 8 },
-      { "id": 704, "size": 43, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 5 },
-      { "id": 705, "size": 44, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 3 },
-      { "id": 706, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 707, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 708, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 709, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 4 },
-      { "id": 710, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 2 }
+      { "id": 701, "size": 40, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_663a3945-b501-43d0-9f15-76cdf4e5f95f.jpg?v=1794907714&width=900" },
+      { "id": 702, "size": 41, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_663a3945-b501-43d0-9f15-76cdf4e5f95f.jpg?v=1794907714&width=900" },
+      { "id": 703, "size": 42, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_663a3945-b501-43d0-9f15-76cdf4e5f95f.jpg?v=1794907714&width=900" },
+      { "id": 704, "size": 43, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_663a3945-b501-43d0-9f15-76cdf4e5f95f.jpg?v=1794907714&width=900" },
+      { "id": 705, "size": 44, "color": "Vàng Kim", "colorcode": "#D4AF37", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_663a3945-b501-43d0-9f15-76cdf4e5f95f.jpg?v=1794907714&width=900" }
     ],
     "description": "Mẫu giày bóng rổ flagship dòng Way of Wade trang bị đệm BOOM toàn phần kết hợp tấm carbon tăng độ nảy và khả năng chống xoắn đỉnh cao.",
     "isFeatured": true
@@ -210,44 +201,39 @@
     "category_id": 2,
     "brand_id": 3,
     "variants": [
-      { "id": 801, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 802, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11 },
-      { "id": 803, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 804, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
-      { "id": 805, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 },
-      { "id": 806, "size": 39, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 6 },
-      { "id": 807, "size": 40, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 8 },
-      { "id": 808, "size": 41, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 7 },
-      { "id": 809, "size": 42, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 5 },
-      { "id": 810, "size": 43, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 4 }
+      { "id": 801, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://bizweb.dktcdn.net/100/340/361/products/dsc290064abe03679d943668280141.jpg?v=1792056094437" },
+      { "id": 802, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11, "image": "https://bizweb.dktcdn.net/100/340/361/products/dsc290064abe03679d943668280141.jpg?v=1792056094437" },
+      { "id": 803, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://bizweb.dktcdn.net/100/340/361/products/dsc290064abe03679d943668280141.jpg?v=1792056094437" },
+      { "id": 804, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7, "image": "https://bizweb.dktcdn.net/100/340/361/products/dsc290064abe03679d943668280141.jpg?v=1792056094437" },
+      { "id": 805, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://bizweb.dktcdn.net/100/340/361/products/dsc290064abe03679d943668280141.jpg?v=1792056094437" }
     ],
     "description": "Giày chạy bộ hiệu suất cao với công nghệ đệm đàn hồi đặc trưng của Li-Ning, bề mặt lưới siêu thoáng và gót giày cố định giảm chấn thương.",
     "isFeatured": false
   },
   {
     "id": 9,
-    "name": "Li-Ning Wade County White Hot",
+    "name": "Li-Ning Wade County",
     "price": 2390000,
     "oldPrice": 2690000,
     "images": [
       "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900",
       "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/2_eefd9a32-3452-4189-8360-173bdf3dd73b.jpg?v=1796718494&width=900",
-      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/3_3c25d383-5b01-4b69-bbc0-69effe17c3f2.jpg?v=1796718494&width=900",
-      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/4_7a2e4f9f-30fb-4c5c-84a9-9591771d4f19.jpg?v=1796718494&width=900"
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2ab556ae-7b14-41b2-a540-49859186f775.jpg?v=1789539051&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/2_4987e621-3564-40ca-9f7a-a15e274b8641.jpg?v=1789539051&width=900"
     ],
     "category_id": 1,
     "brand_id": 3,
     "variants": [
-      { "id": 901, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 902, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
-      { "id": 903, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 904, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 905, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 906, "size": 38, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 7 },
-      { "id": 907, "size": 39, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 9 },
-      { "id": 908, "size": 40, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 8 },
-      { "id": 909, "size": 41, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 5 },
-      { "id": 910, "size": 42, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 4 }
+      { "id": 901, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900" },
+      { "id": 902, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900" },
+      { "id": 903, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900" },
+      { "id": 904, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900" },
+      { "id": 905, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2444df2d-bf7f-4606-9708-5ae1e396cc3d.jpg?v=1796718494&width=900" },
+      { "id": 906, "size": 38, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2ab556ae-7b14-41b2-a540-49859186f775.jpg?v=1789539051&width=900" },
+      { "id": 907, "size": 39, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2ab556ae-7b14-41b2-a540-49859186f775.jpg?v=1789539051&width=900" },
+      { "id": 908, "size": 40, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2ab556ae-7b14-41b2-a540-49859186f775.jpg?v=1789539051&width=900" },
+      { "id": 909, "size": 41, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2ab556ae-7b14-41b2-a540-49859186f775.jpg?v=1789539051&width=900" },
+      { "id": 910, "size": 42, "color": "Xanh Nhạt", "colorcode": "#93C5FD", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_2ab556ae-7b14-41b2-a540-49859186f775.jpg?v=1789539051&width=900" }
     ],
     "description": "Sneaker lifestyle lấy cảm hứng từ văn hóa bóng rổ đường phố dòng Wade, thiết kế khỏe khoắn, đệm đế dày êm ái cho việc di chuyển cả ngày.",
     "isFeatured": false
@@ -260,26 +246,26 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-2_58f92e59-1e2e-46c9-988e-c42792ac25d6.jpg?v=1772779826&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-3.jpg?v=1772779825&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-4.jpg?v=1772779825&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-2.jpg?v=1769152153&width=900"
     ],
     "category_id": 4,
     "brand_id": 4,
     "variants": [
-      { "id": 1001, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 1002, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14 },
-      { "id": 1003, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
-      { "id": 1004, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 1005, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
-      { "id": 1006, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 },
-      { "id": 1007, "size": 37, "color": "Nâu", "colorcode": "#7C2D12", "stock": 8 },
-      { "id": 1008, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11 },
-      { "id": 1009, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 10 },
-      { "id": 1010, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 7 },
-      { "id": 1011, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 6 },
-      { "id": 1012, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 4 }
+      { "id": 1001, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900" },
+      { "id": 1002, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900" },
+      { "id": 1003, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900" },
+      { "id": 1004, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900" },
+      { "id": 1005, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900" },
+      { "id": 1006, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646401-1.jpg?v=1739270496&width=900" },
+      { "id": 1007, "size": 37, "color": "Nâu", "colorcode": "#7C2D12", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900" },
+      { "id": 1008, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900" },
+      { "id": 1009, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900" },
+      { "id": 1010, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900" },
+      { "id": 1011, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900" },
+      { "id": 1012, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39646428-1.jpg?v=1769152153&width=900" }
     ],
-    "description": "Mẫu giày terrace retro huyền thoại của Puma với thân da trắng phối mũi chữ T và đế cao su nâu cổ điển, nhẹ chân và cực kỳ dễ phối đồ.",
+    "description": "Mẫu giày terrace retro huyền thoại của Puma với thân da cao cấp phối mũi chữ T và đế cao su nâu cổ điển, nhẹ chân và cực kỳ dễ phối đồ.",
     "isFeatured": true
   },
   {
@@ -290,24 +276,30 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-2.jpg?v=1748400818&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-3.jpg?v=1748400818&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-4.jpg?v=1748400818&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900"
     ],
     "category_id": 1,
     "brand_id": 4,
     "variants": [
-      { "id": 1101, "size": 37, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8 },
-      { "id": 1102, "size": 38, "color": "Đỏ", "colorcode": "#DC2626", "stock": 12 },
-      { "id": 1103, "size": 39, "color": "Đỏ", "colorcode": "#DC2626", "stock": 11 },
-      { "id": 1104, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9 },
-      { "id": 1105, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6 },
-      { "id": 1106, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 4 },
-      { "id": 1107, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 1108, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 1109, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 1110, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 1111, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 1112, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+      { "id": 1101, "size": 37, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900" },
+      { "id": 1102, "size": 38, "color": "Đỏ", "colorcode": "#DC2626", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900" },
+      { "id": 1103, "size": 39, "color": "Đỏ", "colorcode": "#DC2626", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900" },
+      { "id": 1104, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900" },
+      { "id": 1105, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900" },
+      { "id": 1106, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884602-1.jpg?v=1748400818&width=900" },
+      { "id": 1107, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900" },
+      { "id": 1108, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900" },
+      { "id": 1109, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900" },
+      { "id": 1110, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900" },
+      { "id": 1111, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900" },
+      { "id": 1112, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884601-1.jpg?v=1748400796&width=900" },
+      { "id": 1113, "size": 37, "color": "Nâu", "colorcode": "#7C2D12", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900" },
+      { "id": 1114, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900" },
+      { "id": 1115, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900" },
+      { "id": 1116, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900" },
+      { "id": 1117, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900" },
+      { "id": 1118, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/39884631-1.jpg?v=1775470151&width=900" }
     ],
     "description": "Thiết kế lấy cảm hứng từ giày đua xe F1 với chất liệu da lộn cao cấp, form thuôn gọn ôm chân và đế thấp mang đậm phong cách thời trang hiện đại.",
     "isFeatured": true
@@ -320,112 +312,112 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-2_fdbcaa7a-c09f-4bda-afc6-54cf80cbc570.jpg?v=1775015131&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-3.jpg?v=1775015131&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-4.jpg?v=1775015131&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-1.jpg?v=1770694162&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-2.jpg?v=1770694162&width=900"
     ],
     "category_id": 2,
     "brand_id": 4,
     "variants": [
-      { "id": 1201, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 14 },
-      { "id": 1202, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 16 },
-      { "id": 1203, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 12 },
-      { "id": 1204, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 1205, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 1206, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 1207, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12 },
-      { "id": 1208, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 1209, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
-      { "id": 1210, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 }
+      { "id": 1201, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900" },
+      { "id": 1202, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 16, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900" },
+      { "id": 1203, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900" },
+      { "id": 1204, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900" },
+      { "id": 1205, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258706-1.jpg?v=1764129805&width=900" },
+      { "id": 1206, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-1.jpg?v=1770694162&width=900" },
+      { "id": 1207, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-1.jpg?v=1770694162&width=900" },
+      { "id": 1208, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-1.jpg?v=1770694162&width=900" },
+      { "id": 1209, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-1.jpg?v=1770694162&width=900" },
+      { "id": 1210, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31258709-1.jpg?v=1770694162&width=900" }
     ],
     "description": "Giày chạy bộ phổ thông trọng lượng nhẹ với đế giữa PROFOAM hấp thụ lực êm ái và mặt lưới thoáng khí, phù hợp tập luyện hằng ngày.",
     "isFeatured": false
   },
   {
     "id": 13,
-    "name": "Converse Chuck 70 High Black",
+    "name": "Converse Chuck 70 High",
     "price": 2290000,
     "oldPrice": 2550000,
     "images": [
       "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900",
       "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-6.jpg?v=1793735636&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-2.jpg?v=1793735636&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-5.jpg?v=1793735636&width=900"
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-5.jpg?v=1752602285&width=900"
     ],
     "category_id": 1,
     "brand_id": 5,
     "variants": [
-      { "id": 1301, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 1302, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 13 },
-      { "id": 1303, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 15 },
-      { "id": 1304, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 11 },
-      { "id": 1305, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 1306, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 1307, "size": 37, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 7 },
-      { "id": 1308, "size": 38, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 10 },
-      { "id": 1309, "size": 39, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 12 },
-      { "id": 1310, "size": 40, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 9 },
-      { "id": 1311, "size": 41, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 6 },
-      { "id": 1312, "size": 42, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 4 }
+      { "id": 1301, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900" },
+      { "id": 1302, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 13, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900" },
+      { "id": 1303, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 15, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900" },
+      { "id": 1304, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900" },
+      { "id": 1305, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900" },
+      { "id": 1306, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-CHUCK70-A20047C-WB-1.jpg?v=1793735636&width=900" },
+      { "id": 1307, "size": 37, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900" },
+      { "id": 1308, "size": 38, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900" },
+      { "id": 1309, "size": 39, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900" },
+      { "id": 1310, "size": 40, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900" },
+      { "id": 1311, "size": 41, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900" },
+      { "id": 1312, "size": 42, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-Chuck70Hi-White-Garnet-162056C-WB-1.jpg?v=1752602285&width=900" }
     ],
     "description": "Phiên bản cao cấp của dòng Chuck Taylor cổ cao với vải canvas dày dặn giữ form tốt, viền đế ngà phủ bóng sang trọng và lót đệm OrthoLite êm ái.",
     "isFeatured": true
   },
   {
     "id": 14,
-    "name": "Converse Chuck 70 Low Canvas White",
+    "name": "Converse Chuck 70 Low Canvas",
     "price": 1990000,
     "oldPrice": 2250000,
     "images": [
       "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900",
       "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-6.jpg?v=1783371971&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-2.jpg?v=1783371971&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-5.jpg?v=1783371970&width=900"
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-6.jpg?v=1703710503&width=900"
     ],
     "category_id": 4,
     "brand_id": 5,
     "variants": [
-      { "id": 1401, "size": 37, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 11 },
-      { "id": 1402, "size": 38, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 14 },
-      { "id": 1403, "size": 39, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 12 },
-      { "id": 1404, "size": 40, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 9 },
-      { "id": 1405, "size": 41, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 7 },
-      { "id": 1406, "size": 42, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 5 },
-      { "id": 1407, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 1408, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 1409, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 11 },
-      { "id": 1410, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 1411, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 1412, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+      { "id": 1401, "size": 37, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900" },
+      { "id": 1402, "size": 38, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900" },
+      { "id": 1403, "size": 39, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900" },
+      { "id": 1404, "size": 40, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900" },
+      { "id": 1405, "size": 41, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900" },
+      { "id": 1406, "size": 42, "color": "Trắng Ngà", "colorcode": "#F5F0E6", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-70-162065C-WB-1.jpg?v=1783371971&width=900" },
+      { "id": 1407, "size": 37, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900" },
+      { "id": 1408, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900" },
+      { "id": 1409, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900" },
+      { "id": 1410, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900" },
+      { "id": 1411, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900" },
+      { "id": 1412, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-Converse-CanvasBlckLow-131-114713-WB-1.jpg?v=1703710498&width=900" }
     ],
     "description": "Thiết kế cổ thấp tối giản chuẩn vintage thập niên 70, dễ xỏ và cực kỳ linh hoạt cho mọi phong cách từ năng động đến thanh lịch.",
     "isFeatured": false
   },
   {
     "id": 15,
-    "name": "New Balance 530 White",
+    "name": "New Balance 530",
     "price": 2859000,
     "oldPrice": 3190000,
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-2.jpg?v=1791274580&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-3.jpg?v=1791274580&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-4.jpg?v=1791274580&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-2.jpg?v=1791274492&width=900"
     ],
     "category_id": 1,
     "brand_id": 7,
     "variants": [
-      { "id": 1501, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 1502, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15 },
-      { "id": 1503, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14 },
-      { "id": 1504, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11 },
-      { "id": 1505, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 1506, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 1507, "size": 37, "color": "Be", "colorcode": "#D6C7B2", "stock": 8 },
-      { "id": 1508, "size": 38, "color": "Be", "colorcode": "#D6C7B2", "stock": 11 },
-      { "id": 1509, "size": 39, "color": "Be", "colorcode": "#D6C7B2", "stock": 10 },
-      { "id": 1510, "size": 40, "color": "Be", "colorcode": "#D6C7B2", "stock": 9 },
-      { "id": 1511, "size": 41, "color": "Be", "colorcode": "#D6C7B2", "stock": 6 },
-      { "id": 1512, "size": 42, "color": "Be", "colorcode": "#D6C7B2", "stock": 5 }
+      { "id": 1501, "size": 37, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900" },
+      { "id": 1502, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900" },
+      { "id": 1503, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900" },
+      { "id": 1504, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900" },
+      { "id": 1505, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900" },
+      { "id": 1506, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530TA-1.jpg?v=1791274580&width=900" },
+      { "id": 1507, "size": 37, "color": "Be", "colorcode": "#D6C7B2", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900" },
+      { "id": 1508, "size": 38, "color": "Be", "colorcode": "#D6C7B2", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900" },
+      { "id": 1509, "size": 39, "color": "Be", "colorcode": "#D6C7B2", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900" },
+      { "id": 1510, "size": 40, "color": "Be", "colorcode": "#D6C7B2", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900" },
+      { "id": 1511, "size": 41, "color": "Be", "colorcode": "#D6C7B2", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900" },
+      { "id": 1512, "size": 42, "color": "Be", "colorcode": "#D6C7B2", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/MR530GMT-1.jpg?v=1791274492&width=900" }
     ],
     "description": "Mẫu sneaker phong cách Y2K được yêu thích nhất của New Balance với thân lưới siêu thoáng, chi tiết ánh bạc nổi bật và đế giữa ABZORB êm ái.",
     "isFeatured": true
@@ -444,16 +436,11 @@
     "category_id": 4,
     "brand_id": 7,
     "variants": [
-      { "id": 1601, "size": 38, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
-      { "id": 1602, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 12 },
-      { "id": 1603, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 14 },
-      { "id": 1604, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 10 },
-      { "id": 1605, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 7 },
-      { "id": 1606, "size": 38, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 8 },
-      { "id": 1607, "size": 39, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 10 },
-      { "id": 1608, "size": 40, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 11 },
-      { "id": 1609, "size": 41, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 7 },
-      { "id": 1610, "size": 42, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 5 }
+      { "id": 1601, "size": 38, "color": "Xám", "colorcode": "#6B7280", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-1.jpg?v=1673511691&width=900" },
+      { "id": 1602, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-1.jpg?v=1673511691&width=900" },
+      { "id": 1603, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-1.jpg?v=1673511691&width=900" },
+      { "id": 1604, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-1.jpg?v=1673511691&width=900" },
+      { "id": 1605, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/products/ML574EVG-1.jpg?v=1673511691&width=900" }
     ],
     "description": "Biểu tượng cổ điển phối màu xám trứ danh từ chất liệu da lộn kết hợp lưới thoáng, trang bị đế ENCAP bền bỉ hỗ trợ nâng đỡ bàn chân suốt ngày dài.",
     "isFeatured": false
@@ -466,22 +453,22 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900",
       "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-6.jpg?v=1700076682&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-3.jpg?v=1700076682&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-5.jpg?v=1681853814&width=900"
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--1.jpg?v=1691421766&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--6.jpg?v=1700077482&width=900"
     ],
     "category_id": 2,
     "brand_id": 7,
     "variants": [
-      { "id": 1701, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 5 },
-      { "id": 1702, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 7 },
-      { "id": 1703, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
-      { "id": 1704, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
-      { "id": 1705, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4 },
-      { "id": 1706, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 4 },
-      { "id": 1707, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 1708, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 1709, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 1710, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 3 }
+      { "id": 1701, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900" },
+      { "id": 1702, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900" },
+      { "id": 1703, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900" },
+      { "id": 1704, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900" },
+      { "id": 1705, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/products/Sneaker-Politics-NB-990V6Grey-131-111152WB-1.jpg?v=1681853810&width=900" },
+      { "id": 1706, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--1.jpg?v=1691421766&width=900" },
+      { "id": 1707, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--1.jpg?v=1691421766&width=900" },
+      { "id": 1708, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--1.jpg?v=1691421766&width=900" },
+      { "id": 1709, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--1.jpg?v=1691421766&width=900" },
+      { "id": 1710, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-AUGUST23-131-112776--1.jpg?v=1691421766&width=900" }
     ],
     "description": "Phiên bản cao cấp sản xuất tại Mỹ kết hợp đệm FuelCell siêu đàn hồi và công nghệ ENCAP, mang lại cảm giác chạy bộ và đi bộ êm ái hàng đầu.",
     "isFeatured": false
@@ -494,50 +481,55 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-2.jpg?v=1778552866&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-3.jpg?v=1778552866&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-4.jpg?v=1778552866&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.402-1.jpg?v=1784544215&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.101-1.jpg?v=1788861084&width=900"
     ],
     "category_id": 2,
     "brand_id": 9,
     "variants": [
-      { "id": 1801, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 1802, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 1803, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11 },
-      { "id": 1804, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 1805, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 },
-      { "id": 1806, "size": 39, "color": "Xám", "colorcode": "#6B7280", "stock": 5 },
-      { "id": 1807, "size": 40, "color": "Xám", "colorcode": "#6B7280", "stock": 8 },
-      { "id": 1808, "size": 41, "color": "Xám", "colorcode": "#6B7280", "stock": 9 },
-      { "id": 1809, "size": 42, "color": "Xám", "colorcode": "#6B7280", "stock": 6 },
-      { "id": 1810, "size": 43, "color": "Xám", "colorcode": "#6B7280", "stock": 4 }
+      { "id": 1801, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900" },
+      { "id": 1802, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900" },
+      { "id": 1803, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900" },
+      { "id": 1804, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900" },
+      { "id": 1805, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167-100-1.jpg?v=1778552867&width=900" },
+      { "id": 1806, "size": 39, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.402-1.jpg?v=1784544215&width=900" },
+      { "id": 1807, "size": 40, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.402-1.jpg?v=1784544215&width=900" },
+      { "id": 1808, "size": 41, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.402-1.jpg?v=1784544215&width=900" },
+      { "id": 1809, "size": 42, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.402-1.jpg?v=1784544215&width=900" },
+      { "id": 1810, "size": 43, "color": "Xanh Navy", "colorcode": "#1E3A8A", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.402-1.jpg?v=1784544215&width=900" },
+      { "id": 1811, "size": 39, "color": "Cam", "colorcode": "#EA580C", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.101-1.jpg?v=1788861084&width=900" },
+      { "id": 1812, "size": 40, "color": "Cam", "colorcode": "#EA580C", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.101-1.jpg?v=1788861084&width=900" },
+      { "id": 1813, "size": 41, "color": "Cam", "colorcode": "#EA580C", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.101-1.jpg?v=1788861084&width=900" },
+      { "id": 1814, "size": 42, "color": "Cam", "colorcode": "#EA580C", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.101-1.jpg?v=1788861084&width=900" },
+      { "id": 1815, "size": 43, "color": "Cam", "colorcode": "#EA580C", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C167.101-1.jpg?v=1788861084&width=900" }
     ],
     "description": "Dòng giày chạy bộ ổn định hàng đầu của Asics với công nghệ PureGEL mềm mại cùng hệ thống dẫn hướng 4D giúp bảo vệ bàn chân trên mọi cự ly.",
     "isFeatured": true
   },
   {
     "id": 19,
-    "name": "Asics Gel-1130 Black",
+    "name": "Asics Gel-1130",
     "price": 2799000,
     "oldPrice": 3090000,
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-2.jpg?v=1795157625&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-3.jpg?v=1795157625&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-4.jpg?v=1795157625&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-1.jpg?v=1780383572&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-2.jpg?v=1780383572&width=900"
     ],
     "category_id": 1,
     "brand_id": 9,
     "variants": [
-      { "id": 1901, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 1902, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 12 },
-      { "id": 1903, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 1904, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 1905, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 1906, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7 },
-      { "id": 1907, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10 },
-      { "id": 1908, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 1909, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 1910, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5 }
+      { "id": 1901, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900" },
+      { "id": 1902, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900" },
+      { "id": 1903, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900" },
+      { "id": 1904, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900" },
+      { "id": 1905, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609.002-1.jpg?v=1795157625&width=900" },
+      { "id": 1906, "size": 38, "color": "Xanh Lá", "colorcode": "#15803D", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-1.jpg?v=1780383572&width=900" },
+      { "id": 1907, "size": 39, "color": "Xanh Lá", "colorcode": "#15803D", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-1.jpg?v=1780383572&width=900" },
+      { "id": 1908, "size": 40, "color": "Xanh Lá", "colorcode": "#15803D", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-1.jpg?v=1780383572&width=900" },
+      { "id": 1909, "size": 41, "color": "Xanh Lá", "colorcode": "#15803D", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-1.jpg?v=1780383572&width=900" },
+      { "id": 1910, "size": 42, "color": "Xanh Lá", "colorcode": "#15803D", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A609-301-1.jpg?v=1780383572&width=900" }
     ],
     "description": "Sneaker retro runner mang hơi hướng cuối thập niên 2000 với lớp lưới thoáng mát, thanh ổn định TRUSSTIC và đệm GEL gót chân cực kỳ êm nhẹ.",
     "isFeatured": false
@@ -550,54 +542,54 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-2.jpg?v=1781256691&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-3.jpg?v=1781256691&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-4.jpg?v=1781256691&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-1.jpg?v=1792059529&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-2.jpg?v=1792059528&width=900"
     ],
     "category_id": 4,
     "brand_id": 9,
     "variants": [
-      { "id": 2001, "size": 38, "color": "Xám", "colorcode": "#9CA3AF", "stock": 11 },
-      { "id": 2002, "size": 39, "color": "Xám", "colorcode": "#9CA3AF", "stock": 14 },
-      { "id": 2003, "size": 40, "color": "Xám", "colorcode": "#9CA3AF", "stock": 12 },
-      { "id": 2004, "size": 41, "color": "Xám", "colorcode": "#9CA3AF", "stock": 8 },
-      { "id": 2005, "size": 42, "color": "Xám", "colorcode": "#9CA3AF", "stock": 6 },
-      { "id": 2006, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 9 },
-      { "id": 2007, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11 },
-      { "id": 2008, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 10 },
-      { "id": 2009, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 7 },
-      { "id": 2010, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 5 }
+      { "id": 2001, "size": 38, "color": "Xám", "colorcode": "#9CA3AF", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900" },
+      { "id": 2002, "size": 39, "color": "Xám", "colorcode": "#9CA3AF", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900" },
+      { "id": 2003, "size": 40, "color": "Xám", "colorcode": "#9CA3AF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900" },
+      { "id": 2004, "size": 41, "color": "Xám", "colorcode": "#9CA3AF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900" },
+      { "id": 2005, "size": 42, "color": "Xám", "colorcode": "#9CA3AF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1203A611.023-1.jpg?v=1781256691&width=900" },
+      { "id": 2006, "size": 38, "color": "Nâu", "colorcode": "#7C2D12", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-1.jpg?v=1792059529&width=900" },
+      { "id": 2007, "size": 39, "color": "Nâu", "colorcode": "#7C2D12", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-1.jpg?v=1792059529&width=900" },
+      { "id": 2008, "size": 40, "color": "Nâu", "colorcode": "#7C2D12", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-1.jpg?v=1792059529&width=900" },
+      { "id": 2009, "size": 41, "color": "Nâu", "colorcode": "#7C2D12", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-1.jpg?v=1792059529&width=900" },
+      { "id": 2010, "size": 42, "color": "Nâu", "colorcode": "#7C2D12", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1202A306.255-1.jpg?v=1792059529&width=900" }
     ],
     "description": "Lấy cảm hứng từ dòng GEL-LYTE III kinh điển với chất liệu da lộn phối lưới tinh tế và đế EVA nhẹ, phù hợp mang đi làm hoặc dạo phố mỗi ngày.",
     "isFeatured": false
   },
   {
     "id": 21,
-    "name": "Air Jordan 1 Low Summit White Black",
+    "name": "Air Jordan 1 Low",
     "price": 3390000,
     "oldPrice": 3790000,
     "images": [
       "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900",
       "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHCFH001-2000.jpg?v=1794433899&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSRH001-2000.jpg?v=1794433899&width=900",
-      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHCTH001-2000.jpg?v=1794433899&width=900"
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHCFH001-2000.jpg?v=1790712978&width=900"
     ],
     "category_id": 1,
     "brand_id": 10,
     "variants": [
-      { "id": 2101, "size": 38, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 7 },
-      { "id": 2102, "size": 39, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 10 },
-      { "id": 2103, "size": 40, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 12 },
-      { "id": 2104, "size": 41, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 9 },
-      { "id": 2105, "size": 42, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 6 },
-      { "id": 2106, "size": 43, "color": "Trắng Đen", "colorcode": "#F3F4F6", "stock": 4 },
-      { "id": 2107, "size": 38, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 6 },
-      { "id": 2108, "size": 39, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 8 },
-      { "id": 2109, "size": 40, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 10 },
-      { "id": 2110, "size": 41, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 7 },
-      { "id": 2111, "size": 42, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 5 },
-      { "id": 2112, "size": 43, "color": "Đỏ Đen", "colorcode": "#B91C1C", "stock": 3 }
+      { "id": 2101, "size": 38, "color": "Trắng Đỏ", "colorcode": "#B91C1C", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900" },
+      { "id": 2102, "size": 39, "color": "Trắng Đỏ", "colorcode": "#B91C1C", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900" },
+      { "id": 2103, "size": 40, "color": "Trắng Đỏ", "colorcode": "#B91C1C", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900" },
+      { "id": 2104, "size": 41, "color": "Trắng Đỏ", "colorcode": "#B91C1C", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900" },
+      { "id": 2105, "size": 42, "color": "Trắng Đỏ", "colorcode": "#B91C1C", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900" },
+      { "id": 2106, "size": 43, "color": "Trắng Đỏ", "colorcode": "#B91C1C", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IZ5846-101_PHSLH000-2000.jpg?v=1794433899&width=900" },
+      { "id": 2107, "size": 38, "color": "Trắng Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900" },
+      { "id": 2108, "size": 39, "color": "Trắng Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900" },
+      { "id": 2109, "size": 40, "color": "Trắng Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900" },
+      { "id": 2110, "size": 41, "color": "Trắng Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900" },
+      { "id": 2111, "size": 42, "color": "Trắng Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900" },
+      { "id": 2112, "size": 43, "color": "Trắng Đen", "colorcode": "#111111", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_IQ5490-007_PHSLH000-2000.jpg?v=1790712978&width=900" }
     ],
-    "description": "Đôi sneaker cổ thấp huyền thoại nhà Jordan với phối màu trắng đen tối giản, thân da thật bền đẹp cùng bộ đệm Air-Sole êm ái và logo Wings thêu gót.",
+    "description": "Đôi sneaker cổ thấp huyền thoại nhà Jordan với thân da thật bền đẹp cùng bộ đệm Air-Sole êm ái và logo Wings thêu nổi bật ở gót giày.",
     "isFeatured": true
   },
   {
@@ -608,22 +600,22 @@
     "images": [
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900",
       "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-2.jpg?v=1787823741&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-3.jpg?v=1787823741&width=900",
-      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-4.jpg?v=1787823741&width=900"
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-1.jpg?v=1789982324&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-2.jpg?v=1789982324&width=900"
     ],
     "category_id": 3,
     "brand_id": 10,
     "variants": [
-      { "id": 2201, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6 },
-      { "id": 2202, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9 },
-      { "id": 2203, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 11 },
-      { "id": 2204, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 7 },
-      { "id": 2205, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5 },
-      { "id": 2206, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 2207, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 2208, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 9 },
-      { "id": 2209, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 6 },
-      { "id": 2210, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 4 }
+      { "id": 2201, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900" },
+      { "id": 2202, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900" },
+      { "id": 2203, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900" },
+      { "id": 2204, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900" },
+      { "id": 2205, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-103-1.jpg?v=1787823741&width=900" },
+      { "id": 2206, "size": 40, "color": "Tím", "colorcode": "#7C3AED", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-1.jpg?v=1789982324&width=900" },
+      { "id": 2207, "size": 41, "color": "Tím", "colorcode": "#7C3AED", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-1.jpg?v=1789982324&width=900" },
+      { "id": 2208, "size": 42, "color": "Tím", "colorcode": "#7C3AED", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-1.jpg?v=1789982324&width=900" },
+      { "id": 2209, "size": 43, "color": "Tím", "colorcode": "#7C3AED", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-1.jpg?v=1789982324&width=900" },
+      { "id": 2210, "size": 44, "color": "Tím", "colorcode": "#7C3AED", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IF1611-501-1.jpg?v=1789982324&width=900" }
     ],
     "description": "Giày bóng rổ chữ ký của Luka Doncic phiên bản đế PF siêu bền cho sân ngoài trời, tối ưu độ bám cho các pha step-back và đổi hướng tốc độ cao.",
     "isFeatured": false
@@ -642,18 +634,312 @@
     "category_id": 3,
     "brand_id": 10,
     "variants": [
-      { "id": 2301, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 7 },
-      { "id": 2302, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10 },
-      { "id": 2303, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 12 },
-      { "id": 2304, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8 },
-      { "id": 2305, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 5 },
-      { "id": 2306, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 2307, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8 },
-      { "id": 2308, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9 },
-      { "id": 2309, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6 },
-      { "id": 2310, "size": 44, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 4 }
+      { "id": 2301, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-1.jpg?v=1765510498&width=900" },
+      { "id": 2302, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-1.jpg?v=1765510498&width=900" },
+      { "id": 2303, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-1.jpg?v=1765510498&width=900" },
+      { "id": 2304, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-1.jpg?v=1765510498&width=900" },
+      { "id": 2305, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/HQ4613-001-1.jpg?v=1765510498&width=900" }
     ],
     "description": "Mẫu giày bóng rổ siêu nhẹ dòng Jayson Tatum với cấu trúc ôm gọn linh hoạt, bộ đệm phản hồi nhanh và đế cao su chống mài mòn cao.",
     "isFeatured": false
+  },
+  {
+    "id": 24,
+    "name": "Nike Court Vision Low Next Nature",
+    "price": 2059000,
+    "oldPrice": 2390000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-1.jpg?v=1736310252&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-2_5e07f5f4-7568-4b2a-9d41-dede6e3748ee.jpg?v=1770853924&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-1.jpg?v=1726562888&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-2.jpg?v=1726562888&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 1,
+    "variants": [
+      { "id": 2401, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-1.jpg?v=1736310252&width=900" },
+      { "id": 2402, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-1.jpg?v=1736310252&width=900" },
+      { "id": 2403, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-1.jpg?v=1736310252&width=900" },
+      { "id": 2404, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-1.jpg?v=1736310252&width=900" },
+      { "id": 2405, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH2987-100-1.jpg?v=1736310252&width=900" },
+      { "id": 2406, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-1.jpg?v=1726562888&width=900" },
+      { "id": 2407, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-1.jpg?v=1726562888&width=900" },
+      { "id": 2408, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-1.jpg?v=1726562888&width=900" },
+      { "id": 2409, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-1.jpg?v=1726562888&width=900" },
+      { "id": 2410, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/DH3158-003-1.jpg?v=1726562888&width=900" }
+    ],
+    "description": "Lấy cảm hứng từ phong cách bóng rổ cổ điển thập niên 80, sử dụng chất liệu tái chế thân thiện môi trường, gọn nhẹ và dễ phối đồ hằng ngày.",
+    "isFeatured": false
+  },
+  {
+    "id": 25,
+    "name": "Nike Giannis Immortality 5 EP",
+    "price": 1840000,
+    "oldPrice": 2629000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-1.jpg?v=1783495069&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-2.jpg?v=1783495069&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-002-1.jpg?v=1789982435&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-700-1.jpg?v=1783494986&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 1,
+    "variants": [
+      { "id": 2501, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-1.jpg?v=1783495069&width=900" },
+      { "id": 2502, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-1.jpg?v=1783495069&width=900" },
+      { "id": 2503, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-1.jpg?v=1783495069&width=900" },
+      { "id": 2504, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-1.jpg?v=1783495069&width=900" },
+      { "id": 2505, "size": 44, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-100-1.jpg?v=1783495069&width=900" },
+      { "id": 2506, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-002-1.jpg?v=1789982435&width=900" },
+      { "id": 2507, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-002-1.jpg?v=1789982435&width=900" },
+      { "id": 2508, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-002-1.jpg?v=1789982435&width=900" },
+      { "id": 2509, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-002-1.jpg?v=1789982435&width=900" },
+      { "id": 2510, "size": 44, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-002-1.jpg?v=1789982435&width=900" },
+      { "id": 2511, "size": 40, "color": "Xanh Lá", "colorcode": "#16A34A", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-700-1.jpg?v=1783494986&width=900" },
+      { "id": 2512, "size": 41, "color": "Xanh Lá", "colorcode": "#16A34A", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-700-1.jpg?v=1783494986&width=900" },
+      { "id": 2513, "size": 42, "color": "Xanh Lá", "colorcode": "#16A34A", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-700-1.jpg?v=1783494986&width=900" },
+      { "id": 2514, "size": 43, "color": "Xanh Lá", "colorcode": "#16A34A", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-700-1.jpg?v=1783494986&width=900" },
+      { "id": 2515, "size": 44, "color": "Xanh Lá", "colorcode": "#16A34A", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/IM5131-700-1.jpg?v=1783494986&width=900" }
+    ],
+    "description": "Mẫu giày bóng rổ dòng Giannis có trọng lượng nhẹ, gót bo cong hỗ trợ chuyển bước mượt mà và đế cao su EP bám sân tốt cho cả sân trong nhà lẫn ngoài trời.",
+    "isFeatured": false
+  },
+  {
+    "id": 26,
+    "name": "Adidas VL Court 3.0",
+    "price": 916000,
+    "oldPrice": 1450000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-1.jpg?v=1733818494&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-2_25c3e215-bbc8-4034-8fe3-7762ded81541.jpg?v=1770853582&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6286-1.jpg?v=1714041359&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6285-1.jpg?v=1712309750&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 2,
+    "variants": [
+      { "id": 2601, "size": 38, "color": "Be", "colorcode": "#D6C7B2", "stock": 15, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-1.jpg?v=1733818494&width=900" },
+      { "id": 2602, "size": 39, "color": "Be", "colorcode": "#D6C7B2", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-1.jpg?v=1733818494&width=900" },
+      { "id": 2603, "size": 40, "color": "Be", "colorcode": "#D6C7B2", "stock": 18, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-1.jpg?v=1733818494&width=900" },
+      { "id": 2604, "size": 41, "color": "Be", "colorcode": "#D6C7B2", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-1.jpg?v=1733818494&width=900" },
+      { "id": 2605, "size": 42, "color": "Be", "colorcode": "#D6C7B2", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/JP5298-1.jpg?v=1733818494&width=900" },
+      { "id": 2606, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6286-1.jpg?v=1714041359&width=900" },
+      { "id": 2607, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6286-1.jpg?v=1714041359&width=900" },
+      { "id": 2608, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 14, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6286-1.jpg?v=1714041359&width=900" },
+      { "id": 2609, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6286-1.jpg?v=1714041359&width=900" },
+      { "id": 2610, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6286-1.jpg?v=1714041359&width=900" },
+      { "id": 2611, "size": 38, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 15, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6285-1.jpg?v=1712309750&width=900" },
+      { "id": 2612, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6285-1.jpg?v=1712309750&width=900" },
+      { "id": 2613, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 18, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6285-1.jpg?v=1712309750&width=900" },
+      { "id": 2614, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6285-1.jpg?v=1712309750&width=900" },
+      { "id": 2615, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/ID6285-1.jpg?v=1712309750&width=900" }
+    ],
+    "description": "Giày thời trang đế lưu hóa lấy cảm hứng trượt ván, thân da lộn mềm mại cùng 3 sọc đặc trưng, mang êm chân và cực dễ phối trang phục đi học, đi chơi.",
+    "isFeatured": false
+  },
+  {
+    "id": 27,
+    "name": "Li-Ning Wade 808 6 Ultra",
+    "price": 3890000,
+    "oldPrice": 4290000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_e390a304-673b-4323-b8b5-8388d40f5764.jpg?v=1786431855&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/2_14a58a26-dd94-4080-918c-3b83732da738.jpg?v=1786431855&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_dedbf3b7-cc6e-413f-a923-e348c2b149a6.jpg?v=1796107180&width=900",
+      "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/2_7263ff00-4413-4b6a-b5d0-76de7bdfe2e3.jpg?v=1796107180&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 3,
+    "variants": [
+      { "id": 2701, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_e390a304-673b-4323-b8b5-8388d40f5764.jpg?v=1786431855&width=900" },
+      { "id": 2702, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_e390a304-673b-4323-b8b5-8388d40f5764.jpg?v=1786431855&width=900" },
+      { "id": 2703, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_e390a304-673b-4323-b8b5-8388d40f5764.jpg?v=1786431855&width=900" },
+      { "id": 2704, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_e390a304-673b-4323-b8b5-8388d40f5764.jpg?v=1786431855&width=900" },
+      { "id": 2705, "size": 44, "color": "Đỏ", "colorcode": "#DC2626", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_e390a304-673b-4323-b8b5-8388d40f5764.jpg?v=1786431855&width=900" },
+      { "id": 2706, "size": 40, "color": "Xanh Dương", "colorcode": "#3B82F6", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_dedbf3b7-cc6e-413f-a923-e348c2b149a6.jpg?v=1796107180&width=900" },
+      { "id": 2707, "size": 41, "color": "Xanh Dương", "colorcode": "#3B82F6", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_dedbf3b7-cc6e-413f-a923-e348c2b149a6.jpg?v=1796107180&width=900" },
+      { "id": 2708, "size": 42, "color": "Xanh Dương", "colorcode": "#3B82F6", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_dedbf3b7-cc6e-413f-a923-e348c2b149a6.jpg?v=1796107180&width=900" },
+      { "id": 2709, "size": 43, "color": "Xanh Dương", "colorcode": "#3B82F6", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_dedbf3b7-cc6e-413f-a923-e348c2b149a6.jpg?v=1796107180&width=900" },
+      { "id": 2710, "size": 44, "color": "Xanh Dương", "colorcode": "#3B82F6", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0561/8398/0187/files/1_dedbf3b7-cc6e-413f-a923-e348c2b149a6.jpg?v=1796107180&width=900" }
+    ],
+    "description": "Giày bóng rổ cổ thấp với lót đế BOOM thả rời linh hoạt, bề mặt dệt thoáng nhẹ và đế ngoài độ bám cao hỗ trợ những pha đột phá tốc độ.",
+    "isFeatured": false
+  },
+  {
+    "id": 28,
+    "name": "Puma Deviate Nitro 4",
+    "price": 2520000,
+    "oldPrice": 2990000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-1.jpg?v=1768978153&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-2.jpg?v=1768978154&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212410-1.jpg?v=1768901176&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212319-1.jpg?v=1779252923&width=900"
+    ],
+    "category_id": 2,
+    "brand_id": 4,
+    "variants": [
+      { "id": 2801, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-1.jpg?v=1768978153&width=900" },
+      { "id": 2802, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-1.jpg?v=1768978153&width=900" },
+      { "id": 2803, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 13, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-1.jpg?v=1768978153&width=900" },
+      { "id": 2804, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-1.jpg?v=1768978153&width=900" },
+      { "id": 2805, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212305-1.jpg?v=1768978153&width=900" },
+      { "id": 2806, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212410-1.jpg?v=1768901176&width=900" },
+      { "id": 2807, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212410-1.jpg?v=1768901176&width=900" },
+      { "id": 2808, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212410-1.jpg?v=1768901176&width=900" },
+      { "id": 2809, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212410-1.jpg?v=1768901176&width=900" },
+      { "id": 2810, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212410-1.jpg?v=1768901176&width=900" },
+      { "id": 2811, "size": 39, "color": "Đỏ", "colorcode": "#DC2626", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212319-1.jpg?v=1779252923&width=900" },
+      { "id": 2812, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212319-1.jpg?v=1779252923&width=900" },
+      { "id": 2813, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 13, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212319-1.jpg?v=1779252923&width=900" },
+      { "id": 2814, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212319-1.jpg?v=1779252923&width=900" },
+      { "id": 2815, "size": 43, "color": "Đỏ", "colorcode": "#DC2626", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/31212319-1.jpg?v=1779252923&width=900" }
+    ],
+    "description": "Giày chạy bộ tốc độ tích hợp bọt NITROFOAM êm nhẹ cùng tấm PWRPLATE trợ lực bước chạy, đế ngoài PUMAGRIP bám tốt trên nhiều địa hình.",
+    "isFeatured": false
+  },
+  {
+    "id": 29,
+    "name": "Converse SHAI 001 Clean Slate",
+    "price": 3250000,
+    "oldPrice": 3590000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-1.jpg?v=1770927207&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-6.jpg?v=1770934375&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-2.jpg?v=1770934375&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-5.jpg?v=1770934375&width=900"
+    ],
+    "category_id": 3,
+    "brand_id": 5,
+    "variants": [
+      { "id": 2901, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-1.jpg?v=1770927207&width=900" },
+      { "id": 2902, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-1.jpg?v=1770927207&width=900" },
+      { "id": 2903, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-1.jpg?v=1770927207&width=900" },
+      { "id": 2904, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-1.jpg?v=1770927207&width=900" },
+      { "id": 2905, "size": 44, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-SHAI-A19934C-WB-1.jpg?v=1770927207&width=900" }
+    ],
+    "description": "Mẫu giày bóng rổ thửa riêng của ngôi sao NBA Shai Gilgeous-Alexander với thiết kế khóa kéo tối giản tương lai, đệm Zoom phản hồi tốt và độ bám sân cao.",
+    "isFeatured": false
+  },
+  {
+    "id": 30,
+    "name": "Converse Coach Jogger",
+    "price": 2490000,
+    "oldPrice": 2790000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-2.jpg?v=1795552725&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-7.jpg?v=1795552725&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-2.jpg?v=1794948793&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-7.jpg?v=1794948793&width=900"
+    ],
+    "category_id": 4,
+    "brand_id": 5,
+    "variants": [
+      { "id": 3001, "size": 38, "color": "Vàng", "colorcode": "#D97706", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-2.jpg?v=1795552725&width=900" },
+      { "id": 3002, "size": 39, "color": "Vàng", "colorcode": "#D97706", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-2.jpg?v=1795552725&width=900" },
+      { "id": 3003, "size": 40, "color": "Vàng", "colorcode": "#D97706", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-2.jpg?v=1795552725&width=900" },
+      { "id": 3004, "size": 41, "color": "Vàng", "colorcode": "#D97706", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-2.jpg?v=1795552725&width=900" },
+      { "id": 3005, "size": 42, "color": "Vàng", "colorcode": "#D97706", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-COACH-A21436C-WB-EDIT-2.jpg?v=1795552725&width=900" },
+      { "id": 3006, "size": 38, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-2.jpg?v=1794948793&width=900" },
+      { "id": 3007, "size": 39, "color": "Đỏ", "colorcode": "#DC2626", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-2.jpg?v=1794948793&width=900" },
+      { "id": 3008, "size": 40, "color": "Đỏ", "colorcode": "#DC2626", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-2.jpg?v=1794948793&width=900" },
+      { "id": 3009, "size": 41, "color": "Đỏ", "colorcode": "#DC2626", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-2.jpg?v=1794948793&width=900" },
+      { "id": 3010, "size": 42, "color": "Đỏ", "colorcode": "#DC2626", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-CONVERSE-JOGGER-A21434C-WB-EDIT-2.jpg?v=1794948793&width=900" }
+    ],
+    "description": "Thiết kế retro runner cổ điển với thân da lộn phối nylon nhẹ thoáng, đế răng cưa êm ái mang lại vẻ ngoài cá tính cho trang phục thường ngày.",
+    "isFeatured": false
+  },
+  {
+    "id": 31,
+    "name": "New Balance 9060",
+    "price": 3890000,
+    "oldPrice": 4290000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-6.jpg?v=1794431387&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-6.jpg?v=1794430571&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 7,
+    "variants": [
+      { "id": 3101, "size": 38, "color": "Xám Be", "colorcode": "#A8A29E", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900" },
+      { "id": 3102, "size": 39, "color": "Xám Be", "colorcode": "#A8A29E", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900" },
+      { "id": 3103, "size": 40, "color": "Xám Be", "colorcode": "#A8A29E", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900" },
+      { "id": 3104, "size": 41, "color": "Xám Be", "colorcode": "#A8A29E", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900" },
+      { "id": 3105, "size": 42, "color": "Xám Be", "colorcode": "#A8A29E", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900" },
+      { "id": 3106, "size": 43, "color": "Xám Be", "colorcode": "#A8A29E", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90606H1-WB-EDIT-1.jpg?v=1794431387&width=900" },
+      { "id": 3107, "size": 38, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900" },
+      { "id": 3108, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900" },
+      { "id": 3109, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900" },
+      { "id": 3110, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900" },
+      { "id": 3111, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900" },
+      { "id": 3112, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/Sneaker-Politics-NEWBALANCE-9060-U90603VF-WB-EDIT-1.jpg?v=1794430571&width=900" }
+    ],
+    "description": "Mẫu chunky sneaker đình đám lấy cảm hứng từ dòng 99X với bộ đế điêu khắc đậm chất tương lai kết hợp đệm kép ABZORB và SBS siêu êm.",
+    "isFeatured": true
+  },
+  {
+    "id": 32,
+    "name": "Asics Novablast 6",
+    "price": 3799000,
+    "oldPrice": 4190000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-1.jpg?v=1788861128&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-2.jpg?v=1788861128&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.001-1.jpg?v=1795157564&width=900",
+      "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.403-1.jpg?v=1793243153&width=900"
+    ],
+    "category_id": 2,
+    "brand_id": 9,
+    "variants": [
+      { "id": 3201, "size": 39, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-1.jpg?v=1788861128&width=900" },
+      { "id": 3202, "size": 40, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-1.jpg?v=1788861128&width=900" },
+      { "id": 3203, "size": 41, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-1.jpg?v=1788861128&width=900" },
+      { "id": 3204, "size": 42, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-1.jpg?v=1788861128&width=900" },
+      { "id": 3205, "size": 43, "color": "Trắng", "colorcode": "#FFFFFF", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.102-1.jpg?v=1788861128&width=900" },
+      { "id": 3206, "size": 39, "color": "Đen", "colorcode": "#111111", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.001-1.jpg?v=1795157564&width=900" },
+      { "id": 3207, "size": 40, "color": "Đen", "colorcode": "#111111", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.001-1.jpg?v=1795157564&width=900" },
+      { "id": 3208, "size": 41, "color": "Đen", "colorcode": "#111111", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.001-1.jpg?v=1795157564&width=900" },
+      { "id": 3209, "size": 42, "color": "Đen", "colorcode": "#111111", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.001-1.jpg?v=1795157564&width=900" },
+      { "id": 3210, "size": 43, "color": "Đen", "colorcode": "#111111", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.001-1.jpg?v=1795157564&width=900" },
+      { "id": 3211, "size": 39, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.403-1.jpg?v=1793243153&width=900" },
+      { "id": 3212, "size": 40, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 10, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.403-1.jpg?v=1793243153&width=900" },
+      { "id": 3213, "size": 41, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 12, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.403-1.jpg?v=1793243153&width=900" },
+      { "id": 3214, "size": 42, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.403-1.jpg?v=1793243153&width=900" },
+      { "id": 3215, "size": 43, "color": "Xanh Dương", "colorcode": "#2563EB", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0456/5070/6581/files/1011C243.403-1.jpg?v=1793243153&width=900" }
+    ],
+    "description": "Giày chạy bộ nổi tiếng với độ nảy đàn hồi cao từ bọt FF BLAST MAX, thiết kế đế lấy cảm hứng bạt nhún giúp từng sải bước nhẹ và tràn đầy năng lượng.",
+    "isFeatured": false
+  },
+  {
+    "id": 33,
+    "name": "Air Jordan 1 Mid SE",
+    "price": 3590000,
+    "oldPrice": 3990000,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHCFH001-2000.jpg?v=1791310494&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900",
+      "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHCFH001-2000.jpg?v=1793305091&width=900"
+    ],
+    "category_id": 1,
+    "brand_id": 10,
+    "variants": [
+      { "id": 3301, "size": 38, "color": "Đen Vàng", "colorcode": "#CA8A04", "stock": 6, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900" },
+      { "id": 3302, "size": 39, "color": "Đen Vàng", "colorcode": "#CA8A04", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900" },
+      { "id": 3303, "size": 40, "color": "Đen Vàng", "colorcode": "#CA8A04", "stock": 11, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900" },
+      { "id": 3304, "size": 41, "color": "Đen Vàng", "colorcode": "#CA8A04", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900" },
+      { "id": 3305, "size": 42, "color": "Đen Vàng", "colorcode": "#CA8A04", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900" },
+      { "id": 3306, "size": 43, "color": "Đen Vàng", "colorcode": "#CA8A04", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493&width=900" },
+      { "id": 3307, "size": 38, "color": "Hồng Đen", "colorcode": "#EC4899", "stock": 5, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900" },
+      { "id": 3308, "size": 39, "color": "Hồng Đen", "colorcode": "#EC4899", "stock": 8, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900" },
+      { "id": 3309, "size": 40, "color": "Hồng Đen", "colorcode": "#EC4899", "stock": 9, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900" },
+      { "id": 3310, "size": 41, "color": "Hồng Đen", "colorcode": "#EC4899", "stock": 7, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900" },
+      { "id": 3311, "size": 42, "color": "Hồng Đen", "colorcode": "#EC4899", "stock": 4, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900" },
+      { "id": 3312, "size": 43, "color": "Hồng Đen", "colorcode": "#EC4899", "stock": 3, "image": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_JA5803-632_PHSLH000-2000.jpg?v=1793305091&width=900" }
+    ],
+    "description": "Phiên bản cổ lửng đặc biệt của Air Jordan 1 với chất liệu da cao cấp giữ form đẹp, đệm Air êm ái ở gót và phối màu nổi bật dễ tạo điểm nhấn.",
+    "isFeatured": true
   }
 ]

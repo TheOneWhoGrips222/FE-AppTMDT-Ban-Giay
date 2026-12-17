@@ -39,7 +39,9 @@ export function findMatchingVariant(
 
 export function buildCartItem(product: Product, variant: productVariant): CartItem {
     let image = "";
-    if (Array.isArray(product.images) && product.images.length > 0) {
+    if (variant.image && variant.image !== "") {
+        image = variant.image;
+    } else if (Array.isArray(product.images) && product.images.length > 0) {
         image = product.images[0];
     }
 
@@ -103,6 +105,9 @@ export function syncCartItemWithProducts(item: CartItem, products: Product[] | n
         size = variant.size;
         color = variant.color;
         stock = variant.stock;
+        if (variant.image && variant.image !== "") {
+            image = variant.image;
+        }
     }
 
     return {
