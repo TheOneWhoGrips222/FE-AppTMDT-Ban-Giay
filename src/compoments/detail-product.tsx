@@ -11,6 +11,7 @@ import {buildCartItem, findFirstAvailableVariant, findMatchingVariant} from "../
 import {Product} from "../types/product";
 import {Comments} from "../types/comments";
 import {ReviewOrder} from "../types/Review";
+import SizeTable from "./sizeTable";
 
 const REVIEWS_STEP = 3;
 const COMMENTS_STEP = 3;
@@ -37,7 +38,7 @@ export default function DetailProduct(){
     const[anonymous, setAnonymous] = useState(false);
     const[filterCmt, setFilterCmt]=useState("new");
     const[filterReview, setFilterReview]=useState("new");
-    const [filterStar, setFilterStar]=useState(5);
+    const [filterStar, setFilterStar]=useState("all");
     const [visibleReviewCount, setVisibleReviewCount] = useState(REVIEWS_STEP);
     const [visibleCommentCount, setVisibleCommentCount] = useState(COMMENTS_STEP);
     const brands = useSelector((state:any)=>state.brands );
@@ -323,6 +324,7 @@ export default function DetailProduct(){
         setCommentMessage("Đã gửi thành công !");
     }
 
+
     function getUserName(a){
         const listUser = JSON.parse(localStorage.getItem("users"));
         for(let i = 0;i < listUser.length ; i++){
@@ -381,8 +383,11 @@ function getListReviews(){
 }
 function starFilter(arr:ReviewOrder[]){
         let re = [];
+        if(filterStar == "all"){
+            return arr;
+        }
         for(let i = 0; i < arr.length ; i++){
-            if (arr[i].star == filterStar){
+            if (String(arr[i].star) == filterStar){
                 re.push(arr[i]);
             }
         }
@@ -665,6 +670,8 @@ function reviewFilter(arr:ReviewOrder[]){
                 </ul>
             </section>
 
+            <SizeTable/>
+
             <div className="related-products">
                 <h3>Sản phẩm đề xuất</h3>
                 <div className="product-section">
@@ -686,8 +693,9 @@ function reviewFilter(arr:ReviewOrder[]){
                         <select
                             id="review-star-filter"
                             value={filterStar}
-                            onChange={(e) => setFilterStar(Number(e.target.value))}
+                            onChange={(e) => setFilterStar(e.target.value)}
                         >
+                            <option value="all">Tất cả</option>
                             <option value={5}>5 ★</option>
                             <option value={4}>4 ★</option>
                             <option value={3}>3 ★</option>
@@ -724,7 +732,8 @@ function reviewFilter(arr:ReviewOrder[]){
                                     />
                                     <span className="review-user">{getUserName(rv.user_id)}</span>
                                     <span className="review-stars">{rv.star} ★</span>
-                                    <span className="review-date">{rv.date}</span>
+                                    <span className="review-date">{new Date(Number(rv.date)).toLocaleDateString("vi-VN")}</span>
+
                                 </div>
                                 <p className="review-variant">
                                     Phân loại: Size {rv.size} | Màu {rv.color} | SL: {rv.quanlity}

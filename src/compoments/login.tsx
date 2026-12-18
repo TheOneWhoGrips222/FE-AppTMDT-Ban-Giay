@@ -38,10 +38,10 @@ export default function Form(){
                 if(listU[i].password === password){
 
                     if(remember === true){
-                        localStorage.setItem("id",listU[i].id + "");
+                        localStorage.setItem("id",JSON.stringify(listU[i].id));
                     }
                     else{
-                        sessionStorage.setItem("id",listU[i].id + "");
+                        sessionStorage.setItem("id",JSON.stringify(listU[i].id));
                     }
                     window.location.href = "/";
                   return;

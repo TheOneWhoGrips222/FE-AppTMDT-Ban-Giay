@@ -6,7 +6,7 @@ export default function ReviewOrder() {
     const navigate = useNavigate();
     const { data, loading, error } = useAPI("/products.json");
     const { orderId } = useParams();
-    const uid = JSON.parse(localStorage.getItem("id"));
+    const uid = getUserId();
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -23,7 +23,15 @@ export default function ReviewOrder() {
         }
         return re;
     }
-
+    function getUserId() {
+        let uid ;
+        if (localStorage.getItem("id") == null) {
+            uid = Number(sessionStorage.getItem("id"));
+        } else {
+            uid = Number(localStorage.getItem("id"));
+        }
+        return uid;
+    }
     return (
         <section className="review-page">
             <div className="review-header">

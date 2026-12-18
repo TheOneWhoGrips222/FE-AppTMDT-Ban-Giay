@@ -573,3 +573,30 @@ main .content {
     border-color: #2563eb;
     color: #1d4ed8;
 }
+
+.size-chart-box {
+    width: 100%;
+    max-width: 900px;
+    margin: 16px 0;
+}
+
+.size-chart-box h4 {
+    margin: 0 0 10px;
+}
+
+.size-chart-box table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.size-chart-box th,
+.size-chart-box td {
+    padding: 12px 18px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+
+.size-chart-box thead th {
+    background-color: #f8fafc;
+}
