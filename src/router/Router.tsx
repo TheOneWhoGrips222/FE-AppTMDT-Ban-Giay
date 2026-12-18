@@ -14,8 +14,7 @@ import {ErrorPage} from "./ErrorPage";
 import {ProductDetailPage} from "../pages/ProductDetailPage";
 import {Review} from "../pages/Review";
 import ReviewSingle from "../pages/ReviewSingle";
-
-
+import {ForgetPWPage} from "../pages/ForgetPWPage";
 export const router = createBrowserRouter([
     {
         path: '/',
@@ -79,8 +78,11 @@ export const router = createBrowserRouter([
             {
                 path:"review-single/:orderId/:productId",
                 element: <ReviewSingle/>
-            }
-
+            },
+            {
+                path:"forget-pw",
+                element: <ForgetPWPage/>
+            },
         ]
     }
 ])

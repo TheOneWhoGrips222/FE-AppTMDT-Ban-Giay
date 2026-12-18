@@ -98,7 +98,7 @@ export default function Form(){
                         </div>
                         {errorMessage !== "" ? <p className="error">{errorMessage}</p> : null}
                         <button type="submit" className="register_button">ĐĂNG NHẬP</button>
-
+                         <Link to={"/forget-pw"} className="forget">Quên mật khẩu ?</Link>
 
 
                     </form>
