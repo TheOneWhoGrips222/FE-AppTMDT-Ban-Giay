@@ -22,6 +22,7 @@ export default function Form(){
     const [password, setPassword] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
     const [remember, setRemember] = useState(false);
+    const [isShow, setIsShow] = useState(false);
 
     function handleSubmit(e){
         e.preventDefault();
@@ -73,14 +74,22 @@ export default function Form(){
 
                             <div className="input_field">
                                 <i className="fa fa-lock"></i>
-                                <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mật khẩu" required/>
-                                <i className="fa fa-eye-slash toggle-password" data-target="password"></i>
+                                {isShow === false ? ( <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mật khẩu" required/>):
+                                    ( <input type="text" id="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mật khẩu" required/>)
+                                }
+
                             </div>
 
 
                         </div>
-
                         <div className="check_row">
+
+                            <label className="check_deal">
+                                <input type="checkbox" onChange={(e) => setIsShow(e.target.checked)} /> Hiện mật khẩu
+                            </label>
+                        </div>
+                        <div className="check_row">
+
                             <label className="check_deal">
                                 <input type="checkbox" onChange={(e) => setRemember(e.target.checked)} /> Ghi nhớ đăng nhập
                             </label>
@@ -89,19 +98,8 @@ export default function Form(){
                         </div>
                         {errorMessage !== "" ? <p className="error">{errorMessage}</p> : null}
                         <button type="submit" className="register_button">ĐĂNG NHẬP</button>
+                         <Link to={"/forget-pw"} className="forget">Quên mật khẩu ?</Link>
 
-
-                        <div className="social_login">
-                            <p>Hoặc đăng nhập bằng</p>
-                            <div className="social_buttons">
-                                <a className="google_btn" href="#">
-                                    <i className="fab fa-instagram"></i> Instagram
-                                </a>
-                                <a className="facebook_btn" href="#">
-                                    <i className="fab fa-facebook - f"></i> Facebook
-                                </a>
-                            </div>
-                        </div>
 
                     </form>
                 </main>
