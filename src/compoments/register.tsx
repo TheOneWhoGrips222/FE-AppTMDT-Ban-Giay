@@ -18,6 +18,7 @@ type UserItem = {
 export default function FormRegister(){
 
     const navigate = useNavigate();
+    const [isShow, setIsShow] = useState(false);
      const [form, setForm] = useState({
          loginName: "", fname: "",lname:"", email: "",sdt:"",password: "",confirmPassword: "",
      });
@@ -132,18 +133,26 @@ export default function FormRegister(){
 
                             <div className="input_field">
                                 <i className="fa fa-lock"></i>
-                                <input type="password" id="password" name="password" onChange={handleChange} placeholder="Mật khẩu" required />
-                                <i className="fa fa-eye-slash toggle-password" data-target="password"></i>
+                                {isShow == false ? ( <input type="password" id="password" name="password" onChange={handleChange} placeholder="Mật khẩu" required />):(
+                                <input type="text" id="password" name="password" onChange={handleChange} placeholder="Mật khẩu" required />)}
                             </div>
 
                             <div className="input_field">
                                 <i className="fa fa-lock"></i>
-                                <input type="password" id="confirmpassword" name="confirmPassword" onChange={handleChange} placeholder="Xác nhận lại mật khẩu" required />
-                                <i className="fa fa-eye-slash toggle-password" data-target="confirmpassword"></i>
+                                {isShow == false ? (  <input type="password" id="confirmpassword" name="confirmPassword" onChange={handleChange} placeholder="Xác nhận lại mật khẩu" required />):(
+                                <input type="text" id="confirmpassword" name="confirmPassword" onChange={handleChange} placeholder="Xác nhận lại mật khẩu" required />)}
                             </div>
 
                         </div>
+
                         <div className="check">
+
+                            <div className="check_row">
+
+                                <label className="check_deal">
+                                    <input type="checkbox" onChange={(e) => setIsShow(e.target.checked)} /> Hiện mật khẩu
+                                </label>
+                            </div>
                             <div className="check_deal"><input type="checkbox" required/> Xác nhận đồng ý với điều kiện sử dụng thông tin của TTB</div>
                             <div className="check_info"><input type="checkbox" required /> Nhận thông tin/Khuyến mãi từ TTB</div>
                         </div>

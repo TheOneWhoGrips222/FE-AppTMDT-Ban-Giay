@@ -669,7 +669,7 @@ function reviewFilter(arr:ReviewOrder[]){
                 <h3>Sản phẩm đề xuất</h3>
                 <div className="product-section">
                     {relateProductList().map((item: any ) => (
-                        <Link key={item.id} to={"/product-detail/" + item.id} className="product-card" style={{ textDecoration: 'none' }}>
+                        <Link key={item.id} to={"/product-detail/" + item.id} onClick={(e) => {e.preventDefault();window.location.href = `/product-detail/${item.id}`;}} className="product-card" style={{ textDecoration: 'none' }}>
                             <img src={item.images[0]} alt={item.name} />
                             <h3>{item.name}</h3>
                             <div className="price">{item.price.toLocaleString("vi-VN") + " đ"}</div>
